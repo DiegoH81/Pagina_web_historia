@@ -20,11 +20,11 @@ export function Consequences()
                         Un mundo en <span className="text-gold">transformación</span>
                     </h2>
                     <p className="mt-3 text-[clamp(1.1rem,1.3vw,1.3rem)] text-cream-muted">
-                        Cambios profundos en el arte, el conocimiento, la ciencia y el pensamiento político.
+                        Cambios en el arte, el conocimiento, la ciencia, la religión y la política, con sus límites.
                     </p>
                 </div>
 
-                <div className="mt-12 grid grid-cols-2 gap-3 lg:grid-cols-4" role="tablist" aria-label="Áreas de cambio">
+                <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" role="tablist" aria-label="Áreas de cambio">
                     {CONSEQUENCES.map((item) =>
                     {
                         const Icon = item.icon
@@ -67,9 +67,14 @@ export function Consequences()
                         className="mt-6 grid items-center gap-6 rounded-2xl border border-line bg-night-soft/80 p-6 lg:grid-cols-[auto_1fr] lg:gap-8 lg:p-8"
                     >
                         <ActiveIcon size={40} strokeWidth={1.25} className="text-gold" />
-                        <p className="text-[clamp(1.05rem,1.2vw,1.2rem)] leading-relaxed text-cream/90">
-                            {active.summary}
-                        </p>
+                        <div>
+                            <p className="text-[clamp(1.05rem,1.2vw,1.2rem)] leading-relaxed text-cream/90">
+                                {active.summary}
+                            </p>
+                            <p className="mt-4 border-l-2 border-gold/60 pl-4 text-[clamp(0.98rem,1.05vw,1.08rem)] leading-relaxed text-cream-muted">
+                                {active.nuance}
+                            </p>
+                        </div>
                     </motion.div>
                 </AnimatePresence>
             </div>

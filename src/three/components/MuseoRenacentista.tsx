@@ -115,7 +115,7 @@ export default function MuseoRenacentista()
                             {expanded ? "Leer menos" : "¿Por qué esta obra?"}<span aria-hidden="true">{expanded ? "−" : "+"}</span>
                         </button>
                         <div id="rm-details-final" className={`rm-info__extra ${expanded ? "is-open" : ""}`} aria-hidden={!expanded}>
-                            <div><p>Las líneas de la arquitectura convergen detrás de la cabeza de Cristo. Leonardo combina esa perspectiva con los gestos de los apóstoles para guiar la mirada por toda la composición.</p></div>
+                            <div><p>Las líneas de la arquitectura convergen detrás de la cabeza de Cristo. Leonardo une la perspectiva, organizada como procedimiento por Brunelleschi y Alberti, con su estudio del cuerpo humano y de la luz.</p></div>
                         </div>
                     </aside>
                 )}

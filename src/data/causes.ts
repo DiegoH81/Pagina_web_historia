@@ -23,10 +23,10 @@ export interface Cause
 export const CAUSES: Cause[] = [
     {
         id: 'humanismo',
-        title: 'Humanismo',
+        title: 'Interés por el conocimiento',
         type: 'interna',
         description:
-            'Movimiento intelectual que revalorizó al ser humano y sus capacidades. Los humanistas, como Petrarca, buscaron y estudiaron los textos de la Antigüedad clásica.',
+            'Las construcciones, esculturas y escritos romanos habían permanecido durante la Edad Media; la cercanía no bastaba, era necesario estudiarlos y evaluarlos. Petrarca admiraba a Cicerón, pero cuestionaba algunas de sus decisiones políticas. Antes, Roger Bacon ya había insistido en la necesidad de experimentar y reunir conocimientos.',
         icon: BookOpen,
         image: '/images/causes/hombre_vitruvio.webp',
         imageAlt: 'Hombre de Vitruvio, de Leonardo da Vinci',
@@ -35,10 +35,10 @@ export const CAUSES: Cause[] = [
     },
     {
         id: 'comercio',
-        title: 'Comercio y banca',
+        title: 'Desarrollo económico',
         type: 'interna',
         description:
-            'Las ciudades italianas se enriquecieron con el comercio mediterráneo y la banca. El florín de oro de Florencia, acuñado desde 1252, circuló por toda Europa.',
+            'El comercio y la banca favorecieron sectores cuya posición no dependía de la nobleza. Los gremios estaban formados por personas alfabetizadas, educadas y políticamente comprometidas, cuyas actividades requerían matemáticas, comunicación y preparación técnica, por lo que la educación adquirió una utilidad práctica.',
         icon: Coins,
         image: '/images/causes/moneda_florentina.webp',
         imageAlt: 'Florín de oro de Florencia',
@@ -50,7 +50,7 @@ export const CAUSES: Cause[] = [
         title: 'Mecenazgo',
         type: 'interna',
         description:
-            'Familias poderosas como los Médici financiaron a artistas, arquitectos y humanistas, y usaron el arte como muestra de prestigio y poder político.',
+            'Gracias a su riqueza, familias como los Médici financiaron actividades artísticas e intelectuales, lo que convirtió los intereses culturales en proyectos concretos y fortaleció su prestigio. Pero el dinero no bastaba: las obras eran fruto de la colaboración de numerosos especialistas, como en el taller de Neri di Bicci.',
         icon: Palette,
         image: '/images/causes/escudo_medici.webp',
         imageAlt: 'Escudo de armas de la familia Médici',
@@ -59,10 +59,10 @@ export const CAUSES: Cause[] = [
     },
     {
         id: 'ciudades',
-        title: 'Ciudades-Estado',
+        title: 'Autonomía de las ciudades',
         type: 'interna',
         description:
-            'Italia estaba dividida en ciudades-Estado autónomas, como Florencia, Venecia y Milán. Su rivalidad estimuló la inversión en arte, arquitectura y conocimiento.',
+            'Italia estaba dividida en repúblicas, territorios gobernados por familias y Estados Pontificios, y cada ciudad defendía celosamente su identidad. En Florencia, Coluccio Salutati, canciller desde 1375, recurrió al pasado romano para defender la libertad de la república.',
         icon: Castle,
         image: '/images/causes/mapa_florencia.webp',
         imageAlt: 'Plano antiguo de Florencia',

@@ -11,13 +11,16 @@ interface EventTimelineProps
 export function EventTimeline({ events, activeIndex, onSelect }: EventTimelineProps)
 {
     const progress = events.length > 1 ? activeIndex / (events.length - 1) : 0
+    // La línea va del centro de la primera columna al centro de la última
+    const lineStyle = { left: `${50 / events.length}%`, width: `${100 - 100 / events.length}%` }
 
     return (
         <div className="overflow-x-auto pt-4 pb-4 [scrollbar-width:thin]">
-            <div className="relative mx-auto min-w-[56rem]">
-                <div className="absolute top-[calc(9rem-1px)] left-[6.25%] h-0.5 w-[87.5%] bg-gold/25" />
+            <div className="relative mx-auto" style={{ minWidth: `${events.length * 8}rem` }}>
+                <div className="absolute top-[calc(9rem-1px)] h-0.5 bg-gold/25" style={lineStyle} />
                 <motion.div
-                    className="absolute top-[calc(9rem-1px)] left-[6.25%] h-0.5 w-[87.5%] origin-left bg-gold"
+                    className="absolute top-[calc(9rem-1px)] h-0.5 origin-left bg-gold"
+                    style={lineStyle}
                     initial={false}
                     animate={{ scaleX: progress }}
                     transition={{ type: 'spring', stiffness: 120, damping: 24 }}

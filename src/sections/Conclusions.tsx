@@ -40,10 +40,9 @@ export function Conclusions()
                     transition={{ duration: 1.2, delay: 0.2, ease: EASE }}
                     className="mt-8 font-display text-[clamp(1.5rem,2.5vw,2.6rem)] leading-[1.35] text-cream [text-shadow:0_2px_20px_rgba(0,0,0,0.8)]"
                 >
-                    <span className="text-gold italic">El Renacimiento</span> transformó la manera de comprender al ser
-                    humano y su lugar en el mundo. Al recuperar las ideas de la Antigüedad y unirlas con nuevas formas de
-                    observar, crear e investigar, abrió un camino que cambió para siempre el arte, el conocimiento y la
-                    cultura occidental.
+                    <span className="text-gold italic">El Renacimiento</span> recuperó los conocimientos de Grecia y Roma para
+                    comprender las necesidades de una sociedad distinta. Su importancia no está solo en haber recuperado el
+                    pasado, sino en haber demostrado las posibilidades de comprenderlo y hacerlo nuevamente propio.
                 </motion.p>
             </div>
 

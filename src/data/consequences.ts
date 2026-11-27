@@ -1,4 +1,4 @@
-import { BookOpen, FlaskConical, Landmark, Palette, type LucideIcon } from 'lucide-react'
+import { BookOpen, Church, FlaskConical, Landmark, Palette, type LucideIcon } from 'lucide-react'
 
 export interface ComparedWork
 {
@@ -33,9 +33,9 @@ export const CONSEQUENCES: Consequence[] = [
         title: 'Arte y representación',
         icon: Palette,
         summary:
-            'Se pasó de una representación simbólica y religiosa, con fondos dorados, a una visión más humana y realista, con mayor atención a la anatomía, la proporción, la perspectiva y los temas de la Antigüedad clásica.',
+            'Algunas actividades artísticas empezaron a valorarse por los problemas intelectuales que el artista resolvía, y no solo por la ejecución material. En Florencia, gremios y familias adineradas encargaban obras que expresaban su identidad y posición; en Roma, el papado dio a los artistas nuevas posibilidades de trabajo.',
         nuance:
-            'El arte religioso no desapareció: siguió siendo el principal encargo de la época, pero pintado con nuevas técnicas.',
+            'Giotto ya había representado escenas religiosas como situaciones humanas antes del Quattrocento, y el trabajo técnico de los talleres siguió siendo necesario.',
         before: {
             title: 'Maestà de Santa Trinita',
             author: 'Cimabue',
@@ -59,8 +59,8 @@ export const CONSEQUENCES: Consequence[] = [
         title: 'Circulación del conocimiento',
         icon: BookOpen,
         summary:
-            'La copia manual de libros, lenta y costosa, dio paso a la imprenta de tipos móviles, que multiplicó la producción de textos y permitió que las ideas circularan más rápido por Europa.',
-        nuance: 'Los manuscritos siguieron produciéndose durante décadas junto a los libros impresos.',
+            'Poder consultar distintas obras permitió hacer comparaciones que antes eran difíciles, cuando los manuscritos eran escasos. La difusión benefició a quienes querían aprender y también a quienes buscaban examinar los conocimientos y producir otros nuevos.',
+        nuance: 'La imprenta no eliminó de inmediato las diferencias educativas: leer dependía de la formación, la lengua y los recursos de cada lector.',
         before: {
             title: 'Manuscrito medieval iluminado',
             author: 'Copia manuscrita',
@@ -83,9 +83,9 @@ export const CONSEQUENCES: Consequence[] = [
         title: 'Ciencia y observación',
         icon: FlaskConical,
         summary:
-            'Las ilustraciones esquemáticas, basadas en autoridades antiguas, dieron paso a representaciones detalladas del cuerpo, apoyadas en la disección y la observación directa.',
+            'Copérnico propuso una astronomía alternativa y Vesalio identificó errores de Galeno mediante la observación anatómica. Una explicación antigua empezó a valorarse por lo que permitía comprender, y no solo por la autoridad de quien la había escrito.',
         nuance:
-            'La anatomía ya se estudiaba en las universidades medievales: el cambio fue de método y de precisión, no un comienzo desde cero.',
+            'Las autoridades antiguas no desaparecieron: sus escritos siguieron siendo referencias para las nuevas investigaciones.',
         before: {
             title: 'Ilustración anatómica medieval',
             author: 'Manuscrito médico',
@@ -95,7 +95,7 @@ export const CONSEQUENCES: Consequence[] = [
         },
         after: {
             title: 'De humani corporis fabrica',
-            author: 'Andrés Vesalio',
+            author: 'Andreas Vesalio',
             date: '1543',
             image: `${BASE}/science_after.webp`,
             imageAlt: 'Láminas de esqueletos de la Fabrica de Vesalio',
@@ -107,9 +107,9 @@ export const CONSEQUENCES: Consequence[] = [
         title: 'Pensamiento político',
         icon: Landmark,
         summary:
-            'Frente a la imagen tradicional de la autoridad del rey, sostenida por la tradición y la religión, surgió un análisis del poder basado en la historia, la experiencia y la estabilidad del Estado.',
+            'Las intervenciones extranjeras iniciadas en 1494 mostraron que el auge cultural no garantizaba la estabilidad política. Esas dificultades dieron a Maquiavelo problemas concretos sobre los cuales reflexionar: el Estado podía estudiarse por sus propias causas políticas.',
         nuance:
-            'Es un cambio en la forma de pensar el poder, no la sustitución inmediata de un sistema político por otro.',
+            'El auge de las artes coexistió con desigualdades: tras mediados del siglo XV subieron los precios y los salarios reales se estancaron o bajaron.',
         before: {
             title: 'Rey y corte medieval',
             author: 'Miniatura de un manuscrito',
@@ -120,10 +120,36 @@ export const CONSEQUENCES: Consequence[] = [
         after: {
             title: 'El príncipe',
             author: 'Nicolás Maquiavelo',
-            date: 'escrito en 1513, publicado en 1532',
+            date: 'Inicios del siglo XVI',
             image: `${BASE}/politics_after.webp`,
             imageAlt: 'Portada de una edición de 1532 de El príncipe',
             focus: 'center 30%',
+        },
+    },
+    {
+        id: 'religion',
+        tab: 'Religión',
+        title: 'Reflexión religiosa',
+        icon: Church,
+        summary:
+            'La revisión de los textos clásicos dio habilidades lingüísticas que pudieron aplicarse a los escritos cristianos. Erasmo usó los conocimientos humanísticos para examinar las prácticas religiosas y buscar una mejor comprensión de las Escrituras.',
+        nuance:
+            'El Renacimiento no condujo necesariamente a la ruptura religiosa: el papado lo promovió en el Cinquecento, y la Reforma respondió también a conflictos de autoridad y a circunstancias propias de cada territorio.',
+        before: {
+            title: 'Bóveda de la Capilla Sixtina',
+            author: 'Miguel Ángel, por encargo de Julio II',
+            date: 'Pontificado de Julio II',
+            image: `${BASE}/religion_before.webp`,
+            imageAlt: 'Bóveda de la Capilla Sixtina, pintada por Miguel Ángel',
+            focus: 'center 30%',
+        },
+        after: {
+            title: 'Erasmo escribiendo',
+            author: 'Hans Holbein el Joven',
+            date: '1523',
+            image: `${BASE}/religion_after.webp`,
+            imageAlt: 'Retrato de Erasmo de Rotterdam escribiendo, de Hans Holbein el Joven',
+            focus: 'center 35%',
         },
     },
 ]

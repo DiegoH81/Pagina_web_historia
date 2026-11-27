@@ -8,6 +8,6 @@ export const SECTIONS: SectionInfo[] = [
     { id: 'descubrimientos', number: 'V',    title: 'Novedades y descubrimientos', short: 'Novedades' },
     { id: 'personajes', number: 'VI', title: 'Personajes relevantes', short: 'Personajes' },
     { id: 'consecuencias', number: 'VII', title: 'Consecuencias en su época', short: 'Consecuencias' },
-    { id: 'influencia', number: 'VIII', title: 'Influencia en Occidente', short: 'Legado' },
+    { id: 'influencia', number: 'VIII', title: 'Influencia en Occidente y Arequipa', short: 'Legado' },
     { id: 'conclusiones', number: 'IX', title: 'Conclusiones', short: 'Conclusiones' },
 ]

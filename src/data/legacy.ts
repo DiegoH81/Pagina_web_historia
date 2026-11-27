@@ -38,8 +38,8 @@ export const PLACES: LegacyPlace[] = [
         image: `${BASE}/florence.webp`,
         imageAlt: 'Florencia con la cúpula de Santa Maria del Fiore',
         description:
-            'Centro del Renacimiento, donde surgieron nuevas ideas artísticas, científicas y humanistas que se difundieron por Europa y, más tarde, por América.',
-        highlights: 'Arte, humanismo, mecenazgo y nuevos métodos de conocimiento.',
+            'Centro del Quattrocento. Su desarrollo económico y urbano, sus familias de comerciantes y banqueros y su tradición republicana favorecieron nuevos intereses culturales.',
+        highlights: 'Humanismo cívico, mecenazgo de los Médici, perspectiva y arquitectura.',
     },
     {
         id: 'roma',
@@ -52,55 +52,13 @@ export const PLACES: LegacyPlace[] = [
         image: `${BASE}/rome.webp`,
         imageAlt: 'Vista de Roma',
         description:
-            'En el siglo XVI, el mecenazgo de los papas convirtió a Roma en el gran centro artístico de Europa, con obras de Miguel Ángel, Rafael y Bramante.',
-        highlights: 'Arquitectura monumental, pintura y mecenazgo de la Iglesia.',
+            'Centro del Cinquecento. Los papas buscaron recuperar la importancia de la ciudad y, según King, hacia 1500 Roma se había convertido en el principal centro de innovación artística de Occidente.',
+        highlights: 'Mecenazgo de papas y cardenales: Bramante, Miguel Ángel y Rafael.',
     },
     {
-        id: 'paris',
+        id: 'alemania',
         minor: true,
-        name: 'París',
-        type: 'europa',
-        x: 55.4,
-        y: 30.1,
-        labelSide: 'left',
-        image: `${BASE}/paris.webp`,
-        imageAlt: 'Vista de París',
-        description:
-            'Las guerras de Italia acercaron a Francia al arte italiano. Francisco I protegió a artistas y humanistas, e invitó a Leonardo da Vinci a su corte en 1516.',
-        highlights: 'Mecenazgo real, arquitectura de castillos y humanismo francés.',
-    },
-    {
-        id: 'londres',
-        minor: true,
-        name: 'Londres',
-        type: 'europa',
-        x: 53.5,
-        y: 29.0,
-        labelSide: 'left',
-        image: `${BASE}/london.webp`,
-        imageAlt: 'Vista de Londres',
-        description:
-            'El humanismo llegó a Inglaterra a través de figuras como Tomás Moro, autor de Utopía (1516), y del contacto con Erasmo de Róterdam.',
-        highlights: 'Humanismo cristiano, pensamiento político y literatura.',
-    },
-    {
-        id: 'amberes',
-        minor: true,
-        name: 'Amberes',
-        type: 'europa',
-        x: 55.8,
-        y: 28.6,
-        labelSide: 'right',
-        image: `${BASE}/antwerp.webp`,
-        imageAlt: 'Vista de Amberes',
-        description:
-            'Gran puerto comercial del norte de Europa en el siglo XVI y centro editorial, con imprentas como la de Christophe Plantin.',
-        highlights: 'Comercio, imprenta y pintura flamenca.',
-    },
-    {
-        id: 'nuremberg',
-        minor: true,
-        name: 'Núremberg',
+        name: 'Territorios alemanes',
         type: 'europa',
         x: 57.3,
         y: 30.3,
@@ -108,12 +66,12 @@ export const PLACES: LegacyPlace[] = [
         image: `${BASE}/nuremberg.webp`,
         imageAlt: 'Vista de Núremberg',
         description:
-            'Ciudad de artesanos e impresores. Alberto Durero, que viajó a Italia, unió las ideas italianas con la tradición alemana.',
-        highlights: 'Grabado, imprenta y estudio de la proporción.',
+            'Conrad Celtis promovió los estudios humanísticos tras viajar a Italia y Philip Melanchthon incorporó los estudios clásicos a la formación escolar y universitaria. Alberto Durero incorporó la perspectiva, las proporciones humanas y los motivos clásicos tras su contacto con artistas italianos.',
+        highlights: 'Los aportes italianos no se reprodujeron: se adaptaron a otras tradiciones.',
     },
     {
         id: 'mexico',
-        name: 'Ciudad de México',
+        name: 'América',
         type: 'america',
         x: 25.3,
         y: 42.2,
@@ -121,8 +79,8 @@ export const PLACES: LegacyPlace[] = [
         image: `${BASE}/mexico_city.webp`,
         imageAlt: 'Vista de la Ciudad de México',
         description:
-            'Tras la conquista, llegaron formas europeas de arquitectura, educación e imprenta. En 1539 se instaló aquí la primera imprenta de América.',
-        highlights: 'Imprenta, universidad y arquitectura de influencia europea.',
+            'La expansión europea llevó a América conocimientos artísticos y arquitectónicos, ligados a la conquista, los virreinatos y la evangelización. El arte religioso fue un medio de evangelización y dependió de los materiales, las técnicas y las tradiciones de cada región.',
+        highlights: 'Influencia indirecta, a través de manifestaciones posteriores como el barroco.',
     },
     {
         id: 'arequipa',
@@ -134,17 +92,14 @@ export const PLACES: LegacyPlace[] = [
         image: `${BASE}/arequipa.webp`,
         imageAlt: 'Vista de Arequipa',
         description:
-            'Fundada en 1540 con un trazado en damero. Su arquitectura en sillar combinó formas europeas, entre ellas algunas heredadas del Renacimiento, con la tradición local.',
-        highlights: 'Trazado urbano, arquitectura en sillar y mestizaje artístico.',
+            'En el virreinato acogió obras de los italianos Bernardo Bitti y Mateo Pérez de Alesio. La portada de la Compañía de Jesús une columnas clásicas con ornamentación tallada en sillar, y la Catedral, reconstruida tras el incendio de 1844 por el arequipeño Lucas Poblete, tiene “fuertes llamamientos a la arquitectura italiana”.',
+        highlights: 'Barroco virreinal y neoclasicismo: una influencia adaptada, nunca pasiva.',
     },
 ]
 
 /** Rutas de difusión: siempre parten del primer lugar indicado */
 export const ROUTES: [string, string][] = [
-    ['florencia', 'paris'],
-    ['florencia', 'londres'],
-    ['florencia', 'amberes'],
-    ['florencia', 'nuremberg'],
+    ['florencia', 'alemania'],
     ['florencia', 'mexico'],
     ['florencia', 'arequipa'],
 ]

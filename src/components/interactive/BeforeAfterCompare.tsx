@@ -72,7 +72,7 @@ interface ComparePaneProps
     align: 'left' | 'right'
 }
 
-function ComparePane({ work, align }: ComparePaneProps)
+function ComparePane({ work, label, align }: ComparePaneProps)
 {
     return (
         <AnimatePresence mode="wait">
@@ -90,6 +90,14 @@ function ComparePane({ work, align }: ComparePaneProps)
                     className="size-full object-cover"
                     style={{ objectPosition: work.focus ?? 'center' }}
                 />
+
+                <span
+                    className={`absolute top-4 rounded-full bg-night/75 px-3 py-1 text-xs font-medium tracking-[0.2em] text-gold uppercase backdrop-blur-sm ${
+                        align === 'left' ? 'left-4' : 'right-4'
+                    }`}
+                >
+                    {label}
+                </span>
 
                 <div
                     className={`absolute inset-x-0 bottom-0 bg-linear-to-t from-night via-night/80 to-transparent pt-20 pb-6 ${

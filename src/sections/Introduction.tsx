@@ -44,9 +44,11 @@ export function Introduction()
                     </h2>
                     <span className="mt-8 block h-0.5 w-16 bg-accent" />
                     <p className="mt-8 max-w-xl text-[clamp(1.125rem,1.3vw,1.3rem)] leading-relaxed text-ink/80">
-                        El Renacimiento fue un movimiento cultural, artístico e intelectual que floreció en Europa
-                        entre los siglos XIV y XVI, y que propuso una nueva mirada sobre el ser humano, la
-                        naturaleza y el conocimiento.
+                        El Renacimiento fue un fenómeno cultural que tuvo como principales centros a Florencia durante
+                        el Quattrocento (siglo XV) y a Roma durante el Cinquecento (siglo XVI). Se caracterizó por la
+                        recuperación de la cultura griega y romana y por una transformación en la manera en que el
+                        hombre se comprendía a sí mismo y al mundo que lo rodeaba. Como señala King, admiraban a los
+                        antiguos, pero eran modernos: la civilización que crearon fue una creación completamente nueva.
                     </p>
                 </motion.div>
             </div>

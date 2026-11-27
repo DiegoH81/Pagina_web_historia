@@ -12,13 +12,13 @@ export function Legacy()
     return (
         <section id="influencia" className="relative overflow-hidden bg-night py-24 text-cream">
             <div className="relative mx-auto max-w-[1600px] px-6 lg:px-14">
-                <p className="text-sm font-medium tracking-[0.3em] text-cream/80 uppercase">VIII · Influencia en Occidente</p>
+                <p className="text-sm font-medium tracking-[0.3em] text-cream/80 uppercase">VIII · Influencia en Occidente y Arequipa</p>
                 <h2 className="mt-3 font-display text-[clamp(2.5rem,4.5vw,4.5rem)] leading-[1.05]">
                     La difusión del <span className="text-gold">Renacimiento</span>
                 </h2>
                 <p className="mt-3 max-w-3xl text-[clamp(1.1rem,1.3vw,1.3rem)] text-cream-muted">
-                    Desde Italia, las nuevas ideas se extendieron por Europa y llegaron a América. Selecciona una
-                    ciudad para conocer su papel.
+                    No hubo un único Renacimiento fuera de Italia, sino distintas expresiones locales que hicieron
+                    propios los aportes italianos. Selecciona un lugar para conocer su papel.
                 </p>
 
                 <div className="mt-12 grid items-start gap-6 xl:grid-cols-[1fr_24rem]">

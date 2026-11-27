@@ -17,7 +17,7 @@ export interface ContributionArea
     title: string
     icon: LucideIcon
     summary: string
-    works: [Work, Work, Work]
+    works: Work[]
 }
 
 const BASE = '/images/contributions'
@@ -28,37 +28,37 @@ export const CONTRIBUTIONS: ContributionArea[] = [
         title: 'Arquitectura',
         icon: Landmark,
         summary:
-            'Los arquitectos del Renacimiento recuperaron las formas de la Antigüedad romana: columnas, arcos de medio punto y cúpulas. Buscaron la proporción, la simetría y la armonía basadas en la geometría.',
+            'El objetivo no era copiar servilmente los modelos antiguos, sino comprender los principios que los sustentaban. Columnas, arcos y proporciones se usaron para resolver las necesidades de una sociedad cristiana.',
         works: [
             {
                 id: 'cupula',
                 title: 'Cúpula de Santa Maria del Fiore',
                 author: 'Filippo Brunelleschi',
-                date: '1420–1436',
+                date: 'Quattrocento',
                 image: `${BASE}/arquitectura/cupula_florencia.webp`,
                 imageAlt: 'Cúpula de la catedral de Florencia',
                 description:
-                    'Brunelleschi cubrió el enorme espacio de la catedral de Florencia sin la cimbra de madera tradicional, gracias a una doble cúpula y a un sistema de ladrillos en espiga. Se convirtió en el símbolo de la ciudad.',
+                    'Brunelleschi debía culminar la catedral gótica de Florencia y para ello necesitó dominar principios de la tradición constructiva anterior. Una de las obras más representativas del Quattrocento resolvió así un problema heredado de la sociedad medieval.',
             },
             {
                 id: 'pazzi',
                 title: 'Capilla Pazzi',
                 author: 'Filippo Brunelleschi',
-                date: 'c. 1430–1460',
+                date: 'Quattrocento',
                 image: `${BASE}/arquitectura/capilla_pazzi.webp`,
                 imageAlt: 'Interior de la Capilla Pazzi en Florencia',
                 description:
-                    'Un espacio pequeño organizado con módulos geométricos simples: cuadrados, círculos y una cúpula central. Es un ejemplo de la claridad y la proporción que buscaba la nueva arquitectura.',
+                    'Sus elementos clásicos se usaron en una construcción que no tenía la misma organización ni finalidad que un templo antiguo. Muestra que una forma podía variar según la función del edificio sin perder sus principios de proporción.',
             },
             {
-                id: 'tempietto',
-                title: 'Tempietto de San Pietro in Montorio',
+                id: 'san-pedro',
+                title: 'Nueva basílica de San Pedro',
                 author: 'Donato Bramante',
-                date: 'c. 1502',
-                image: `${BASE}/arquitectura/tempietto.webp`,
-                imageAlt: 'Tempietto de Bramante en Roma',
+                date: '1506',
+                image: '/images/events/06-basilica-san-pedro-interior.webp',
+                imageAlt: 'Interior de la basílica de San Pedro',
                 description:
-                    'Templo circular inspirado en los templos de la Antigüedad, con columnas dóricas y una cúpula. Por su perfección se consideró un modelo de la arquitectura clásica renacida.',
+                    'En 1506 el papa Julio II encargó a Bramante el diseño de la nueva basílica. El proyecto muestra la aplicación de los principios clásicos a las necesidades religiosas del siglo XVI.',
             },
         ],
     },
@@ -67,37 +67,37 @@ export const CONTRIBUTIONS: ContributionArea[] = [
         title: 'Humanismo',
         icon: BookOpen,
         summary:
-            'Los humanistas estudiaron los textos de la Antigüedad griega y latina y pusieron al ser humano en el centro de la reflexión. Defendieron la educación en gramática, retórica, historia, poesía y filosofía moral.',
+            'Los humanistas dieron especial importancia a la gramática, la retórica, la poesía, la historia y la filosofía moral. Estos estudios formaban personas capaces de expresarse, razonar y participar en la vida de sus ciudades.',
         works: [
             {
                 id: 'petrarca',
-                title: 'Cancionero',
+                title: 'Carta a Cicerón',
                 author: 'Francesco Petrarca',
-                date: 's. XIV',
+                date: '1345',
                 image: `${BASE}/humanismo/petrarca_canzoniere.webp`,
                 imageAlt: 'Miniatura de un manuscrito de Petrarca',
                 description:
-                    'Petrarca, considerado el padre del humanismo, buscó y copió manuscritos de autores clásicos. Su Cancionero, escrito en lengua vulgar, influyó en la poesía europea durante siglos.',
+                    'Tras encontrar y estudiar las cartas de Cicerón, Petrarca le escribió una carta en la que expresó su admiración, pero también cuestionó sus decisiones políticas. La recuperación de los clásicos fue acompañada por una actitud crítica.',
             },
             {
                 id: 'pico',
-                title: 'Discurso sobre la dignidad del hombre',
+                title: 'La dignidad del hombre',
                 author: 'Giovanni Pico della Mirandola',
-                date: '1486',
+                date: 'Finales del siglo XV',
                 image: `${BASE}/humanismo/pico_dignidad.webp`,
                 imageAlt: 'Escudo de armas de la familia Pico',
                 description:
-                    'Pico defendió que el ser humano tiene la libertad de elegir lo que quiere ser. Es uno de los textos que mejor resume la confianza humanista en las capacidades humanas.',
+                    'Para Pico, el hombre tenía la libertad de decidir sobre su propia naturaleza, una capacidad otorgada por Dios. La valoración del individuo no implicó abandonar el cristianismo.',
             },
             {
                 id: 'erasmo',
-                title: 'Elogio de la locura',
-                author: 'Erasmo de Róterdam',
-                date: '1511',
+                title: 'El estudio de los textos cristianos',
+                author: 'Erasmo de Rotterdam',
+                date: 'Siglo XVI',
                 image: `${BASE}/humanismo/erasmo_locura.webp`,
-                imageAlt: 'Ejemplar antiguo del Elogio de la locura',
+                imageAlt: 'Ejemplar antiguo del Elogio de la locura, de Erasmo',
                 description:
-                    'Sátira en la que la Locura habla en primera persona para criticar los vicios de la sociedad y de la Iglesia. Muestra la expansión del humanismo fuera de Italia.',
+                    'Erasmo aplicó conocimientos lingüísticos a la revisión de los textos cristianos. Su caso muestra que los métodos humanistas podían usarse fuera de Italia para atender necesidades distintas.',
             },
         ],
     },
@@ -106,37 +106,37 @@ export const CONTRIBUTIONS: ContributionArea[] = [
         title: 'Arte',
         icon: Palette,
         summary:
-            'El Renacimiento renovó el arte al recuperar la representación de la figura humana, el estudio de la naturaleza y el uso de la perspectiva, logrando un mayor realismo y expresión.',
+            'La representación del cuerpo y del espacio dejó de depender solo de convenciones heredadas y se convirtió en un problema que podía estudiarse mediante la observación y la geometría.',
         works: [
             {
                 id: 'gioconda',
                 title: 'La Gioconda',
                 author: 'Leonardo da Vinci',
-                date: 'c. 1503–1519',
+                date: 'Inicios del siglo XVI',
                 image: `${BASE}/arte/gioconda.webp`,
                 imageAlt: 'La Gioconda, de Leonardo da Vinci',
                 description:
-                    'Leonardo usó el sfumato, una transición suave entre luces y sombras, para dar vida al rostro y fundir la figura con el paisaje. Es uno de los retratos más estudiados de la historia.',
+                    'Las investigaciones de Leonardo sobre la luz y el cuerpo humano no eran ajenas a la pintura: le proporcionaban medios para comprender aquello que buscaba representar.',
             },
             {
                 id: 'atenas',
                 title: 'La escuela de Atenas',
-                author: 'Rafael',
-                date: '1509–1511',
+                author: 'Rafael Sanzio',
+                date: 'Pontificado de Julio II',
                 image: `${BASE}/arte/escuela_atenas.webp`,
                 imageAlt: 'La escuela de Atenas, de Rafael',
                 description:
-                    'Representa el ideal humanista al reunir a grandes pensadores de la Antigüedad, con Platón y Aristóteles en el centro, en un espacio armónico construido con una perspectiva monumental.',
+                    'La presencia de filósofos antiguos en una obra destinada al Vaticano no significa que el papado adoptara todas sus ideas: muestra que el conocimiento filosófico podía tener un lugar dentro de un proyecto cultural cristiano.',
             },
             {
                 id: 'venus',
                 title: 'El nacimiento de Venus',
                 author: 'Sandro Botticelli',
-                date: 'c. 1484–1486',
+                date: 'Finales del siglo XV',
                 image: `${BASE}/arte/nacimiento_venus.webp`,
                 imageAlt: 'El nacimiento de Venus, de Botticelli',
                 description:
-                    'Un tema de la mitología clásica pintado a gran escala, algo poco común en la Edad Media. Refleja el interés de los círculos humanistas florentinos por la Antigüedad.',
+                    'Los temas mitológicos en la obra de Botticelli muestran la ampliación de los intereses artísticos de la sociedad florentina, sin que ello significara abandonar las representaciones religiosas.',
             },
         ],
     },
@@ -145,37 +145,27 @@ export const CONTRIBUTIONS: ContributionArea[] = [
         title: 'Ciencia',
         icon: Orbit,
         summary:
-            'La observación directa y la experiencia empezaron a ganar peso frente a la autoridad de los textos antiguos. La anatomía, la astronomía y el estudio de la naturaleza dieron pasos decisivos.',
+            'La experiencia permitió evaluar las explicaciones antiguas y las matemáticas relacionar los fenómenos observados. Aun así, no se estableció un método científico único: Bacon y Descartes lo sistematizarían en el siglo XVII.',
         works: [
             {
                 id: 'vesalio',
                 title: 'De humani corporis fabrica',
-                author: 'Andrés Vesalio',
+                author: 'Andreas Vesalio',
                 date: '1543',
                 image: `${BASE}/ciencia/vesalio_fabrica.webp`,
                 imageAlt: 'Láminas anatómicas de la Fabrica de Vesalio',
                 description:
-                    'Basado en disecciones realizadas por el propio autor, corrigió errores de Galeno, la autoridad médica antigua. Sus grabados detallados cambiaron la enseñanza de la anatomía.',
+                    'Vesalio presentó los resultados de sus disecciones, que mostraron errores de Galeno y validaron la observación directa. No ignoró a Galeno: tuvo que comprenderlo para compararlo con lo que observaba.',
             },
             {
                 id: 'copernico',
-                title: 'De revolutionibus orbium coelestium',
+                title: 'La propuesta heliocéntrica',
                 author: 'Nicolás Copérnico',
                 date: '1543',
                 image: `${BASE}/ciencia/copernico_revolutionibus.webp`,
                 imageAlt: 'Portada de De revolutionibus, de Copérnico',
                 description:
-                    'Propuso que la Tierra y los planetas giran alrededor del Sol. Este modelo heliocéntrico desafió la visión tradicional y abrió el camino a la revolución científica.',
-            },
-            {
-                id: 'agricola',
-                title: 'De re metallica',
-                author: 'Georgius Agricola',
-                date: '1556',
-                image: `${BASE}/ciencia/agricola_metallica.webp`,
-                imageAlt: 'Grabado de De re metallica, de Agricola',
-                description:
-                    'Tratado sobre minería y metalurgia basado en la observación de las técnicas de su tiempo. Sus grabados muestran el interés renacentista por el conocimiento práctico.',
+                    'Su teoría modificó la posición atribuida a la Tierra, aunque no resolvió todos los problemas de la astronomía. Las observaciones de Tycho Brahe y los cálculos de Kepler fueron necesarios para ampliarla y corregirla.',
             },
         ],
     },
@@ -184,37 +174,27 @@ export const CONTRIBUTIONS: ContributionArea[] = [
         title: 'Pensamiento político',
         icon: Scale,
         summary:
-            'Los pensadores del Renacimiento analizaron el poder a partir de la historia y la experiencia, y no solo desde la moral religiosa. Reflexionaron sobre el Estado, el gobierno y la sociedad ideal.',
+            'En Florencia, la historia de la República romana sirvió para pensar la libertad, los deberes del ciudadano y el gobierno. Después, Maquiavelo analizó el poder a partir de la experiencia política y la historia.',
         works: [
             {
                 id: 'principe',
                 title: 'El príncipe',
                 author: 'Nicolás Maquiavelo',
-                date: '1513',
+                date: 'Inicios del siglo XVI',
                 image: `${BASE}/politica/maquiavelo_principe.webp`,
                 imageAlt: 'Retrato grabado de Nicolás Maquiavelo',
                 description:
-                    'Maquiavelo describió cómo se conquista y se conserva el poder, separando el análisis político de los ideales morales tradicionales. Se publicó en 1532, después de su muerte.',
+                    'Maquiavelo vio al Estado como una entidad autosuficiente, separada del ámbito divino. Los problemas del Estado podían estudiarse a partir de alianzas, intereses y decisiones de los gobernantes, como las de César Borgia.',
             },
             {
                 id: 'discursos',
-                title: 'Discursos sobre la primera década de Tito Livio',
+                title: 'Discursos sobre Tito Livio',
                 author: 'Nicolás Maquiavelo',
-                date: 'c. 1513–1517',
+                date: 'Inicios del siglo XVI',
                 image: `${BASE}/politica/maquiavelo_discursos.webp`,
                 imageAlt: 'Portada de una edición antigua de los Discursos de Maquiavelo',
                 description:
-                    'A partir de la historia de la República romana, Maquiavelo reflexiona sobre las virtudes de las repúblicas y la participación de los ciudadanos.',
-            },
-            {
-                id: 'utopia',
-                title: 'Utopía',
-                author: 'Tomás Moro',
-                date: '1516',
-                image: `${BASE}/politica/moro_utopia.webp`,
-                imageAlt: 'Portada de una edición antigua de Utopía',
-                description:
-                    'Moro imaginó una isla con una sociedad ideal para criticar los problemas de la Inglaterra de su tiempo. La palabra "utopía" nació con esta obra.',
+                    'Muestran que su interés político no se limitó a la conservación de los principados. Su pensamiento respondió a la crisis iniciada en 1494 y a las dificultades de los gobiernos florentinos.',
             },
         ],
     },
@@ -223,37 +203,37 @@ export const CONTRIBUTIONS: ContributionArea[] = [
         title: 'Imprenta',
         icon: ScrollText,
         summary:
-            'La imprenta de tipos móviles permitió producir libros más rápido y en mayor cantidad. Las ideas humanistas, científicas y religiosas circularon por Europa como nunca antes.',
+            'La imprenta convirtió la difusión del conocimiento en lo que Wells llamó “un amplio torrente”. Los humanistas aportaron los conocimientos para revisar los textos y los impresores los medios para que llegaran a otras personas.',
         works: [
             {
                 id: 'gutenberg',
-                title: 'Biblia de Gutenberg',
+                title: 'La imprenta en Europa',
                 author: 'Johannes Gutenberg',
-                date: 'c. 1455',
+                date: 'Siglo XV',
                 image: `${BASE}/imprenta/biblia_gutenberg.webp`,
                 imageAlt: 'Página de la Biblia de Gutenberg',
                 description:
-                    'Primer gran libro impreso en Europa con tipos móviles metálicos. Demostró que la imprenta podía igualar la calidad de los manuscritos copiados a mano.',
+                    'Gutenberg no desarrolló el humanismo italiano, pero proporcionó los medios para la circulación de sus aportes. Antes fue necesario disponer de papel: según Wells, el papel hizo posible el renacer intelectual de Europa.',
             },
             {
-                id: 'nuremberg',
-                title: 'Crónica de Núremberg',
-                author: 'Hartmann Schedel',
-                date: '1493',
+                id: 'imagenes',
+                title: 'Imágenes y mapas impresos',
+                author: 'Grabado impreso',
+                date: 'Siglo XV',
                 image: `${BASE}/imprenta/cronica_nuremberg.webp`,
                 imageAlt: 'Vista de una ciudad en la Crónica de Núremberg',
                 description:
-                    'Una historia del mundo ilustrada con cientos de grabados de ciudades y personajes. Muestra cómo la imprenta combinó texto e imagen a gran escala.',
+                    'Para Eisenstein, que lectores dispersos pudieran ver imágenes, mapas y diagramas idénticos fue en sí una revolución. Un mapa impreso podía examinarse, compararse y corregirse.',
             },
             {
-                id: 'hypnerotomachia',
-                title: 'Hypnerotomachia Poliphili',
+                id: 'manuzio',
+                title: 'La imprenta de Aldo Manuzio',
                 author: 'Aldo Manuzio (impresor)',
-                date: '1499',
+                date: '1493',
                 image: `${BASE}/imprenta/hypnerotomachia.webp`,
-                imageAlt: 'Páginas de la Hypnerotomachia Poliphili',
+                imageAlt: 'Páginas de la Hypnerotomachia Poliphili, impresa por Aldo Manuzio',
                 description:
-                    'Impreso en Venecia por Aldo Manuzio, es célebre por la armonía entre su tipografía y sus grabados. Se considera uno de los libros más bellos del Renacimiento.',
+                    'En 1493 Manuzio estableció en Venecia una imprenta para publicar obras griegas y latinas precisas y fáciles de transportar. Hacia 1515 había publicado unas 130 ediciones, entre ellas las obras de Aristóteles en cinco volúmenes.',
             },
         ],
     },

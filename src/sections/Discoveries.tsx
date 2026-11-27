@@ -6,7 +6,7 @@ import { EVENTS } from '../data/events'
 
 export function Discoveries()
 {
-    const [activeIndex, setActiveIndex] = useState(3)
+    const [activeIndex, setActiveIndex] = useState(0)
     const event = EVENTS[activeIndex]
     const total = EVENTS.length
 

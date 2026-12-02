@@ -8,6 +8,7 @@ import { DayNightCycle, getSkyState } from "../controls/DayNightCycle";
 import LandmarkCamera, { type CameraRequest } from "../cameras/LandmarkCamera";
 import LandmarkMarkers from "../ui/LandmarkMarkers";
 import CityModel from "../scenes/CityModel";
+import { ArrowLeft, CalendarDays } from "lucide-react";
 
 import "./environment.css";
 
@@ -64,6 +65,21 @@ export default function EnvironmentViewer()
         frame = window.requestAnimationFrame(tick);
         return () => window.cancelAnimationFrame(frame);
     }, []);
+
+    useEffect(() =>
+    {
+        if (!selectedId)
+            return;
+
+        function onKeyDown(event: KeyboardEvent)
+        {
+            if (event.key === "Escape")
+                setSelectedId(null);
+        }
+
+        window.addEventListener("keydown", onKeyDown);
+        return () => window.removeEventListener("keydown", onKeyDown);
+    }, [selectedId]);
 
     function changeCity(next: CityId)
     {
@@ -149,14 +165,32 @@ export default function EnvironmentViewer()
 
             {selected ?
             (
-                <aside key={`${city}-${selected.id}`} className={`env-place-card ${selected.point[0] > 0 ? "env-place-card--left" : ""}`} aria-label="Información del punto de interés">
-                    <button type="button" className="env-place-close" onClick={closeInfo} aria-label="Cerrar ficha">×</button>
-                    <span className="env-place-eyebrow">{selected.number} / {selected.category.toUpperCase()}</span>
-                    <h3>{selected.title}</h3>
-                    <span className="env-place-period">{selected.period}</span>
-                    <p className="env-place-lead">{selected.short}</p>
-                    <p className="env-place-body">{selected.body}</p>
-                    <button type="button" className="env-back-button" onClick={showOverview}>Vista general de la ciudad</button>
+                <aside key={`${city}-${selected.id}`} className="env-sheet" aria-label={`Ficha de ${selected.title}`}>
+                    <div className="env-sheet-spine" aria-hidden="true">⚜</div>
+                    <div className="env-sheet-page">
+                        <button type="button" className="env-sheet-close" onClick={closeInfo} aria-label="Cerrar ficha">×</button>
+                        <span className="env-sheet-eyebrow">{selectedCity.label.toUpperCase()} · {selected.category.toUpperCase()}</span>
+                        <h3>{selected.title}</h3>
+                        <span className="env-sheet-period">
+                            <CalendarDays size={18} aria-hidden="true" />
+                            {selected.period}
+                        </span>
+
+                        {selected.image &&
+                        (
+                            <img className="env-sheet-image" src={selected.image.src} alt={selected.image.alt} style={{ objectPosition: selected.image.focus ?? "center" }} />
+                        )}
+
+                        <p className="env-sheet-body">{selected.body}</p>
+
+                        <div className="env-sheet-footer">
+                            <button type="button" className="env-sheet-back" onClick={showOverview}>
+                                <ArrowLeft size={16} aria-hidden="true" />
+                                Volver a la exploración
+                            </button>
+                            {city === "florence" && <img className="env-sheet-engraving" src="/images/environment/florencia_grabado.webp" alt="" aria-hidden="true" />}
+                        </div>
+                    </div>
                 </aside>
             ) :
             (

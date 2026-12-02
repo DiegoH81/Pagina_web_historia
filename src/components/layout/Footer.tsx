@@ -5,7 +5,7 @@ export function Footer()
     return (
         <footer id="referencias" className="relative border-t border-line bg-night py-20 text-cream">
             <div className="mx-auto max-w-[1600px] px-6 lg:px-14">
-                <p className="text-sm font-medium tracking-[0.3em] text-gold uppercase">X · Referencias</p>
+                <p className="text-sm font-medium tracking-[0.3em] text-gold uppercase">Referencias</p>
                 <h2 className="mt-3 font-display text-[clamp(2rem,3.2vw,3.2rem)] leading-[1.05]">
                     Referencias bibliográficas
                 </h2>

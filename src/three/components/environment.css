@@ -314,112 +314,6 @@
     color: #d7ab6d;
 }
 
-.env-place-card
-{
-    position: absolute;
-    z-index: 6;
-    top: 50%;
-    right: clamp(18px, 3.6vw, 48px);
-    transform: translateY(-50%);
-    width: min(344px, calc(100% - 34px));
-    padding: 28px 26px 23px;
-    background: linear-gradient(145deg, #241e1ae9, #111013f0);
-    border: 1px solid #c9a36a6c;
-    border-radius: 3px;
-    box-shadow: 0 20px 60px #000a;
-    backdrop-filter: blur(15px);
-    animation: env-panel-in 350ms ease-out both;
-}
-
-@keyframes env-panel-in
-{
-    from
-    {
-        opacity: 0;
-        transform: translate(14px, -48%);
-    }
-    to
-    {
-        opacity: 1;
-        transform: translate(0, -50%);
-    }
-}
-
-.env-place-close
-{
-    position: absolute;
-    top: 9px;
-    right: 11px;
-    font-size: 25px;
-    color: #efd5ac;
-    background: none;
-    border: none;
-    cursor: pointer;
-}
-
-.env-place-eyebrow
-{
-    display: block;
-    color: #ddb784;
-    font-size: 10px;
-    letter-spacing: 0.20em;
-}
-
-.env-place-card h3
-{
-    margin: 18px 0 6px;
-    font-family: var(--font-display);
-    font-size: 32px;
-    line-height: 1.08;
-    font-weight: 400;
-}
-
-.env-place-period
-{
-    color: #c8b79e;
-    font-size: 12px;
-}
-
-.env-place-lead
-{
-    margin: 22px 0 8px;
-    color: #efd4ac;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.env-place-body
-{
-    font-size: 13px;
-    color: #d2c7b8;
-    line-height: 1.7;
-}
-
-.env-back-button
-{
-    margin-top: 15px;
-    padding: 9px 0;
-    color: #e0b77d;
-    border: 0;
-    border-bottom: 1px solid #d5a76775;
-    background: transparent;
-    font-size: 12px;
-    cursor: pointer;
-}
-
-@media (max-width: 1000px)
-{
-    .env-place-card
-    {
-        right: 18px;
-        width: 290px;
-    }
-    .env-place-card h3
-    {
-        font-size: 27px;
-    }
-}
-
 @media (max-width: 680px)
 {
     .env-landmark-label
@@ -435,39 +329,9 @@
         width: 25px;
         height: 25px;
     }
-    .env-place-card
-    {
-        top: auto;
-        right: 12px;
-        left: 12px;
-        bottom: 175px;
-        transform: none;
-        width: auto;
-        padding: 17px;
-        animation: none;
-    }
-    .env-place-card h3
-    {
-        font-size: 23px;
-        margin: 8px 0 4px;
-    }
-    .env-place-body
-    {
-        max-height: 58px;
-        overflow: auto;
-        line-height: 1.5;
-    }
-    .env-place-lead
-    {
-        margin: 9px 0 4px;
-    }
-    .env-back-button
-    {
-        margin-top: 3px;
-    }
     .env-explore-control
     {
-        bottom: 176px;
+        bottom: 62px;
         left: 15px;
     }
     .env-explore-toggle
@@ -476,30 +340,10 @@
         font-size: 11px;
     }
 }
-@media (min-width: 681px)
-{
-    .env-place-card--left
-    {
-        right: auto;
-        left: clamp(18px, 3.6vw, 48px);
-    }
-}
 
 .env-explore-control
 {
     bottom: 32px;
-}
-
-.env-place-card
-{
-    max-height: calc(100% - 170px);
-    overflow-y: auto;
-}
-
-.env-place-close:hover,
-.env-back-button:hover
-{
-    color: #fff6e6;
 }
 
 .env-sky-glow
@@ -515,24 +359,217 @@
         linear-gradient(0deg, #10101870 0%, transparent 23%, transparent 75%, #100f1770 100%);
 }
 
+/* ---------- Ficha del monumento: panel de pergamino ---------- */
+
+.env-sheet
+{
+    --sheet-ink: #2b1d14;
+    --sheet-red: #8e1b2a;
+    position: absolute;
+    z-index: 8;
+    top: 50%;
+    right: clamp(18px, 3.6vw, 48px);
+    display: flex;
+    width: min(440px, calc(100% - 36px));
+    overflow: hidden;
+    border-radius: 12px;
+    background: #7a1626;
+    box-shadow: 0 24px 60px #000a;
+    transform: translateY(-50%);
+    animation: env-sheet-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes env-sheet-in
+{
+    from { opacity: 0; transform: translateY(-46%) scale(0.97); }
+    to { opacity: 1; transform: translateY(-50%) scale(1); }
+}
+
+/* Lomo granate con la flor de lis */
+.env-sheet-spine
+{
+    flex: none;
+    width: 30px;
+    padding-top: 22px;
+    color: #e2b877;
+    text-align: center;
+    font-size: 18px;
+    line-height: 1;
+    background: linear-gradient(90deg, #5e0f1c, #8e1b2a);
+}
+
+.env-sheet-page
+{
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    padding: 24px 28px 24px;
+    color: var(--sheet-ink);
+    background:
+        radial-gradient(ellipse at 30% 10%, #fbf4e4 0%, transparent 60%),
+        linear-gradient(180deg, #f5ecda 0%, #efe2c8 100%);
+    box-shadow: inset 10px 0 18px -12px #5e0f1c99;
+}
+
+.env-sheet-close
+{
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    width: 34px;
+    height: 34px;
+    color: var(--sheet-ink);
+    font-size: 30px;
+    line-height: 1;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.env-sheet-close:hover
+{
+    color: var(--sheet-red);
+}
+
+.env-sheet-eyebrow
+{
+    display: block;
+    padding-right: 40px;
+    color: var(--sheet-red);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+}
+
+.env-sheet h3
+{
+    margin: 8px 0 6px;
+    font-family: var(--font-display);
+    font-size: clamp(28px, 2.6vw, 34px);
+    font-weight: 400;
+    line-height: 1.08;
+}
+
+.env-sheet-period
+{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 16px;
+    font-family: var(--font-display);
+    font-size: 17px;
+    border-bottom: 1px solid #8e1b2a40;
+}
+
+.env-sheet-period svg
+{
+    color: var(--sheet-red);
+}
+
+.env-sheet-image
+{
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 8;
+    margin-top: 16px;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 10px 24px -14px #2b1d14cc;
+}
+
+.env-sheet-body
+{
+    margin-top: 14px;
+    font-size: 16.5px;
+    line-height: 1.65;
+}
+
+.env-sheet-footer
+{
+    position: relative;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #8e1b2a26;
+}
+
+.env-sheet-back
+{
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 18px;
+    color: #fbefdc;
+    font-family: var(--font-display);
+    font-size: 14px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--sheet-red);
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.env-sheet-back:hover,
+.env-sheet-back:focus-visible
+{
+    background: #6e1220;
+}
+
+/* Grabado de Florencia como sello decorativo al pie */
+.env-sheet-engraving
+{
+    position: absolute;
+    right: -10px;
+    bottom: -28px;
+    width: 46%;
+    max-height: 80px;
+    object-fit: cover;
+    object-position: top;
+    opacity: 0.55;
+    pointer-events: none;
+    mask-image: linear-gradient(to right, transparent, black 35%);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 35%);
+}
+
 @media (max-width: 680px)
 {
-    .env-place-card
+    .env-sheet
     {
-        bottom: 65px;
-        max-height: 44%;
+        top: auto;
+        right: 12px;
+        bottom: 60px;
+        left: 12px;
+        width: auto;
+        transform: none;
+        animation: none;
     }
-
-    .env-explore-control
+    .env-sheet-spine
     {
-        bottom: 62px;
+        display: none;
     }
-
+    .env-sheet-page
+    {
+        box-shadow: none;
+        padding: 18px 18px 20px;
+    }
+    .env-sheet-image
+    {
+        aspect-ratio: 16 / 7;
+    }
+    .env-sheet h3
+    {
+        font-size: 24px;
+    }
+    .env-sheet-body
+    {
+        font-size: 15px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce)
 {
-    .env-place-card
+    .env-sheet
     {
         animation: none;
     }

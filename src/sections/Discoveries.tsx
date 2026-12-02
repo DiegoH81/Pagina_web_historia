@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useState, type KeyboardEvent } from 'react'
 import { EventTimeline } from '../components/interactive/EventTimeline'
 import { EVENTS } from '../data/events'
+import { DISCOVERIES_CLOSING, DISCOVERIES_INTRO } from '../data/report'
 
 export function Discoveries()
 {
@@ -70,6 +71,9 @@ export function Discoveries()
                         <p className="text-sm font-medium tracking-[0.3em] text-cream/80 uppercase">
                             V · Novedades y descubrimientos
                         </p>
+                        <p className="mt-4 max-w-xl text-[clamp(0.98rem,1.05vw,1.08rem)] leading-relaxed text-cream-muted">
+                            {activeIndex === total - 1 ? DISCOVERIES_CLOSING : DISCOVERIES_INTRO}
+                        </p>
 
                         <AnimatePresence mode="wait">
                             <motion.div
@@ -91,6 +95,9 @@ export function Discoveries()
 
                                 <p className="mt-5 max-w-xl text-[clamp(1.1rem,1.3vw,1.3rem)] leading-relaxed text-cream/90">
                                     {event.description}
+                                </p>
+                                <p className="mt-3 text-sm font-semibold tracking-[0.12em] text-gold uppercase">
+                                    ({event.source})
                                 </p>
 
                                 <span className="mt-6 inline-block rounded-sm border border-gold px-4 py-1.5 text-sm font-medium tracking-[0.25em] text-gold uppercase">

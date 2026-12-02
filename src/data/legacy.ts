@@ -1,3 +1,5 @@
+import type { ReportBlock } from '../types'
+
 export type PlaceType = 'origen' | 'europa' | 'america'
 
 export interface LegacyPlace
@@ -11,8 +13,10 @@ export interface LegacyPlace
     minor?: boolean
     image: string
     imageAlt: string
-    description: string
-    highlights: string
+    /** Texto del informe (secciones 2, 3 y 8) sobre este lugar */
+    blocks: ReportBlock[]
+    /** Resumen breve, en una línea */
+    highlights?: string
 }
 
 const BASE = '/images/legacy'
@@ -37,9 +41,11 @@ export const PLACES: LegacyPlace[] = [
         labelSide: 'right',
         image: `${BASE}/florence.webp`,
         imageAlt: 'Florencia con la cúpula de Santa Maria del Fiore',
-        description:
-            'Centro del Quattrocento. Su desarrollo económico y urbano, sus familias de comerciantes y banqueros y su tradición republicana favorecieron nuevos intereses culturales.',
-        highlights: 'Humanismo cívico, mecenazgo de los Médici, perspectiva y arquitectura.',
+        blocks: [
+            { kind: 'p', text: 'Centro del Quattrocento. En Florencia, el comercio y la banca favorecieron la actividad cultural de familias como los Médici.' },
+            { kind: 'p', text: 'La educación humanista y la revisión de los conocimientos mediante la experiencia constituyeron antecedentes de la ciencia moderna. La valoración del pensamiento clásico y del juicio individual continúa presente en la educación y la cultura occidental.' },
+        ],
+        highlights: 'Humanismo, mecenazgo de los Médici, perspectiva y arquitectura.',
     },
     {
         id: 'roma',
@@ -51,9 +57,10 @@ export const PLACES: LegacyPlace[] = [
         labelSide: 'right',
         image: `${BASE}/rome.webp`,
         imageAlt: 'Vista de Roma',
-        description:
-            'Centro del Cinquecento. Los papas buscaron recuperar la importancia de la ciudad y, según King, hacia 1500 Roma se había convertido en el principal centro de innovación artística de Occidente.',
-        highlights: 'Mecenazgo de papas y cardenales: Bramante, Miguel Ángel y Rafael.',
+        blocks: [
+            { kind: 'p', text: 'Centro del Cinquecento. El papado impulsó grandes proyectos artísticos y arquitectónicos, como la Capilla Sixtina y la nueva basílica de San Pedro, que incorporaron los conocimientos clásicos a obras cristianas.' },
+        ],
+        highlights: 'Mecenazgo papal: Julio II, Miguel Ángel y Rafael.',
     },
     {
         id: 'alemania',
@@ -65,9 +72,11 @@ export const PLACES: LegacyPlace[] = [
         labelSide: 'right',
         image: `${BASE}/nuremberg.webp`,
         imageAlt: 'Vista de Núremberg',
-        description:
-            'Conrad Celtis promovió los estudios humanísticos tras viajar a Italia y Philip Melanchthon incorporó los estudios clásicos a la formación escolar y universitaria. Alberto Durero incorporó la perspectiva, las proporciones humanas y los motivos clásicos tras su contacto con artistas italianos.',
-        highlights: 'Los aportes italianos no se reprodujeron: se adaptaron a otras tradiciones.',
+        blocks: [
+            { kind: 'p', text: 'Desde Italia, los conocimientos renacentistas se difundieron hacia otras regiones europeas. El comercio favoreció los intercambios con Alemania y otros territorios del Renacimiento nórdico, mientras que las relaciones políticas con Italia y la expansión española contribuyeron a su transmisión hacia España y América. King (2017, p. 337) señala:' },
+            { kind: 'quote', text: 'There was no single ‘European Renaissance’ outside of Italy but several different local and national expressions of the Renaissance phenomenon.', cite: 'King (2017, p. 337)' },
+            { kind: 'p', text: 'Cada sociedad adaptó los conocimientos renacentistas a sus propias necesidades, en lugar de reproducir la cultura italiana.' },
+        ],
     },
     {
         id: 'mexico',
@@ -78,9 +87,9 @@ export const PLACES: LegacyPlace[] = [
         labelSide: 'left',
         image: `${BASE}/mexico_city.webp`,
         imageAlt: 'Vista de la Ciudad de México',
-        description:
-            'La expansión europea llevó a América conocimientos artísticos y arquitectónicos, ligados a la conquista, los virreinatos y la evangelización. El arte religioso fue un medio de evangelización y dependió de los materiales, las técnicas y las tradiciones de cada región.',
-        highlights: 'Influencia indirecta, a través de manifestaciones posteriores como el barroco.',
+        blocks: [
+            { kind: 'p', text: 'La influencia renacentista llegó al Perú mediante la transmisión de conocimientos artísticos europeos durante el virreinato. En el contexto de la respuesta católica a la Reforma y del Concilio de Trento, las imágenes religiosas sirvieron como medio para transmitir las enseñanzas cristianas y favorecer la evangelización.' },
+        ],
     },
     {
         id: 'arequipa',
@@ -91,9 +100,14 @@ export const PLACES: LegacyPlace[] = [
         labelSide: 'left',
         image: `${BASE}/arequipa.webp`,
         imageAlt: 'Vista de Arequipa',
-        description:
-            'En el virreinato acogió obras de los italianos Bernardo Bitti y Mateo Pérez de Alesio. La portada de la Compañía de Jesús une columnas clásicas con ornamentación tallada en sillar, y la Catedral, reconstruida tras el incendio de 1844 por el arequipeño Lucas Poblete, tiene “fuertes llamamientos a la arquitectura italiana”.',
-        highlights: 'Barroco virreinal y neoclasicismo: una influencia adaptada, nunca pasiva.',
+        blocks: [
+            { kind: 'p', text: 'Respecto a Arequipa, De Nicolo (2021, p. 41) señala que la ciudad:' },
+            { kind: 'quote', text: 'Ya en el período virreinal acogió importantes obras de artistas italianos como Bernardo Bitti (1548-1610) y Mateo Pérez de Alesio (c. 1547-c. 1606).', cite: 'De Nicolo (2021, p. 41)' },
+            { kind: 'p', text: 'La presencia de estos artistas, vinculados al manierismo, permite reconocer la influencia de la tradición italiana. A ellos se suma Angelino Medoro, cuyo retrato póstumo de Santa Rosa de Lima es otro ejemplo de esta influencia en el Perú. Sin embargo, los artistas locales incorporaron materiales, símbolos y tradiciones propios a los estilos europeos. Este mestizaje artístico puede apreciarse en la iglesia de la Compañía de Jesús y en la decoración de la Casa Ricketts. Estas construcciones no son ejemplos directos del Renacimiento, sino expresiones posteriores del Barroco arequipeño que reinterpretaron conocimientos anteriores.' },
+            { kind: 'p', text: 'Posteriormente, el interés por la arquitectura clásica volvió a manifestarse en el neoclasicismo. De Nicolo (2021, p. 36), respecto a Lucas Poblete y la reconstrucción de la Catedral de Arequipa, señala que este:' },
+            { kind: 'quote', text: 'Diseñó un edificio con fuertes llamamientos a la arquitectura italiana.', cite: 'De Nicolo (2021, p. 36)' },
+            { kind: 'p', text: 'Estos ejemplos permiten comprender que Arequipa no reprodujo el Renacimiento italiano, sino que incorporó indirectamente parte de su legado a la formación de su identidad cultural.' },
+        ],
     },
 ]
 

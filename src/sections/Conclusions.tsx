@@ -1,4 +1,5 @@
 import { motion } from 'motion/react'
+import { CONCLUSIONS } from '../data/report'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
@@ -40,10 +41,23 @@ export function Conclusions()
                     transition={{ duration: 1.2, delay: 0.2, ease: EASE }}
                     className="mt-8 font-display text-[clamp(1.5rem,2.5vw,2.6rem)] leading-[1.35] text-cream [text-shadow:0_2px_20px_rgba(0,0,0,0.8)]"
                 >
-                    <span className="text-gold italic">El Renacimiento</span> recuperó los conocimientos de Grecia y Roma para
-                    comprender las necesidades de una sociedad distinta. Su importancia no está solo en haber recuperado el
-                    pasado, sino en haber demostrado las posibilidades de comprenderlo y hacerlo nuevamente propio.
+                    {CONCLUSIONS[0]}
                 </motion.p>
+
+                <div className="mx-auto mt-10 max-w-3xl space-y-5 text-center">
+                    {CONCLUSIONS.slice(1).map((paragraph, index) => (
+                        <motion.p
+                            key={paragraph}
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, amount: 0.5 }}
+                            transition={{ duration: 0.9, delay: 0.15 * index, ease: EASE }}
+                            className="text-[clamp(1.05rem,1.25vw,1.25rem)] leading-relaxed text-cream/90 [text-shadow:0_2px_12px_rgba(0,0,0,0.9)]"
+                        >
+                            {paragraph}
+                        </motion.p>
+                    ))}
+                </div>
             </div>
 
             <p className="absolute right-6 bottom-6 text-right text-sm text-cream-muted lg:right-14">

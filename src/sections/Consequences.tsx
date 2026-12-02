@@ -1,7 +1,9 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 import { BeforeAfterCompare } from '../components/interactive/BeforeAfterCompare'
+import { Blockquote } from '../components/ui/Blockquote'
 import { CONSEQUENCES } from '../data/consequences'
+import { CONSEQUENCES_INTRO } from '../data/report'
 
 export function Consequences()
 {
@@ -19,12 +21,12 @@ export function Consequences()
                     <h2 className="mt-3 font-display text-[clamp(2.5rem,4.5vw,4.5rem)] leading-[1.05]">
                         Un mundo en <span className="text-gold">transformación</span>
                     </h2>
-                    <p className="mt-3 text-[clamp(1.1rem,1.3vw,1.3rem)] text-cream-muted">
-                        Cambios en el arte, el conocimiento, la ciencia, la religión y la política, con sus límites.
+                    <p className="mt-5 max-w-4xl text-[clamp(1.1rem,1.3vw,1.3rem)] leading-relaxed text-cream/85">
+                        {CONSEQUENCES_INTRO}
                     </p>
                 </div>
 
-                <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" role="tablist" aria-label="Áreas de cambio">
+                <div className="mt-12 grid grid-cols-2 gap-3 lg:grid-cols-4" role="tablist" aria-label="Áreas de cambio">
                     {CONSEQUENCES.map((item) =>
                     {
                         const Icon = item.icon
@@ -68,9 +70,11 @@ export function Consequences()
                     >
                         <ActiveIcon size={40} strokeWidth={1.25} className="text-gold" />
                         <div>
+                            <h3 className="mb-3 font-display text-[clamp(1.5rem,1.9vw,2rem)] text-cream">{active.title}</h3>
                             <p className="text-[clamp(1.05rem,1.2vw,1.2rem)] leading-relaxed text-cream/90">
                                 {active.summary}
                             </p>
+                            {active.quote && <Blockquote quote={active.quote} tone="dark" className="mt-5 text-[clamp(1.05rem,1.2vw,1.2rem)]" />}
                             <p className="mt-4 border-l-2 border-gold/60 pl-4 text-[clamp(0.98rem,1.05vw,1.08rem)] leading-relaxed text-cream-muted">
                                 {active.nuance}
                             </p>

@@ -1,7 +1,8 @@
 import { Feather, type LucideIcon } from 'lucide-react'
 import { useId, type ReactNode } from 'react'
 
-interface ParchmentCardProps {
+interface ParchmentCardProps
+{
     title: string
     children: ReactNode
     label?: string
@@ -55,9 +56,9 @@ export function ParchmentCard({ title, children, label, icon: Icon = Feather }: 
                     <span className="h-px flex-1 bg-current opacity-70" />
                 </div>
 
-                <p className="mt-4 font-display text-[clamp(1.05rem,1.15cqw,1.2rem)] leading-relaxed text-[#4a2e1a]">
+                <div className="mt-4 font-display text-[clamp(1rem,1.05cqw,1.15rem)] leading-relaxed text-[#4a2e1a]">
                     {children}
-                </p>
+                </div>
 
                 {label && (
                     <p className="mt-5 text-xs font-semibold tracking-[0.2em] text-[#8e1b2a] uppercase">{label}</p>

@@ -1,5 +1,15 @@
 import type { CityId } from "./environment";
 
+export interface LandmarkImage
+{
+    src: string;
+    alt: string;
+    caption: string;
+    credit?: string;
+    /** Punto visible de la imagen (CSS object-position) */
+    focus?: string;
+}
+
 export interface Landmark
 {
     id: string;
@@ -8,10 +18,14 @@ export interface Landmark
     period: string;
     category: string;
     short: string;
+    /** Resumen que se muestra en la ficha */
     body: string;
+    image?: LandmarkImage;
     point: [number, number, number];
     distance: number;
 }
+
+const IMG = `${import.meta.env.BASE_URL}images`;
 
 export const landmarks: Record<CityId, Landmark[]> =
 {
@@ -20,31 +34,59 @@ export const landmarks: Record<CityId, Landmark[]> =
         {
             id: "duomo", number: "01", title: "Santa María del Fiore", period: "Quattrocento",
             category: "Arquitectura", short: "La cúpula de Brunelleschi",
-            body: "Brunelleschi debía culminar esta catedral gótica y para ello necesitó dominar la tradición constructiva anterior. Su cúpula, una de las obras más representativas del Quattrocento, resolvió un problema heredado de la Edad Media.",
+            body: "La cúpula diseñada por Filippo Brunelleschi integró principios arquitectónicos clásicos sobre una construcción gótica y desarrolló nuevos métodos constructivos (King, 2017, pp. 128-129). Demuestra que el Renacimiento no consistió en copiar edificios romanos, sino en usar sus conocimientos como base para nuevas soluciones.",
+            image:
+            {
+                src: `${IMG}/contributions/arquitectura/cupula_florencia.webp`,
+                alt: "Cúpula de la catedral de Florencia",
+                caption: "Cúpula de Santa Maria del Fiore, Florencia."
+            },
             point: [25, 37, -52], distance: 78
         },
         {
             id: "medici", number: "02", title: "Palacio Médici", period: "Siglo XV",
             category: "Mecenazgo", short: "La familia que impulsó las artes",
-            body: "De origen modesto, los Médici se convirtieron en banqueros y políticos poderosos, con negocios fuera de Italia. Llegaron a dominar la vida política y cultural de Florencia; Cosme apoyó la recuperación de manuscritos y el trabajo de Ficino.",
+            body: "Residencia de los Médici, banqueros de origen modesto que llegaron a dominar la vida política y cultural de Florencia (King, 2017, p. 237). Su riqueza les permitió financiar la actividad cultural mediante el mecenazgo: Cosme de Médici apoyó la recuperación de manuscritos y a los humanistas.",
+            image:
+            {
+                src: `${IMG}/environment/palazzo_medici.webp`,
+                alt: "Fachada del Palacio Médici Riccardi en Florencia",
+                caption: "Palacio Médici Riccardi, Florencia.",
+                credit: "Foto: Yair Haklai · CC BY-SA 3.0 · Wikimedia Commons"
+            },
             point: [-68, 19, -49], distance: 72
         },
         {
             id: "vecchio", number: "03", title: "Palazzo Vecchio", period: "República de Florencia",
             category: "Política", short: "El poder cívico de Florencia",
-            body: "Sede del gobierno de la república. Desde 1375, el canciller Coluccio Salutati usó la historia romana para defender la libertad de Florencia: la actividad humanística y la vida cívica quedaron unidas.",
+            body: "Sede del gobierno de la república de Florencia. Aquí el estudio de la cultura romana sirvió para comprender cuestiones de libertad y gobierno: desde Salutati, la actividad humanista y la vida cívica florentina estuvieron unidas (Quillen, 2004, p. 43).",
+            image:
+            {
+                src: `${IMG}/environment/palazzo_vecchio.webp`,
+                alt: "Palazzo Vecchio en la Piazza della Signoria, Florencia",
+                caption: "Palazzo Vecchio, Florencia.",
+                credit: "Foto: Jebulon · CC0 · Wikimedia Commons",
+                focus: "center 30%"
+            },
             point: [63, 46, -11], distance: 77
         },
         {
             id: "ponte", number: "04", title: "Ponte Vecchio", period: "Florencia comercial",
             category: "Comercio", short: "Tiendas sobre el Arno",
-            body: "Un puente con tiendas a los lados. Gran parte de la élite florentina debía su posición al comercio, la banca y el gobierno de la ciudad, y no a una aristocracia hereditaria.",
+            body: "Un puente con tiendas a los lados, reflejo de la vida comercial de la ciudad. El comercio requería personas capaces de leer, escribir y calcular, aunque el crecimiento económico no garantizó mejores condiciones de vida para toda la población (Franceschi, 2004, p. 142).",
+            image:
+            {
+                src: `${IMG}/environment/ponte_vecchio.webp`,
+                alt: "Ponte Vecchio sobre el río Arno, Florencia",
+                caption: "Ponte Vecchio sobre el Arno, Florencia.",
+                credit: "Foto: Jebulon · CC0 · Wikimedia Commons"
+            },
             point: [43, 11, 41], distance: 77
         },
         {
             id: "arno", number: "05", title: "Río Arno", period: "Florencia, siglo XV",
             category: "Vida urbana", short: "El río que atraviesa la ciudad",
-            body: "El río atravesaba una ciudad de comercio, banca y producción textil, actividades que requerían conocimientos especializados y que impulsaron a los gremios.",
+            body: "El río atravesaba una ciudad de comercio, banca y artesanía, actividades que redujeron la dependencia económica y social del campo (Wells, 1922, p. 231). Este crecimiento urbano favoreció la formación intelectual fuera de los espacios religiosos.",
             point: [20, 3, 65], distance: 100
         }
     ],
@@ -53,31 +95,66 @@ export const landmarks: Record<CityId, Landmark[]> =
         {
             id: "vaticano", number: "01", title: "Vaticano y Capilla Sixtina", period: "Comienzos del siglo XVI",
             category: "Mecenazgo pontificio", short: "El papado como gran mecenas",
-            body: "Nicolás V reunió manuscritos para la Biblioteca Vaticana y Sixto IV impulsó la construcción de la Capilla Sixtina. Bajo Julio II trabajaron aquí Miguel Ángel y Rafael, autor de La escuela de Atenas.",
+            body: "Bajo Julio II trabajaron aquí Miguel Ángel y Rafael, en proyectos que expresaban la autoridad de la Iglesia. La Capilla Sixtina y La escuela de Atenas incorporaron los conocimientos clásicos, la anatomía y la perspectiva a obras cristianas (King, 2017, pp. 145-146).",
+            image:
+            {
+                src: `${IMG}/events/07-boveda-capilla-sixtina.webp`,
+                alt: "Bóveda de la Capilla Sixtina, pintada por Miguel Ángel",
+                caption: "Bóveda de la Capilla Sixtina, Miguel Ángel (1508-1512)."
+            },
             point: [-105, 35, 19], distance: 91
         },
         {
             id: "castel", number: "02", title: "Castel Sant’Angelo", period: "Antigüedad y Renacimiento",
             category: "Ciudad y defensa", short: "Fortaleza junto al Tíber",
-            body: "Tras Aviñón y el Cisma de Occidente, los papas buscaron recuperar la importancia de Roma restaurando edificios y conservando obras antiguas. Hacia 1500, Roma se había convertido en el principal centro de innovación artística de Occidente, pese a la inestabilidad causada por las invasiones francesas desde 1494 y la posterior intervención española.",
+            body: "Fortaleza junto al Tíber, en una época en que la pólvora cambiaba el valor de las fortificaciones. Su creciente uso redujo las ventajas defensivas de las fortalezas y modificó la forma en que los señores conservaban su poder territorial (Wells, 1922, p. 253).",
+            image:
+            {
+                src: `${IMG}/environment/castel_santangelo.webp`,
+                alt: "Castel Sant'Angelo al atardecer, Roma",
+                caption: "Castel Sant’Angelo, Roma.",
+                credit: "Foto: Jebulon · CC0 · Wikimedia Commons"
+            },
             point: [-40, 34, -51], distance: 79
         },
         {
             id: "panteon", number: "03", title: "Panteón", period: "Monumento romano antiguo",
             category: "Legado clásico", short: "El modelo de la arquitectura antigua",
-            body: "Los papas promovieron la conservación de manuscritos y esculturas antiguas. Según Najemy, el humanismo romano apoyó la apropiación de la grandeza imperial antigua por parte del papado.",
+            body: "Templo de la Roma antigua conservado en el centro de la ciudad. Su presencia facilitó el acercamiento a la Antigüedad, pero lo importante fue estudiar los principios de estas obras y aplicarlos a las necesidades del presente (King, 2017, p. 73).",
+            image:
+            {
+                src: `${IMG}/environment/panteon.webp`,
+                alt: "Fachada del Panteón de Roma",
+                caption: "Panteón, Roma.",
+                credit: "Foto: Julian Lupyan · CC0 · Wikimedia Commons"
+            },
             point: [51, 25, -31], distance: 86
         },
         {
             id: "coliseo", number: "04", title: "Coliseo", period: "Monumento romano antiguo",
             category: "Antigüedad clásica", short: "El pasado presente en Roma",
-            body: "Las construcciones romanas seguían presentes en Italia, pero su sola existencia no bastó: fue el interés por conocerlas y comprenderlas lo que les dio una nueva importancia.",
+            body: "Las ruinas romanas mantenían presente la Antigüedad, cuyos conocimientos sirvieron de base para nuevos aportes (King, 2017, p. 73).",
+            image:
+            {
+                src: `${IMG}/environment/coliseo.webp`,
+                alt: "Coliseo y Foro romano, Roma",
+                caption: "Coliseo y Foro romano, Roma.",
+                credit: "Foto: Wilfredor · CC0 · Wikimedia Commons"
+            },
             point: [105, 22, -43], distance: 100
         },
         {
             id: "tempietto", number: "05", title: "Tempietto de Bramante", period: "Cinquecento",
             category: "Arquitectura", short: "Equilibrio y formas clásicas",
-            body: "Obra de Bramante, el arquitecto al que Julio II encargó en 1506 la nueva basílica de San Pedro. Comprender la tradición antigua no exigía conservar las funciones originales de sus construcciones.",
+            body: "Obra de Bramante que reinterpreta las formas de la arquitectura clásica. Bramante fue también el arquitecto de la nueva basílica de San Pedro, impulsada por Julio II para expresar la autoridad de la Iglesia (King, 2017, p. 146).",
+            image:
+            {
+                src: `${IMG}/environment/tempietto.webp`,
+                alt: "Tempietto de San Pietro in Montorio, Roma",
+                caption: "Tempietto de San Pietro in Montorio, Roma.",
+                credit: "Foto: Labicanense · CC BY 4.0 · Wikimedia Commons",
+                focus: "center 40%"
+            },
             point: [-92, 27, 82], distance: 79
         },
         {
@@ -90,6 +167,13 @@ export const landmarks: Record<CityId, Landmark[]> =
             id: "puente", number: "07", title: "Ponte Sant’Angelo", period: "Puente de origen romano",
             category: "Conexiones urbanas", short: "El camino hacia el Vaticano",
             body: "Este puente cruzaba el Tíber junto al castillo y era una de las vías de acceso al Vaticano.",
+            image:
+            {
+                src: `${IMG}/environment/ponte_santangelo.webp`,
+                alt: "Ponte Sant'Angelo y Castel Sant'Angelo, Roma",
+                caption: "Ponte Sant’Angelo y Castel Sant’Angelo, Roma.",
+                credit: "Foto: AngMoKio · CC BY-SA 2.5 · Wikimedia Commons"
+            },
             point: [-9, 8, -43], distance: 80
         }
     ]

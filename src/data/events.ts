@@ -5,6 +5,7 @@ export interface HistoricalEvent
     title: string
     shortTitle: string
     description: string
+    source: string
     place: string
     image: string
     imageAlt: string
@@ -15,15 +16,17 @@ const BASE = '/images/events'
 
 export const EVENTS: HistoricalEvent[] = [
     {
-        id: 'ptolomeo',
-        date: 'Inicios del s. XV',
-        title: 'La Geografía de Ptolomeo',
-        shortTitle: 'La Geografía de Ptolomeo',
+        id: 'imprenta',
+        date: 'Siglo XV',
+        title: 'La imprenta',
+        shortTitle: 'La imprenta',
         description:
-            'Recuperada y traducida al latín, ubicaba los lugares mediante coordenadas y ofrecía una forma organizada de representar el mundo. Pese a sus errores, reafirmó que la Tierra era una esfera, algo que los estudiosos ya sabían.',
+            'Una de las condiciones que favoreció esta transformación fue la difusión del conocimiento mediante la imprenta. La reproducción de textos e imágenes permitió que personas de distintos lugares consultaran los mismos conocimientos, compararan sus interpretaciones y continuaran investigaciones anteriores.',
+        source: 'Eisenstein, 2005, cap. 2, p. 42 del PDF',
         place: 'Europa',
-        image: `${BASE}/09-geografia-ptolomeo.webp`,
-        imageAlt: 'Mapa del mundo según la Geografía de Ptolomeo, en un manuscrito del siglo XV',
+        image: '/images/contributions/imprenta/biblia_gutenberg.webp',
+        imageAlt: 'Página de la Biblia de Gutenberg',
+        focus: 'center 30%',
     },
     {
         id: 'perspectiva',
@@ -31,7 +34,8 @@ export const EVENTS: HistoricalEvent[] = [
         title: 'La perspectiva lineal',
         shortTitle: 'La perspectiva lineal',
         description:
-            'Los estudios de Brunelleschi, organizados después en teoría por Alberti, relacionaron la posición del observador, la distancia de los objetos y su representación. Al expresarse como procedimiento, la perspectiva podía ser aprendida por otros artistas.',
+            'En el arte, la búsqueda de una representación más precisa de la realidad llevó al estudio de la perspectiva lineal. Brunelleschi y Alberti contribuyeron a representar la profundidad mediante principios geométricos. Esto demuestra que la percepción del espacio podía comprenderse mediante relaciones matemáticas.',
+        source: 'King, 2017, pp. 119-122',
         place: 'Florencia',
         image: `${BASE}/02-cupula-brunelleschi.webp`,
         imageAlt: 'Vista de Florencia con la cúpula de Santa Maria del Fiore',
@@ -39,84 +43,15 @@ export const EVENTS: HistoricalEvent[] = [
     {
         id: 'oleo',
         date: 'Siglo XV',
-        title: 'La pintura al óleo',
-        shortTitle: 'La pintura al óleo',
+        title: 'El óleo y el fresco',
+        shortTitle: 'El óleo y el fresco',
         description:
-            'Frente al estudio matemático del espacio en Florencia, Jan van Eyck prestó atención a los detalles de la naturaleza. El óleo permitía trabajar los colores de forma gradual y representar brillos, texturas y diferencias de luz. Van Eyck lo perfeccionó; no lo inventó.',
-        place: 'Flandes',
+            'En los Países Bajos se destacó el uso del óleo sobre madera, que permitió representar con mayor precisión los colores, las texturas y la iluminación. En Italia, la pintura al fresco permitió realizar obras sobre grandes superficies mediante la aplicación de pigmentos sobre yeso húmedo.',
+        source: 'King, 2017, pp. 344-346',
+        place: 'Países Bajos · Italia',
         image: `${BASE}/10-oleo-van-eyck.webp`,
         imageAlt: 'El matrimonio Arnolfini, de Jan van Eyck',
         focus: 'center 35%',
-    },
-    {
-        id: 'imprenta',
-        date: 'Siglo XV',
-        title: 'La imprenta',
-        shortTitle: 'La imprenta',
-        description:
-            'Copiar manuscritos exigía mucho tiempo y trabajo. Con la imprenta, más libros, más baratos y fáciles de leer, llegaron a sectores más amplios de la población, y distintos lectores pudieron examinar los mismos textos e imágenes.',
-        place: 'Europa',
-        image: '/images/contributions/imprenta/biblia_gutenberg.webp',
-        imageAlt: 'Página de la Biblia de Gutenberg',
-        focus: 'center 30%',
-    },
-    {
-        id: 'brujula',
-        date: 'Siglo XV',
-        title: 'La brújula y la navegación',
-        shortTitle: 'La brújula y la navegación',
-        description:
-            'Conocida desde antes, la brújula redujo la dependencia de los astros para orientar una embarcación. Junto con la experiencia de los navegantes en el Atlántico, permitió viajes de mayor alcance y obtener información sobre lugares poco conocidos.',
-        place: 'Atlántico',
-        image: `${BASE}/11-navegacion-cantino.webp`,
-        imageAlt: 'Planisferio de Cantino (1502), carta náutica con rosas de los vientos',
-        focus: '40% center',
-    },
-    {
-        id: 'polvora',
-        date: 'Siglo XV',
-        title: 'La pólvora y la artillería',
-        shortTitle: 'La pólvora',
-        description:
-            'La pólvora había llegado antes a Europa, pero su uso se extendió y perfeccionó. Según Wells, la artillería acabó con la inmunidad de los barones en sus castillos y de las ciudades amuralladas, aunque el feudalismo ya venía cambiando por otras causas.',
-        place: 'Italia',
-        image: `${BASE}/12-artilleria-napoles.webp`,
-        imageAlt: 'Tropas y artillería francesas entrando en Nápoles en 1495',
-        focus: '75% 85%',
-    },
-    {
-        id: 'america',
-        date: '1492',
-        title: 'La llegada europea a América',
-        shortTitle: 'La llegada a América',
-        description:
-            'Colón murió convencido de haber llegado cerca de Asia; Américo Vespucio reconoció que era otro continente. En 1522, la expedición de Magallanes, completada por Elcano, regresó tras recorrer el planeta por mar.',
-        place: 'Atlántico',
-        image: '/images/legacy/renaissance_world_map.webp',
-        imageAlt: 'Typus Orbis Terrarum, mapa del mundo de Abraham Ortelius (1570)',
-        focus: '30% center',
-    },
-    {
-        id: 'manuzio',
-        date: '1493',
-        title: 'La imprenta de Aldo Manuzio',
-        shortTitle: 'Aldo Manuzio en Venecia',
-        description:
-            'Manuzio trabajó con estudiosos capaces de revisar los textos griegos antes de publicarlos. La imprenta y el humanismo se complementaron: unos preparaban las obras y otros hacían que llegaran a más personas.',
-        place: 'Venecia',
-        image: '/images/contributions/imprenta/hypnerotomachia.webp',
-        imageAlt: 'Páginas de la Hypnerotomachia Poliphili, impresa por Aldo Manuzio',
-    },
-    {
-        id: 'copernico',
-        date: '1543',
-        title: 'La teoría de Copérnico',
-        shortTitle: 'La teoría de Copérnico',
-        description:
-            'Su teoría modificó la posición atribuida a la Tierra dentro del modelo astronómico. Cuestionar una explicación no equivalía a demostrar otra: los datos de Tycho Brahe y los cálculos de Kepler continuaron su evaluación.',
-        place: 'Europa',
-        image: '/images/contributions/ciencia/copernico_revolutionibus.webp',
-        imageAlt: 'Portada de De revolutionibus, de Copérnico',
     },
     {
         id: 'vesalio',
@@ -124,9 +59,47 @@ export const EVENTS: HistoricalEvent[] = [
         title: 'La anatomía de Vesalio',
         shortTitle: 'La anatomía de Vesalio',
         description:
-            'En De humani corporis fabrica, Vesalio presentó los resultados de sus disecciones, que mostraron errores de Galeno, referencia del estudio del cuerpo durante siglos, y validaron el método de la observación directa.',
+            'La importancia de la observación también estuvo presente en el estudio de la anatomía. Las investigaciones de Vesalio, publicadas en 1543, permitieron identificar errores en los conocimientos de Galeno. El prestigio de una autoridad no garantizaba la exactitud de sus conocimientos, y la observación permitía corregirlos.',
+        source: 'King, 2017, p. 382',
         place: 'Europa',
         image: '/images/contributions/ciencia/vesalio_fabrica.webp',
         imageAlt: 'Láminas anatómicas de la Fabrica de Vesalio',
+    },
+    {
+        id: 'copernico',
+        date: '1543',
+        title: 'La propuesta de Copérnico',
+        shortTitle: 'La propuesta de Copérnico',
+        description:
+            'La propuesta heliocéntrica de Copérnico modificó la posición que tradicionalmente se atribuía a la Tierra dentro del universo y proporcionó una explicación que podía examinarse mediante cálculos y observaciones posteriores. A comienzos del siglo XVII, después del periodo estudiado, el telescopio amplió las posibilidades de observación astronómica.',
+        source: 'King, 2017, pp. 375-377',
+        place: 'Europa',
+        image: '/images/contributions/ciencia/copernico_revolutionibus.webp',
+        imageAlt: 'Portada de De revolutionibus, de Copérnico',
+    },
+    {
+        id: 'navegacion',
+        date: 'Siglos XV–XVI',
+        title: 'La navegación y la cartografía',
+        shortTitle: 'Navegación y cartografía',
+        description:
+            'La recuperación de la obra de Ptolomeo y el perfeccionamiento de las técnicas de navegación permitieron ampliar el conocimiento geográfico, mientras que los viajes permitieron reconocer las limitaciones de las representaciones anteriores.',
+        source: 'King, 2017, p. 369',
+        place: 'Atlántico',
+        image: `${BASE}/09-geografia-ptolomeo.webp`,
+        imageAlt: 'Mapa del mundo según la Geografía de Ptolomeo, en un manuscrito del siglo XV',
+    },
+    {
+        id: 'polvora',
+        date: 'Siglos XV–XVI',
+        title: 'La pólvora',
+        shortTitle: 'La pólvora',
+        description:
+            'Los avances técnicos también tuvieron repercusiones en la organización política. Aunque la pólvora era conocida desde antes del Renacimiento, su creciente utilización redujo las ventajas defensivas de las fortificaciones y modificó las condiciones mediante las cuales los señores conservaban su poder territorial.',
+        source: 'Wells, 1922, p. 253',
+        place: 'Europa',
+        image: `${BASE}/12-artilleria-napoles.webp`,
+        imageAlt: 'Tropas y artillería francesas entrando en Nápoles en 1495',
+        focus: '75% 85%',
     },
 ]

@@ -1,17 +1,12 @@
 export interface Reference
 {
     id: string
-    /** Autor y año, tal como aparecen en la cita */
     author: string
-    /** Resto de la referencia en formato APA */
     rest: string
-    /** Título del libro o capítulo, en cursiva */
     title: string
-    /** Texto que sigue al título */
     after: string
 }
 
-/** Referencias bibliográficas del informe (sección 10) */
 export const REFERENCES: Reference[] = [
     {
         id: 'baxandall',
@@ -23,16 +18,9 @@ export const REFERENCES: Reference[] = [
     {
         id: 'black',
         author: 'Black, R.',
-        rest: '(2004). Education and the emergence of a literate society. En J. M. Najemy (Ed.),',
+        rest: '(2004). Education. En J. M. Najemy (Ed.),',
         title: 'Italy in the age of the Renaissance: 1300–1550',
         after: '(pp. 18–36). Oxford University Press.',
-    },
-    {
-        id: 'brown',
-        author: 'Brown, A.',
-        rest: '(2004). Rethinking the Renaissance in the aftermath of Italy’s crisis. En J. M. Najemy (Ed.),',
-        title: 'Italy in the age of the Renaissance: 1300–1550',
-        after: '(pp. 246–266). Oxford University Press.',
     },
     {
         id: 'denicolo',
@@ -56,13 +44,6 @@ export const REFERENCES: Reference[] = [
         after: '(pp. 124–144). Oxford University Press.',
     },
     {
-        id: 'gombrich',
-        author: 'Gombrich, E. H.',
-        rest: '(s. f.).',
-        title: 'Historia del arte',
-        after: '. Editorial Diana.',
-    },
-    {
         id: 'hughes',
         author: 'Hughes, D. O.',
         rest: '(2004). Bodies, disease, and society. En J. M. Najemy (Ed.),',
@@ -82,13 +63,6 @@ export const REFERENCES: Reference[] = [
         rest: '(2017).',
         title: 'A short history of the Renaissance in Europe',
         after: '(3.ª ed.). University of Toronto Press.',
-    },
-    {
-        id: 'muir',
-        author: 'Muir, E.',
-        rest: '(2004). Representations of power. En J. M. Najemy (Ed.),',
-        title: 'Italy in the age of the Renaissance: 1300–1550',
-        after: '(pp. 226–245). Oxford University Press.',
     },
     {
         id: 'najemy',

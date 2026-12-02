@@ -1,4 +1,5 @@
-import { BookOpen, Landmark, Orbit, Palette, Scale, ScrollText, type LucideIcon } from 'lucide-react'
+import { BookOpen, Landmark, Palette, Scale, type LucideIcon } from 'lucide-react'
+import type { Quote } from '../types'
 
 export interface Work
 {
@@ -14,9 +15,13 @@ export interface Work
 export interface ContributionArea
 {
     id: string
+    number: string
     title: string
     icon: LucideIcon
     summary: string
+    quoteLead: string
+    quote: Quote
+    closing: string[]
     works: Work[]
 }
 
@@ -24,70 +29,40 @@ const BASE = '/images/contributions'
 
 export const CONTRIBUTIONS: ContributionArea[] = [
     {
-        id: 'arquitectura',
-        title: 'Arquitectura',
-        icon: Landmark,
-        summary:
-            'El objetivo no era copiar servilmente los modelos antiguos, sino comprender los principios que los sustentaban. Columnas, arcos y proporciones se usaron para resolver las necesidades de una sociedad cristiana.',
-        works: [
-            {
-                id: 'cupula',
-                title: 'Cúpula de Santa Maria del Fiore',
-                author: 'Filippo Brunelleschi',
-                date: 'Quattrocento',
-                image: `${BASE}/arquitectura/cupula_florencia.webp`,
-                imageAlt: 'Cúpula de la catedral de Florencia',
-                description:
-                    'Brunelleschi debía culminar la catedral gótica de Florencia y para ello necesitó dominar principios de la tradición constructiva anterior. Una de las obras más representativas del Quattrocento resolvió así un problema heredado de la sociedad medieval.',
-            },
-            {
-                id: 'pazzi',
-                title: 'Capilla Pazzi',
-                author: 'Filippo Brunelleschi',
-                date: 'Quattrocento',
-                image: `${BASE}/arquitectura/capilla_pazzi.webp`,
-                imageAlt: 'Interior de la Capilla Pazzi en Florencia',
-                description:
-                    'Sus elementos clásicos se usaron en una construcción que no tenía la misma organización ni finalidad que un templo antiguo. Muestra que una forma podía variar según la función del edificio sin perder sus principios de proporción.',
-            },
-            {
-                id: 'san-pedro',
-                title: 'Nueva basílica de San Pedro',
-                author: 'Donato Bramante',
-                date: '1506',
-                image: '/images/events/06-basilica-san-pedro-interior.webp',
-                imageAlt: 'Interior de la basílica de San Pedro',
-                description:
-                    'En 1506 el papa Julio II encargó a Bramante el diseño de la nueva basílica. El proyecto muestra la aplicación de los principios clásicos a las necesidades religiosas del siglo XVI.',
-            },
-        ],
-    },
-    {
-        id: 'humanismo',
-        title: 'Humanismo',
+        id: 'educacion',
+        number: '4.1',
+        title: 'El hombre y la educación',
         icon: BookOpen,
         summary:
-            'Los humanistas dieron especial importancia a la gramática, la retórica, la poesía, la historia y la filosofía moral. Estos estudios formaban personas capaces de expresarse, razonar y participar en la vida de sus ciudades.',
+            'La educación humanista buscó formar personas capaces de comprender ideas, evaluar argumentos y participar en la sociedad.',
+        quoteLead: 'Black (2004, p. 18) señala:',
+        quote: {
+            text: 'Literacy was remarkably widespread in north-central Italy during the fourteenth and fifteenth centuries.',
+            cite: 'Black (2004, p. 18)',
+        },
+        closing: [
+            'La alfabetización favoreció el estudio de la gramática, la retórica, la historia y la filosofía moral, disciplinas que contribuían a formar un juicio propio.',
+        ],
         works: [
             {
-                id: 'petrarca',
-                title: 'Carta a Cicerón',
-                author: 'Francesco Petrarca',
-                date: '1345',
+                id: 'studia',
+                title: 'Los estudios humanistas',
+                author: 'Francesco Petrarca y los humanistas italianos',
+                date: 'Siglos XIV–XV',
                 image: `${BASE}/humanismo/petrarca_canzoniere.webp`,
                 imageAlt: 'Miniatura de un manuscrito de Petrarca',
                 description:
-                    'Tras encontrar y estudiar las cartas de Cicerón, Petrarca le escribió una carta en la que expresó su admiración, pero también cuestionó sus decisiones políticas. La recuperación de los clásicos fue acompañada por una actitud crítica.',
+                    'El estudio de los autores clásicos se convirtió en la base de una educación orientada a la vida de las ciudades. La gramática y la retórica permitían expresarse con claridad; la historia y la filosofía moral, evaluar las acciones humanas y formar un juicio propio.',
             },
             {
                 id: 'pico',
                 title: 'La dignidad del hombre',
                 author: 'Giovanni Pico della Mirandola',
-                date: 'Finales del siglo XV',
+                date: '1486',
                 image: `${BASE}/humanismo/pico_dignidad.webp`,
                 imageAlt: 'Escudo de armas de la familia Pico',
                 description:
-                    'Para Pico, el hombre tenía la libertad de decidir sobre su propia naturaleza, una capacidad otorgada por Dios. La valoración del individuo no implicó abandonar el cristianismo.',
+                    'Pico destacó la dignidad y la libertad del hombre para decidir sobre su formación sin desvincularlo de Dios (King, 2017, pp. 89-90). Esta concepción no implicó el abandono del cristianismo, sino una mayor valoración de las capacidades del hombre para razonar, discernir y decidir sobre su propia formación.',
             },
             {
                 id: 'erasmo',
@@ -97,16 +72,26 @@ export const CONTRIBUTIONS: ContributionArea[] = [
                 image: `${BASE}/humanismo/erasmo_locura.webp`,
                 imageAlt: 'Ejemplar antiguo del Elogio de la locura, de Erasmo',
                 description:
-                    'Erasmo aplicó conocimientos lingüísticos a la revisión de los textos cristianos. Su caso muestra que los métodos humanistas podían usarse fuera de Italia para atender necesidades distintas.',
+                    'Erasmo aplicó el estudio de las lenguas clásicas a la revisión de los textos cristianos y sus interpretaciones religiosas (King, 2017, pp. 301-304). Su caso muestra que la formación humanista podía aplicarse fuera de Italia y a problemas distintos de los que la originaron.',
             },
         ],
     },
     {
         id: 'arte',
-        title: 'Arte',
+        number: '4.2',
+        title: 'El arte y el poder',
         icon: Palette,
         summary:
-            'La representación del cuerpo y del espacio dejó de depender solo de convenciones heredadas y se convirtió en un problema que podía estudiarse mediante la observación y la geometría.',
+            'El arte renacentista permitió establecer una estrecha relación entre la creatividad y el estudio de la realidad. Representar el cuerpo humano, sus movimientos y el espacio requería comprender los principios que determinaban su apariencia.',
+        quoteLead: 'Hughes (2004, p. 103) señala:',
+        quote: {
+            text: 'Renaissance man could indeed be a measure of a Christian cosmos perfectly designed by God.',
+            cite: 'Hughes (2004, p. 103)',
+        },
+        closing: [
+            'El estudio de las proporciones humanas permite apreciar la relación entre el arte, la naturaleza y el pensamiento cristiano. Sin embargo, el arte también adquirió importancia como medio para expresar el poder económico, político y religioso.',
+            'Los artistas dependían de los encargos de sus mecenas para obtener los recursos necesarios. Quienes financiaban las obras podían establecer mediante contratos los temas, materiales y condiciones de su realización. Sin embargo, el reconocimiento de los conocimientos y habilidades del artista favoreció la búsqueda de una mayor independencia, sin eliminar por completo esta dependencia económica.',
+        ],
         works: [
             {
                 id: 'gioconda',
@@ -116,75 +101,104 @@ export const CONTRIBUTIONS: ContributionArea[] = [
                 image: `${BASE}/arte/gioconda.webp`,
                 imageAlt: 'La Gioconda, de Leonardo da Vinci',
                 description:
-                    'Las investigaciones de Leonardo sobre la luz y el cuerpo humano no eran ajenas a la pintura: le proporcionaban medios para comprender aquello que buscaba representar.',
-            },
-            {
-                id: 'atenas',
-                title: 'La escuela de Atenas',
-                author: 'Rafael Sanzio',
-                date: 'Pontificado de Julio II',
-                image: `${BASE}/arte/escuela_atenas.webp`,
-                imageAlt: 'La escuela de Atenas, de Rafael',
-                description:
-                    'La presencia de filósofos antiguos en una obra destinada al Vaticano no significa que el papado adoptara todas sus ideas: muestra que el conocimiento filosófico podía tener un lugar dentro de un proyecto cultural cristiano.',
+                    'Leonardo relacionó el arte con la anatomía, la luz y la naturaleza, demostrando cómo distintas disciplinas podían complementarse mediante la observación y el razonamiento (King, 2017, cap. 4). Sus investigaciones le proporcionaban medios para comprender aquello que buscaba representar.',
             },
             {
                 id: 'venus',
                 title: 'El nacimiento de Venus',
                 author: 'Sandro Botticelli',
-                date: 'Finales del siglo XV',
+                date: 'c. 1485',
                 image: `${BASE}/arte/nacimiento_venus.webp`,
                 imageAlt: 'El nacimiento de Venus, de Botticelli',
                 description:
-                    'Los temas mitológicos en la obra de Botticelli muestran la ampliación de los intereses artísticos de la sociedad florentina, sin que ello significara abandonar las representaciones religiosas.',
+                    'Obra de la Florencia del Quattrocento, donde los Médici financiaron obras para expresar su prestigio y fortalecer su influencia política (Kent, 2004, pp. 169-170, 178-182). Los temas mitológicos muestran la ampliación de los intereses artísticos, sin que ello significara abandonar las representaciones religiosas.',
+            },
+            {
+                id: 'atenas',
+                title: 'La escuela de Atenas',
+                author: 'Rafael Sanzio',
+                date: '1509–1511',
+                image: `${BASE}/arte/escuela_atenas.webp`,
+                imageAlt: 'La escuela de Atenas, de Rafael',
+                description:
+                    'De manera similar a los Médici, el papado utilizó el arte para representar la grandeza y autoridad de la Iglesia (Kent, 2004, pp. 169-170, 178-182). La obra integra la filosofía clásica y la perspectiva dentro de un espacio vinculado al papado, expresando el valor del pensamiento humano y el prestigio cultural de la Iglesia (King, 2017, pp. 145-146).',
             },
         ],
     },
     {
-        id: 'ciencia',
-        title: 'Ciencia',
-        icon: Orbit,
+        id: 'arquitectura',
+        number: '4.3',
+        title: 'La arquitectura y el artista',
+        icon: Landmark,
         summary:
-            'La experiencia permitió evaluar las explicaciones antiguas y las matemáticas relacionar los fenómenos observados. Aun así, no se estableció un método científico único: Bacon y Descartes lo sistematizarían en el siglo XVII.',
+            'La arquitectura renacentista demuestra que comprender los conocimientos antiguos permitía desarrollar soluciones nuevas.',
+        quoteLead: 'El reconocimiento intelectual del artista no eliminó su dependencia económica. Baxandall (1988, p. 1) afirma:',
+        quote: {
+            text: 'Money is very important in the history of art.',
+            cite: 'Baxandall (1988, p. 1)',
+        },
+        closing: [
+            'Los contratos reflejaban la dependencia económica del artista, pero también permitían establecer las condiciones y el valor de su trabajo. A su vez, la firma de las obras y el reconocimiento de la autoría permitían distinguir el trabajo individual y expresar el orgullo del artista por sus capacidades.',
+            'Su actividad comenzó a valorarse no únicamente por la habilidad manual, sino también por la creatividad y los conocimientos necesarios para realizarla. Esto no equivalía todavía a la propiedad intelectual en su sentido jurídico actual.',
+        ],
         works: [
             {
-                id: 'vesalio',
-                title: 'De humani corporis fabrica',
-                author: 'Andreas Vesalio',
-                date: '1543',
-                image: `${BASE}/ciencia/vesalio_fabrica.webp`,
-                imageAlt: 'Láminas anatómicas de la Fabrica de Vesalio',
+                id: 'cupula',
+                title: 'Cúpula de Santa Maria del Fiore',
+                author: 'Filippo Brunelleschi',
+                date: 'Quattrocento',
+                image: `${BASE}/arquitectura/cupula_florencia.webp`,
+                imageAlt: 'Cúpula de la catedral de Florencia',
                 description:
-                    'Vesalio presentó los resultados de sus disecciones, que mostraron errores de Galeno y validaron la observación directa. No ignoró a Galeno: tuvo que comprenderlo para compararlo con lo que observaba.',
+                    'King (2017, pp. 128-129) presenta el caso de Brunelleschi, quien debió construir la cúpula de la catedral de Florencia integrando principios arquitectónicos clásicos sobre una construcción gótica y desarrollando nuevos métodos constructivos. Su importancia no estuvo únicamente en la magnitud de la obra, sino en la capacidad de comprender los principios antiguos y adaptarlos a las dificultades de su época, lo que revela la importancia del razonamiento, el diseño y las matemáticas en la arquitectura.',
             },
             {
-                id: 'copernico',
-                title: 'La propuesta heliocéntrica',
-                author: 'Nicolás Copérnico',
-                date: '1543',
-                image: `${BASE}/ciencia/copernico_revolutionibus.webp`,
-                imageAlt: 'Portada de De revolutionibus, de Copérnico',
+                id: 'pazzi',
+                title: 'Capilla Pazzi',
+                author: 'Filippo Brunelleschi',
+                date: 'Quattrocento',
+                image: `${BASE}/arquitectura/capilla_pazzi.webp`,
+                imageAlt: 'Interior de la Capilla Pazzi en Florencia',
                 description:
-                    'Su teoría modificó la posición atribuida a la Tierra, aunque no resolvió todos los problemas de la astronomía. Las observaciones de Tycho Brahe y los cálculos de Kepler fueron necesarios para ampliarla y corregirla.',
+                    'Sus elementos clásicos se usaron en una construcción que no tenía la misma organización ni finalidad que un templo antiguo. Demuestra que el Renacimiento no consistió en copiar edificios romanos, sino en utilizar sus conocimientos como base para nuevas soluciones.',
+            },
+            {
+                id: 'san-pedro',
+                title: 'Nueva basílica de San Pedro',
+                author: 'Donato Bramante, por encargo de Julio II',
+                date: '1506',
+                image: '/images/events/06-basilica-san-pedro-interior.webp',
+                imageAlt: 'Interior de la basílica de San Pedro',
+                description:
+                    'Julio II impulsó proyectos artísticos y arquitectónicos en Roma, integrando conocimientos clásicos y necesidades religiosas (King, 2017, p. 146). La nueva basílica permitió incorporar los principios clásicos a una obra cristiana y expresar la autoridad de la Iglesia.',
             },
         ],
     },
     {
         id: 'politica',
-        title: 'Pensamiento político',
+        number: '4.4',
+        title: 'El pensamiento político',
         icon: Scale,
         summary:
-            'En Florencia, la historia de la República romana sirvió para pensar la libertad, los deberes del ciudadano y el gobierno. Después, Maquiavelo analizó el poder a partir de la experiencia política y la historia.',
+            'La recuperación de la historia clásica permitió reflexionar sobre el ejercicio del poder.',
+        quoteLead: 'King (2017, p. 259) señala:',
+        quote: {
+            text: 'Machiavelli, however, viewed the state as a self-sufficient entity, detached from the divine realm.',
+            cite: 'King (2017, p. 259)',
+        },
+        closing: [
+            'Su importancia estuvo en estudiar la política a partir de las circunstancias y decisiones humanas, diferenciándola de las cuestiones religiosas.',
+        ],
         works: [
             {
                 id: 'principe',
                 title: 'El príncipe',
                 author: 'Nicolás Maquiavelo',
-                date: 'Inicios del siglo XVI',
+                date: '1513',
                 image: `${BASE}/politica/maquiavelo_principe.webp`,
                 imageAlt: 'Retrato grabado de Nicolás Maquiavelo',
                 description:
-                    'Maquiavelo vio al Estado como una entidad autosuficiente, separada del ámbito divino. Los problemas del Estado podían estudiarse a partir de alianzas, intereses y decisiones de los gobernantes, como las de César Borgia.',
+                    'En El príncipe, Maquiavelo analizó las decisiones de los gobernantes a partir de su experiencia y del estudio de la historia. Estudió el ejercicio y la conservación del poder a partir de su experiencia como diplomático florentino (King, 2017, pp. 254-259).',
             },
             {
                 id: 'discursos',
@@ -194,46 +208,7 @@ export const CONTRIBUTIONS: ContributionArea[] = [
                 image: `${BASE}/politica/maquiavelo_discursos.webp`,
                 imageAlt: 'Portada de una edición antigua de los Discursos de Maquiavelo',
                 description:
-                    'Muestran que su interés político no se limitó a la conservación de los principados. Su pensamiento respondió a la crisis iniciada en 1494 y a las dificultades de los gobiernos florentinos.',
-            },
-        ],
-    },
-    {
-        id: 'imprenta',
-        title: 'Imprenta',
-        icon: ScrollText,
-        summary:
-            'La imprenta convirtió la difusión del conocimiento en lo que Wells llamó “un amplio torrente”. Los humanistas aportaron los conocimientos para revisar los textos y los impresores los medios para que llegaran a otras personas.',
-        works: [
-            {
-                id: 'gutenberg',
-                title: 'La imprenta en Europa',
-                author: 'Johannes Gutenberg',
-                date: 'Siglo XV',
-                image: `${BASE}/imprenta/biblia_gutenberg.webp`,
-                imageAlt: 'Página de la Biblia de Gutenberg',
-                description:
-                    'Gutenberg no desarrolló el humanismo italiano, pero proporcionó los medios para la circulación de sus aportes. Antes fue necesario disponer de papel: según Wells, el papel hizo posible el renacer intelectual de Europa.',
-            },
-            {
-                id: 'imagenes',
-                title: 'Imágenes y mapas impresos',
-                author: 'Grabado impreso',
-                date: 'Siglo XV',
-                image: `${BASE}/imprenta/cronica_nuremberg.webp`,
-                imageAlt: 'Vista de una ciudad en la Crónica de Núremberg',
-                description:
-                    'Para Eisenstein, que lectores dispersos pudieran ver imágenes, mapas y diagramas idénticos fue en sí una revolución. Un mapa impreso podía examinarse, compararse y corregirse.',
-            },
-            {
-                id: 'manuzio',
-                title: 'La imprenta de Aldo Manuzio',
-                author: 'Aldo Manuzio (impresor)',
-                date: '1493',
-                image: `${BASE}/imprenta/hypnerotomachia.webp`,
-                imageAlt: 'Páginas de la Hypnerotomachia Poliphili, impresa por Aldo Manuzio',
-                description:
-                    'En 1493 Manuzio estableció en Venecia una imprenta para publicar obras griegas y latinas precisas y fáciles de transportar. Hacia 1515 había publicado unas 130 ediciones, entre ellas las obras de Aristóteles en cinco volúmenes.',
+                    'A partir de la historia de la Roma antigua, Maquiavelo reflexionó sobre el gobierno de las repúblicas. Muestra cómo la recuperación de la historia clásica servía para analizar los problemas políticos del presente.',
             },
         ],
     },

@@ -8,7 +8,7 @@ export function Contributions()
 {
     const sectionRef = useRef<HTMLElement>(null)
 
-    const [activeIndex, setActiveIndex] = useState(2)
+    const [activeIndex, setActiveIndex] = useState(1)
     const [openAreaId, setOpenAreaId] = useState<string | null>(null)
     const [workIndex, setWorkIndex] = useState(0)
 
@@ -44,7 +44,8 @@ export function Contributions()
                         Galería de <span className="text-accent">aportes</span>
                     </h2>
                     <p className="mt-5 text-lg text-ink/70">
-                        Principales contribuciones en el arte, la ciencia y el pensamiento de la época.
+                        La valoración del hombre, el arte, la arquitectura y el pensamiento político: cuatro ámbitos en
+                        los que el Renacimiento transformó la manera de comprender las capacidades humanas.
                     </p>
                 </div>
 

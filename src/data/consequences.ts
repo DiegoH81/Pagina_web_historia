@@ -1,4 +1,5 @@
-import { BookOpen, Church, FlaskConical, Landmark, Palette, type LucideIcon } from 'lucide-react'
+import { Church, FlaskConical, Landmark, Users, type LucideIcon } from 'lucide-react'
+import type { Quote } from '../types'
 
 export interface ComparedWork
 {
@@ -7,7 +8,6 @@ export interface ComparedWork
     date: string
     image: string
     imageAlt: string
-    /** Punto de la imagen que debe quedar visible (CSS object-position) */
     focus?: string
 }
 
@@ -18,7 +18,7 @@ export interface Consequence
     title: string
     icon: LucideIcon
     summary: string
-    /** Matiz histórico: qué continuó o qué no cambió de golpe */
+    quote?: Quote
     nuance: string
     before: ComparedWork
     after: ComparedWork
@@ -28,64 +28,14 @@ const BASE = '/images/consequences'
 
 export const CONSEQUENCES: Consequence[] = [
     {
-        id: 'arte',
-        tab: 'Arte',
-        title: 'Arte y representación',
-        icon: Palette,
-        summary:
-            'Algunas actividades artísticas empezaron a valorarse por los problemas intelectuales que el artista resolvía, y no solo por la ejecución material. En Florencia, gremios y familias adineradas encargaban obras que expresaban su identidad y posición; en Roma, el papado dio a los artistas nuevas posibilidades de trabajo.',
-        nuance:
-            'Giotto ya había representado escenas religiosas como situaciones humanas antes del Quattrocento, y el trabajo técnico de los talleres siguió siendo necesario.',
-        before: {
-            title: 'Maestà de Santa Trinita',
-            author: 'Cimabue',
-            date: 'c. 1280–1290',
-            image: `${BASE}/art_before.webp`,
-            imageAlt: 'Maestà de Santa Trinita, de Cimabue',
-            focus: 'center 30%',
-        },
-        after: {
-            title: 'El nacimiento de Venus',
-            author: 'Sandro Botticelli',
-            date: 'c. 1485',
-            image: `${BASE}/art_after.webp`,
-            imageAlt: 'El nacimiento de Venus, de Sandro Botticelli',
-            focus: '55% center',
-        },
-    },
-    {
         id: 'conocimiento',
         tab: 'Conocimiento',
-        title: 'Circulación del conocimiento',
-        icon: BookOpen,
-        summary:
-            'Poder consultar distintas obras permitió hacer comparaciones que antes eran difíciles, cuando los manuscritos eran escasos. La difusión benefició a quienes querían aprender y también a quienes buscaban examinar los conocimientos y producir otros nuevos.',
-        nuance: 'La imprenta no eliminó de inmediato las diferencias educativas: leer dependía de la formación, la lengua y los recursos de cada lector.',
-        before: {
-            title: 'Manuscrito medieval iluminado',
-            author: 'Copia manuscrita',
-            date: 'siglos XIII–XIV',
-            image: `${BASE}/knowledge_before.webp`,
-            imageAlt: 'Página de un manuscrito medieval iluminado',
-            focus: 'center 40%',
-        },
-        after: {
-            title: 'Biblia de Gutenberg',
-            author: 'Johannes Gutenberg',
-            date: 'c. 1454–1455',
-            image: `${BASE}/knowledge_after.webp`,
-            imageAlt: 'Biblia de Gutenberg abierta',
-        },
-    },
-    {
-        id: 'ciencia',
-        tab: 'Ciencia',
-        title: 'Ciencia y observación',
+        title: 'Las autoridades intelectuales',
         icon: FlaskConical,
         summary:
-            'Copérnico propuso una astronomía alternativa y Vesalio identificó errores de Galeno mediante la observación anatómica. Una explicación antigua empezó a valorarse por lo que permitía comprender, y no solo por la autoridad de quien la había escrito.',
+            'La revisión de los conocimientos permitió reconocer que el prestigio de una autoridad no garantizaba la exactitud de sus afirmaciones. Las investigaciones de Vesalio, publicadas en 1543, permitieron identificar errores en los conocimientos de Galeno, y la observación permitió corregirlos (King, 2017, p. 382).',
         nuance:
-            'Las autoridades antiguas no desaparecieron: sus escritos siguieron siendo referencias para las nuevas investigaciones.',
+            'Las autoridades antiguas no desaparecieron: comprenderlas era necesario para poder compararlas con la observación y la experiencia.',
         before: {
             title: 'Ilustración anatómica medieval',
             author: 'Manuscrito médico',
@@ -102,46 +52,21 @@ export const CONSEQUENCES: Consequence[] = [
         },
     },
     {
-        id: 'politica',
-        tab: 'Política',
-        title: 'Pensamiento político',
-        icon: Landmark,
-        summary:
-            'Las intervenciones extranjeras iniciadas en 1494 mostraron que el auge cultural no garantizaba la estabilidad política. Esas dificultades dieron a Maquiavelo problemas concretos sobre los cuales reflexionar: el Estado podía estudiarse por sus propias causas políticas.',
-        nuance:
-            'El auge de las artes coexistió con desigualdades: tras mediados del siglo XV subieron los precios y los salarios reales se estancaron o bajaron.',
-        before: {
-            title: 'Rey y corte medieval',
-            author: 'Miniatura de un manuscrito',
-            date: 'Edad Media',
-            image: `${BASE}/politics_before.webp`,
-            imageAlt: 'Miniatura medieval de un rey con su corte',
-        },
-        after: {
-            title: 'El príncipe',
-            author: 'Nicolás Maquiavelo',
-            date: 'Inicios del siglo XVI',
-            image: `${BASE}/politics_after.webp`,
-            imageAlt: 'Portada de una edición de 1532 de El príncipe',
-            focus: 'center 30%',
-        },
-    },
-    {
         id: 'religion',
         tab: 'Religión',
-        title: 'Reflexión religiosa',
+        title: 'La revisión de los textos cristianos',
         icon: Church,
         summary:
-            'La revisión de los textos clásicos dio habilidades lingüísticas que pudieron aplicarse a los escritos cristianos. Erasmo usó los conocimientos humanísticos para examinar las prácticas religiosas y buscar una mejor comprensión de las Escrituras.',
+            'El trabajo de Erasmo demuestra cómo el estudio de las lenguas y la revisión de los textos cristianos permitieron examinar las prácticas religiosas (King, 2017, pp. 301-304).',
         nuance:
-            'El Renacimiento no condujo necesariamente a la ruptura religiosa: el papado lo promovió en el Cinquecento, y la Reforma respondió también a conflictos de autoridad y a circunstancias propias de cada territorio.',
+            'La revisión humanista de los textos no supuso abandonar la fe: el humanismo valoró las capacidades del hombre sin desvincularlo de Dios.',
         before: {
-            title: 'Bóveda de la Capilla Sixtina',
-            author: 'Miguel Ángel, por encargo de Julio II',
-            date: 'Pontificado de Julio II',
-            image: `${BASE}/religion_before.webp`,
-            imageAlt: 'Bóveda de la Capilla Sixtina, pintada por Miguel Ángel',
-            focus: 'center 30%',
+            title: 'Manuscrito medieval iluminado',
+            author: 'Copia manuscrita',
+            date: 'siglos XIII–XIV',
+            image: `${BASE}/knowledge_before.webp`,
+            imageAlt: 'Página de un manuscrito medieval iluminado',
+            focus: 'center 40%',
         },
         after: {
             title: 'Erasmo escribiendo',
@@ -150,6 +75,63 @@ export const CONSEQUENCES: Consequence[] = [
             image: `${BASE}/religion_after.webp`,
             imageAlt: 'Retrato de Erasmo de Rotterdam escribiendo, de Hans Holbein el Joven',
             focus: 'center 35%',
+        },
+    },
+    {
+        id: 'vida-civil',
+        tab: 'Vida civil',
+        title: 'La vida civil y la autoridad eclesiástica',
+        icon: Landmark,
+        summary:
+            'La vida civil comenzó a adquirir un espacio de reflexión propio frente a la autoridad eclesiástica. Maquiavelo estudió la política a partir de las circunstancias y decisiones humanas:',
+        quote: {
+            text: 'Machiavelli, however, viewed the state as a self-sufficient entity, detached from the divine realm.',
+            cite: 'King (2017, p. 259)',
+        },
+        nuance: 'Esta diferenciación no implicó necesariamente un enfrentamiento entre la fe y la vida civil.',
+        before: {
+            title: 'Bóveda de la Capilla Sixtina',
+            author: 'Miguel Ángel, por encargo de Julio II',
+            date: '1508–1512',
+            image: `${BASE}/religion_before.webp`,
+            imageAlt: 'Bóveda de la Capilla Sixtina, pintada por Miguel Ángel',
+            focus: 'center 30%',
+        },
+        after: {
+            title: 'El príncipe',
+            author: 'Nicolás Maquiavelo',
+            date: 'Edición de 1532',
+            image: `${BASE}/politics_after.webp`,
+            imageAlt: 'Portada de una edición de 1532 de El príncipe',
+            focus: 'center 30%',
+        },
+    },
+    {
+        id: 'sociedad',
+        tab: 'Sociedad',
+        title: 'Economía y desigualdad',
+        icon: Users,
+        summary:
+            'El crecimiento de la población, la producción y la mano de obra favoreció nuevas relaciones económicas. Los acuerdos laborales y comerciales adquirieron mayor importancia frente a las relaciones tradicionales de vasallaje y dependencia, aunque estas no desaparecieron de manera inmediata. Este crecimiento tampoco garantizó mejores condiciones de vida. Franceschi (2004, p. 142) señala:',
+        quote: {
+            text: 'Prices (especially of wheat) went up, while real wages stagnated or declined.',
+            cite: 'Franceschi (2004, p. 142)',
+        },
+        nuance:
+            'El desarrollo cultural y económico coexistió con dificultades laborales y desigualdades sociales. La transformación de Occidente no benefició de igual manera a toda la población.',
+        before: {
+            title: 'Rey y corte medieval',
+            author: 'Miniatura de un manuscrito',
+            date: 'Edad Media',
+            image: `${BASE}/politics_before.webp`,
+            imageAlt: 'Miniatura medieval de un rey con su corte',
+        },
+        after: {
+            title: 'Cosme de Médici',
+            author: 'Representación del banquero florentino',
+            date: 'Siglo XV',
+            image: '/images/events/03-cosme-medici-representacion.webp',
+            imageAlt: 'Representación de Cosme de Médici',
         },
     },
 ]

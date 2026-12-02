@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { SectionTransition } from '../components/ui/SectionTransition'
 import { CauseBody, CauseItem } from '../components/interactive/CauseItem'
 import { CAUSES, EXTERNAL_CAUSES, type Cause } from '../data/causes'
 
@@ -60,10 +61,8 @@ export function Causes()
                 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(10,6,8,0.85)_100%)]" />
 
                 <div className="relative mx-auto max-w-[1600px] px-6 lg:px-14">
+                    <SectionTransition numeral="III" title="Causas del Renacimiento" className="mb-14 [text-shadow:0_2px_12px_rgba(10,6,8,0.8)]" />
                     <div className="max-w-4xl [text-shadow:0_2px_14px_rgba(10,6,8,0.7)]">
-                        <p className="mb-5 text-sm font-medium tracking-[0.2em] text-[#e0646f] uppercase">
-                            III · Causas
-                        </p>
                         <h2 className="font-display text-[clamp(2.5rem,4.5vw,4.5rem)] leading-[1.05] text-[#f6ead6]">
                             ¿Por qué surgió el Renacimiento?
                         </h2>

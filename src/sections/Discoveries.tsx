@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { SectionTransition } from '../components/ui/SectionTransition'
 import { AnimatePresence, motion } from 'motion/react'
 import { useState, type KeyboardEvent } from 'react'
 import { EventTimeline } from '../components/interactive/EventTimeline'
@@ -68,10 +69,8 @@ export function Discoveries()
             <div className="relative mx-auto flex w-full max-w-[1600px] flex-1 flex-col px-6 lg:px-24">
                 <div className="relative flex flex-1 items-center py-12">
                     <div className="max-w-2xl">
-                        <p className="text-sm font-medium tracking-[0.3em] text-cream/80 uppercase">
-                            V · Novedades y descubrimientos
-                        </p>
-                        <p className="mt-4 max-w-xl text-[clamp(0.98rem,1.05vw,1.08rem)] leading-relaxed text-cream-muted">
+                        <SectionTransition numeral="V" title="Novedades y descubrimientos" className="mb-8" />
+                        <p className="max-w-xl text-[clamp(0.98rem,1.05vw,1.08rem)] leading-relaxed text-cream-muted">
                             {activeIndex === total - 1 ? DISCOVERIES_CLOSING : DISCOVERIES_INTRO}
                         </p>
 

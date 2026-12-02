@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useState } from "react";
+import { SectionTransition } from "../../components/ui/SectionTransition";
 import { FIGURES } from "../data/MuseumFigures";
 import type { FigureId } from "../data/MuseumFigures";
 import { useMuseumKeyboard } from "../controls/useMuseumKeyboard";
@@ -46,6 +47,7 @@ export default function MuseoRenacentista()
 
                 <header className="rm-topbar">
                     <div className="rm-heading">
+                        <SectionTransition numeral="VI" title="Personajes relevantes" className="mb-5 w-[min(36rem,60vw)] [text-shadow:0_2px_12px_rgba(0,0,0,0.9)]" />
                         <h2>Galería del <em>Renacimiento</em></h2>
                     </div>
                     <div className="rm-top-actions">

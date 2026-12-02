@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
+import { SectionTransition } from '../components/ui/SectionTransition'
 import { useState } from 'react'
 import { BeforeAfterCompare } from '../components/interactive/BeforeAfterCompare'
 import { Blockquote } from '../components/ui/Blockquote'
@@ -16,9 +17,9 @@ export function Consequences()
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_0%,rgba(212,162,76,0.12),transparent_55%)]" />
 
             <div className="relative mx-auto max-w-[1600px] px-6 lg:px-14">
+                <SectionTransition numeral="VII" title="Consecuencias en su época" className="mb-14" />
                 <div>
-                    <p className="text-sm font-medium tracking-[0.3em] text-cream/80 uppercase">VII · Consecuencias</p>
-                    <h2 className="mt-3 font-display text-[clamp(2.5rem,4.5vw,4.5rem)] leading-[1.05]">
+                    <h2 className="font-display text-[clamp(2.5rem,4.5vw,4.5rem)] leading-[1.05]">
                         Un mundo en <span className="text-gold">transformación</span>
                     </h2>
                     <p className="mt-5 max-w-4xl text-[clamp(1.1rem,1.3vw,1.3rem)] leading-relaxed text-cream/85">

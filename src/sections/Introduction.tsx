@@ -1,4 +1,5 @@
 import { motion, useScroll, useTransform } from 'motion/react'
+import { SectionTransition } from '../components/ui/SectionTransition'
 import { useRef, type ReactNode } from 'react'
 import { ReportText } from '../components/ui/ReportText'
 import { INTRODUCTION } from '../data/report'
@@ -28,11 +29,13 @@ function ChapterText({ chapter, tone, as: Heading = 'h3', children }: {
             transition={{ duration: 0.9, ease: EASE }}
             className="relative max-w-xl"
         >
-            <p className={`text-sm font-medium tracking-[0.3em] uppercase ${dark ? 'text-gold' : 'text-accent'}`}>
-                {chapter.eyebrow}
-            </p>
+            {Heading === 'h3' && (
+                <p className={`mb-4 text-sm font-medium tracking-[0.3em] uppercase ${dark ? 'text-gold' : 'text-accent'}`}>
+                    {chapter.eyebrow}
+                </p>
+            )}
             <Heading
-                className={`mt-4 font-display leading-[1.05] ${Heading === 'h2'
+                className={`font-display leading-[1.05] ${Heading === 'h2'
                     ? 'text-[clamp(2.6rem,4.8vw,4.8rem)]'
                     : 'text-[clamp(2.1rem,3.4vw,3.4rem)]'}`}
             >
@@ -69,6 +72,7 @@ export function Introduction()
                 </figure>
 
                 <div className="mx-auto w-full max-w-[1600px] px-6 pt-4 pb-20 lg:px-14 lg:py-32">
+                    <SectionTransition numeral="I" title="Introducción" className="mb-12 max-w-xl" />
                     <ChapterText chapter={city} tone="dark" as="h2" />
                 </div>
             </div>

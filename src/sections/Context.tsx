@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { SectionTransition } from "../components/ui/SectionTransition";
 import { ENVIRONMENT } from "../data/report";
 
 const EnvironmentViewer = lazy(() => import("../three/components/EnvironmentViewer"));
@@ -39,9 +40,9 @@ export function Context()
         <section id="entorno" aria-label="Entorno del Renacimiento" className="scroll-mt-16">
             <div className="relative overflow-hidden bg-cream text-ink">
                 <div className="mx-auto max-w-[1400px] px-6 pt-20 lg:px-14 lg:pt-24">
+                    <SectionTransition numeral="II" title="Entorno del Renacimiento" tone="light" className="mb-14" />
                     <header>
-                        <p className="text-sm font-medium tracking-[0.2em] text-accent uppercase">II · Entorno del Renacimiento</p>
-                        <h2 className="mt-4 font-display text-[clamp(2.5rem,4.5vw,4.5rem)] leading-[1.05]">
+                        <h2 className="font-display text-[clamp(2.5rem,4.5vw,4.5rem)] leading-[1.05]">
                             Ciudades, comercio y <span className="text-accent italic">poder</span>
                         </h2>
                         <span className="mt-7 block h-0.5 w-20 bg-accent" />

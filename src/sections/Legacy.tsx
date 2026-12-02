@@ -1,4 +1,5 @@
 import { X } from 'lucide-react'
+import { SectionTransition } from '../components/ui/SectionTransition'
 import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 import { LegacyMap } from '../components/interactive/LegacyMap'
@@ -13,8 +14,8 @@ export function Legacy()
     return (
         <section id="influencia" className="relative overflow-clip bg-night py-24 text-cream">
             <div className="relative mx-auto max-w-[1600px] px-6 lg:px-14">
-                <p className="text-sm font-medium tracking-[0.3em] text-cream/80 uppercase">VIII · Influencia en Occidente y Arequipa</p>
-                <h2 className="mt-3 font-display text-[clamp(2.5rem,4.5vw,4.5rem)] leading-[1.05]">
+                <SectionTransition numeral="VIII" title="Influencia en Occidente y Arequipa" className="mb-14" />
+                <h2 className="font-display text-[clamp(2.5rem,4.5vw,4.5rem)] leading-[1.05]">
                     La difusión del <span className="text-gold">Renacimiento</span>
                 </h2>
                 <p className="mt-3 max-w-3xl text-[clamp(1.1rem,1.3vw,1.3rem)] text-cream-muted">
@@ -23,10 +24,10 @@ export function Legacy()
                 </p>
 
                 <div className="mt-12 grid items-start gap-6 xl:grid-cols-[1fr_32rem]">
-                    <div className="xl:sticky xl:top-24">
-                        <LegacyMap activeId={activeId} onSelect={setActiveId} />
-                    </div>
+                    <LegacyMap activeId={activeId} onSelect={setActiveId} />
 
+                    {/* En escritorio la ficha mide lo mismo que el mapa y su texto se desplaza por dentro */}
+                    <div className="relative xl:self-stretch">
                     <AnimatePresence mode="wait">
                         {place ? (
                             <motion.article
@@ -35,7 +36,7 @@ export function Legacy()
                                 animate={{ opacity: 1, x: 0 }}
                                 exit={{ opacity: 0, x: 12 }}
                                 transition={{ duration: 0.35 }}
-                                className="relative rounded-2xl border border-ink/10 bg-cream p-7 text-ink shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)] lg:p-8"
+                                className="legacy-scroll relative rounded-2xl border border-ink/10 bg-cream p-7 text-ink shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)] lg:p-8 xl:absolute xl:inset-0 xl:overflow-y-auto xl:overscroll-contain"
                             >
                                 <button
                                     type="button"
@@ -73,6 +74,7 @@ export function Legacy()
                             </motion.div>
                         )}
                     </AnimatePresence>
+                    </div>
                 </div>
             </div>
         </section>

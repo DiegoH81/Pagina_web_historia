@@ -11,7 +11,6 @@ interface EventTimelineProps
 export function EventTimeline({ events, activeIndex, onSelect }: EventTimelineProps)
 {
     const progress = events.length > 1 ? activeIndex / (events.length - 1) : 0
-    // La línea va del centro de la primera columna al centro de la última
     const lineStyle = { left: `${50 / events.length}%`, width: `${100 - 100 / events.length}%` }
 
     return (

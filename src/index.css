@@ -28,3 +28,10 @@
         @apply bg-night text-cream font-sans antialiased;
     }
 }
+
+/* Barra de desplazamiento discreta para las fichas del mapa de influencia */
+.legacy-scroll
+{
+    scrollbar-width: thin;
+    scrollbar-color: #b49a78 transparent;
+}

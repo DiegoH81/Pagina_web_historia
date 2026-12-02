@@ -1,4 +1,5 @@
 import { motion } from 'motion/react'
+import { SectionTransition } from '../components/ui/SectionTransition'
 import { CONCLUSIONS } from '../data/report'
 
 const EASE = [0.22, 1, 0.36, 1] as const
@@ -20,19 +21,11 @@ export function Conclusions()
                 className="absolute inset-0 -z-20 size-full object-cover object-[center_85%]"
             />
 
-            <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(26,18,24,0.5)_0%,rgba(26,18,24,0.15)_30%,rgba(26,18,24,0.75)_58%,rgba(26,18,24,0.97)_100%)]" />
+            <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(22,16,23,0.5)_0%,rgba(22,16,23,0.6)_45%,rgba(22,16,23,0.82)_75%,rgba(22,16,23,0.97)_100%)]" />
             <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(26,18,24,0.7)_100%)]" />
 
             <div className="mx-auto max-w-5xl text-center">
-                <motion.p
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1 }}
-                    className="text-sm font-medium tracking-[0.3em] text-gold uppercase"
-                >
-                    IX · Conclusiones
-                </motion.p>
+                <SectionTransition numeral="IX" title="Conclusiones" emphasis className="[text-shadow:0_2px_12px_rgba(0,0,0,0.85)]" />
 
                 <motion.p
                     initial={{ opacity: 0, y: 30 }}

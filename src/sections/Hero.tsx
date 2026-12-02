@@ -34,7 +34,7 @@ export function Hero()
                     </div>
 
                     <div className="hidden flex-col items-end text-right lg:flex">
-                        <p className="font-display text-[clamp(3rem,5cqw,5.5rem)] leading-none">1300</p>
+                        <p className="font-display text-[clamp(3rem,5cqw,5.5rem)] leading-none">1400</p>
                         <span className="my-5 mr-[1.3cqw] h-14 w-px bg-accent" />
                         <p className="font-display text-[clamp(3rem,5cqw,5.5rem)] leading-none">1600</p>
                         <p className="mt-6 text-sm tracking-[0.2em] text-cream-muted uppercase">Italia - Europa</p>

@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
+import { SectionTransition } from '../components/ui/SectionTransition'
 import { useRef, useState } from 'react'
 import { ContributionCarousel } from '../components/interactive/ContributionCarousel'
 import { ContributionDetail } from '../components/interactive/ContributionDetail'
@@ -8,7 +9,7 @@ export function Contributions()
 {
     const sectionRef = useRef<HTMLElement>(null)
 
-    const [activeIndex, setActiveIndex] = useState(2)
+    const [activeIndex, setActiveIndex] = useState(1)
     const [openAreaId, setOpenAreaId] = useState<string | null>(null)
     const [workIndex, setWorkIndex] = useState(0)
 
@@ -38,13 +39,14 @@ export function Contributions()
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgba(255,250,240,0.9),transparent_70%)]" />
 
             <div className="relative mx-auto max-w-[1600px] px-6 lg:px-14">
+                <SectionTransition numeral="IV" title="Aportes y cambios" tone="light" className="mb-14" />
                 <div className="mx-auto max-w-3xl text-center">
-                    <p className="text-sm font-medium tracking-[0.25em] text-accent uppercase">IV · Aportes y cambios</p>
-                    <h2 className="mt-4 font-display text-[clamp(2.5rem,4.5vw,4.5rem)] leading-[1.05]">
+                    <h2 className="font-display text-[clamp(2.5rem,4.5vw,4.5rem)] leading-[1.05]">
                         Galería de <span className="text-accent">aportes</span>
                     </h2>
                     <p className="mt-5 text-lg text-ink/70">
-                        Principales contribuciones en el arte, la ciencia y el pensamiento de la época.
+                        La valoración del hombre, el arte, la arquitectura y el pensamiento político: cuatro ámbitos en
+                        los que el Renacimiento transformó la manera de comprender las capacidades humanas.
                     </p>
                 </div>
 

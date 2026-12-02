@@ -15,16 +15,16 @@ export const cities: Record<CityId, CityInformation> =
     {
         id: "florence",
         label: "Florencia",
-        period: "c. 1480",
-        subtitle: "Arte, comercio y mecenazgo de los Médici",
+        period: "Quattrocento",
+        subtitle: "Comercio, banca, república y mecenazgo de los Médici",
         model: `${import.meta.env.BASE_URL}models/florence/florence_city.glb`
     },
     rome:
     {
         id: "rome",
         label: "Roma",
-        period: "c. 1512",
-        subtitle: "El papado y el esplendor del Alto Renacimiento",
+        period: "Cinquecento",
+        subtitle: "El papado y la recuperación de la importancia de Roma",
         model: `${import.meta.env.BASE_URL}models/rome/rome_city.glb`
     }
 };

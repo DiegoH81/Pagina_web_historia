@@ -1,5 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react'
-import type { Cause } from '../../data/causes'
+import type { Cause, CauseText } from '../../data/causes'
+import type { QuoteTone } from '../ui/Blockquote'
+import { Blockquote } from '../ui/Blockquote'
 import { ParchmentCard } from '../ui/ParchmentCard'
 
 interface CauseItemProps
@@ -56,16 +58,27 @@ export function CauseItem({ cause, isActive, isDimmed, onActivate }: CauseItemPr
                         animate={{ opacity: 1, x: 0, rotate: cause.cardSide === 'right' ? -1 : 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.35, ease: 'easeOut' }}
-                        className={`pointer-events-none absolute top-[8%] w-[min(27rem,30cqw)] ${
+                        className={`pointer-events-none absolute w-[min(28rem,31cqw)] ${cause.cardAlign === 'bottom' ? 'bottom-[4%]' : 'top-[4%]'} ${
                             cause.cardSide === 'right' ? 'left-[calc(100%+1.5rem)]' : 'right-[calc(100%+1.5rem)]'
                         }`}
                     >
                         <ParchmentCard title={cause.title} label={`Causa ${cause.type}`} icon={cause.icon}>
-                            {cause.description}
+                            <CauseBody cause={cause} tone="parchment" />
                         </ParchmentCard>
                     </motion.div>
                 )}
             </AnimatePresence>
+        </div>
+    )
+}
+
+export function CauseBody({ cause, tone }: { cause: CauseText; tone: QuoteTone })
+{
+    return (
+        <div className="space-y-4">
+            <p>{cause.description}</p>
+            {cause.quote && <Blockquote quote={cause.quote} tone={tone} />}
+            {cause.conclusion && <p>{cause.conclusion}</p>}
         </div>
     )
 }

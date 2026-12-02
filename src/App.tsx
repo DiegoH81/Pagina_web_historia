@@ -1,3 +1,4 @@
+import { Footer } from "./components/layout/Footer"
 import { Navbar } from "./components/layout/NavBar"
 
 import { Hero } from "./sections/Hero"
@@ -29,6 +30,7 @@ function App()
                 <Legacy />
                 <Conclusions />
             </main>
+            <Footer />
         </>
     )
 }

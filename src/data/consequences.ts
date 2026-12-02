@@ -1,4 +1,5 @@
-import { BookOpen, FlaskConical, Landmark, Palette, type LucideIcon } from 'lucide-react'
+import { Church, FlaskConical, Landmark, Users, type LucideIcon } from 'lucide-react'
+import type { Quote } from '../types'
 
 export interface ComparedWork
 {
@@ -7,7 +8,6 @@ export interface ComparedWork
     date: string
     image: string
     imageAlt: string
-    /** Punto de la imagen que debe quedar visible (CSS object-position) */
     focus?: string
 }
 
@@ -18,7 +18,7 @@ export interface Consequence
     title: string
     icon: LucideIcon
     summary: string
-    /** Matiz histórico: qué continuó o qué no cambió de golpe */
+    quote?: Quote
     nuance: string
     before: ComparedWork
     after: ComparedWork
@@ -28,64 +28,14 @@ const BASE = '/images/consequences'
 
 export const CONSEQUENCES: Consequence[] = [
     {
-        id: 'arte',
-        tab: 'Arte',
-        title: 'Arte y representación',
-        icon: Palette,
-        summary:
-            'Se pasó de una representación simbólica y religiosa, con fondos dorados, a una visión más humana y realista, con mayor atención a la anatomía, la proporción, la perspectiva y los temas de la Antigüedad clásica.',
-        nuance:
-            'El arte religioso no desapareció: siguió siendo el principal encargo de la época, pero pintado con nuevas técnicas.',
-        before: {
-            title: 'Maestà de Santa Trinita',
-            author: 'Cimabue',
-            date: 'c. 1280–1290',
-            image: `${BASE}/art_before.webp`,
-            imageAlt: 'Maestà de Santa Trinita, de Cimabue',
-            focus: 'center 30%',
-        },
-        after: {
-            title: 'El nacimiento de Venus',
-            author: 'Sandro Botticelli',
-            date: 'c. 1485',
-            image: `${BASE}/art_after.webp`,
-            imageAlt: 'El nacimiento de Venus, de Sandro Botticelli',
-            focus: '55% center',
-        },
-    },
-    {
         id: 'conocimiento',
         tab: 'Conocimiento',
-        title: 'Circulación del conocimiento',
-        icon: BookOpen,
-        summary:
-            'La copia manual de libros, lenta y costosa, dio paso a la imprenta de tipos móviles, que multiplicó la producción de textos y permitió que las ideas circularan más rápido por Europa.',
-        nuance: 'Los manuscritos siguieron produciéndose durante décadas junto a los libros impresos.',
-        before: {
-            title: 'Manuscrito medieval iluminado',
-            author: 'Copia manuscrita',
-            date: 'siglos XIII–XIV',
-            image: `${BASE}/knowledge_before.webp`,
-            imageAlt: 'Página de un manuscrito medieval iluminado',
-            focus: 'center 40%',
-        },
-        after: {
-            title: 'Biblia de Gutenberg',
-            author: 'Johannes Gutenberg',
-            date: 'c. 1454–1455',
-            image: `${BASE}/knowledge_after.webp`,
-            imageAlt: 'Biblia de Gutenberg abierta',
-        },
-    },
-    {
-        id: 'ciencia',
-        tab: 'Ciencia',
-        title: 'Ciencia y observación',
+        title: 'Las autoridades intelectuales',
         icon: FlaskConical,
         summary:
-            'Las ilustraciones esquemáticas, basadas en autoridades antiguas, dieron paso a representaciones detalladas del cuerpo, apoyadas en la disección y la observación directa.',
+            'La revisión de los conocimientos permitió reconocer que el prestigio de una autoridad no garantizaba la exactitud de sus afirmaciones. Las investigaciones de Vesalio, publicadas en 1543, permitieron identificar errores en los conocimientos de Galeno, y la observación permitió corregirlos (King, 2017, p. 382).',
         nuance:
-            'La anatomía ya se estudiaba en las universidades medievales: el cambio fue de método y de precisión, no un comienzo desde cero.',
+            'Las autoridades antiguas no desaparecieron: comprenderlas era necesario para poder compararlas con la observación y la experiencia.',
         before: {
             title: 'Ilustración anatómica medieval',
             author: 'Manuscrito médico',
@@ -95,21 +45,80 @@ export const CONSEQUENCES: Consequence[] = [
         },
         after: {
             title: 'De humani corporis fabrica',
-            author: 'Andrés Vesalio',
+            author: 'Andreas Vesalio',
             date: '1543',
             image: `${BASE}/science_after.webp`,
             imageAlt: 'Láminas de esqueletos de la Fabrica de Vesalio',
         },
     },
     {
-        id: 'politica',
-        tab: 'Política',
-        title: 'Pensamiento político',
+        id: 'religion',
+        tab: 'Religión',
+        title: 'La revisión de los textos cristianos',
+        icon: Church,
+        summary:
+            'El trabajo de Erasmo demuestra cómo el estudio de las lenguas y la revisión de los textos cristianos permitieron examinar las prácticas religiosas (King, 2017, pp. 301-304).',
+        nuance:
+            'La revisión humanista de los textos no supuso abandonar la fe: el humanismo valoró las capacidades del hombre sin desvincularlo de Dios.',
+        before: {
+            title: 'Manuscrito medieval iluminado',
+            author: 'Copia manuscrita',
+            date: 'siglos XIII–XIV',
+            image: `${BASE}/knowledge_before.webp`,
+            imageAlt: 'Página de un manuscrito medieval iluminado',
+            focus: 'center 40%',
+        },
+        after: {
+            title: 'Erasmo escribiendo',
+            author: 'Hans Holbein el Joven',
+            date: '1523',
+            image: `${BASE}/religion_after.webp`,
+            imageAlt: 'Retrato de Erasmo de Rotterdam escribiendo, de Hans Holbein el Joven',
+            focus: 'center 35%',
+        },
+    },
+    {
+        id: 'vida-civil',
+        tab: 'Vida civil',
+        title: 'La vida civil y la autoridad eclesiástica',
         icon: Landmark,
         summary:
-            'Frente a la imagen tradicional de la autoridad del rey, sostenida por la tradición y la religión, surgió un análisis del poder basado en la historia, la experiencia y la estabilidad del Estado.',
+            'La vida civil comenzó a adquirir un espacio de reflexión propio frente a la autoridad eclesiástica. Maquiavelo estudió la política a partir de las circunstancias y decisiones humanas:',
+        quote: {
+            text: 'Machiavelli, however, viewed the state as a self-sufficient entity, detached from the divine realm.',
+            cite: 'King (2017, p. 259)',
+        },
+        nuance: 'Esta diferenciación no implicó necesariamente un enfrentamiento entre la fe y la vida civil.',
+        before: {
+            title: 'Bóveda de la Capilla Sixtina',
+            author: 'Miguel Ángel, por encargo de Julio II',
+            date: '1508–1512',
+            image: `${BASE}/religion_before.webp`,
+            imageAlt: 'Bóveda de la Capilla Sixtina, pintada por Miguel Ángel',
+            focus: 'center 30%',
+        },
+        after: {
+            title: 'El príncipe',
+            author: 'Nicolás Maquiavelo',
+            date: 'Edición de 1532',
+            image: `${BASE}/politics_after.webp`,
+            imageAlt: 'Portada de una edición de 1532 de El príncipe',
+            focus: 'center 30%',
+        },
+    },
+    {
+        id: 'sociedad',
+        tab: 'Sociedad',
+        title: 'Economía y desigualdad',
+        icon: Users,
+        summary:
+            'El crecimiento de la población, la producción y la mano de obra favoreció nuevas relaciones económicas. Los acuerdos laborales y comerciales adquirieron mayor importancia frente a las relaciones tradicionales de vasallaje y dependencia, aunque estas no desaparecieron de manera inmediata. Este crecimiento tampoco garantizó mejores condiciones de vida. Franceschi (2004, p. 142) señala:',
+        quote: {
+            text: 'Prices (especially of wheat) went up, while real wages stagnated or declined.',
+            cite: 'Franceschi (2004, p. 142)',
+        },
         nuance:
-            'Es un cambio en la forma de pensar el poder, no la sustitución inmediata de un sistema político por otro.',
+            'El desarrollo cultural y económico coexistió con dificultades laborales y desigualdades sociales. La transformación de Occidente no benefició de igual manera a toda la población.',
         before: {
             title: 'Rey y corte medieval',
             author: 'Miniatura de un manuscrito',
@@ -118,12 +127,11 @@ export const CONSEQUENCES: Consequence[] = [
             imageAlt: 'Miniatura medieval de un rey con su corte',
         },
         after: {
-            title: 'El príncipe',
-            author: 'Nicolás Maquiavelo',
-            date: 'escrito en 1513, publicado en 1532',
-            image: `${BASE}/politics_after.webp`,
-            imageAlt: 'Portada de una edición de 1532 de El príncipe',
-            focus: 'center 30%',
+            title: 'Cosme de Médici',
+            author: 'Representación del banquero florentino',
+            date: 'Siglo XV',
+            image: '/images/events/03-cosme-medici-representacion.webp',
+            imageAlt: 'Representación de Cosme de Médici',
         },
     },
 ]

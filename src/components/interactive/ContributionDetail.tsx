@@ -1,6 +1,7 @@
 import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import type { ContributionArea } from '../../data/contributions'
+import { Blockquote } from '../ui/Blockquote'
 
 interface ContributionDetailProps
 {
@@ -101,7 +102,7 @@ export function ContributionDetail({ area, workIndex, onBack, onSelectWork }: Co
                     
                     <div className="flex items-center gap-3 text-accent">
                         <Icon size={22} strokeWidth={1.5} />
-                        <span className="text-sm font-semibold tracking-[0.25em] uppercase">{area.title}</span>
+                        <span className="text-sm font-semibold tracking-[0.25em] uppercase">{area.number}. {area.title}</span>
                     </div>
 
                     <h3 className="mt-5 font-display text-[clamp(2rem,3.2vw,3.25rem)] leading-[1.08] italic">
@@ -116,6 +117,14 @@ export function ContributionDetail({ area, workIndex, onBack, onSelectWork }: Co
                         {area.summary}
                     </p>
                     <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink/80">{work.description}</p>
+
+                    <div className="mt-6 space-y-4 border-t border-ink/15 pt-6 text-[1.0625rem] leading-relaxed text-ink/80">
+                        <p>{area.quoteLead}</p>
+                        <Blockquote quote={area.quote} />
+                        {area.closing.map((paragraph) => (
+                            <p key={paragraph}>{paragraph}</p>
+                        ))}
+                    </div>
 
                     <div className="mt-auto pt-8">
                         <p className="border-t border-ink/15 pt-6 text-sm font-semibold tracking-[0.25em] text-accent uppercase">

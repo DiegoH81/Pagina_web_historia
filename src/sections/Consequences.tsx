@@ -1,7 +1,10 @@
 import { AnimatePresence, motion } from 'motion/react'
+import { SectionTransition } from '../components/ui/SectionTransition'
 import { useState } from 'react'
 import { BeforeAfterCompare } from '../components/interactive/BeforeAfterCompare'
+import { Blockquote } from '../components/ui/Blockquote'
 import { CONSEQUENCES } from '../data/consequences'
+import { CONSEQUENCES_INTRO } from '../data/report'
 
 export function Consequences()
 {
@@ -14,13 +17,13 @@ export function Consequences()
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_0%,rgba(212,162,76,0.12),transparent_55%)]" />
 
             <div className="relative mx-auto max-w-[1600px] px-6 lg:px-14">
+                <SectionTransition numeral="VII" title="Consecuencias en su época" className="mb-14" />
                 <div>
-                    <p className="text-sm font-medium tracking-[0.3em] text-cream/80 uppercase">VII · Consecuencias</p>
-                    <h2 className="mt-3 font-display text-[clamp(2.5rem,4.5vw,4.5rem)] leading-[1.05]">
+                    <h2 className="font-display text-[clamp(2.5rem,4.5vw,4.5rem)] leading-[1.05]">
                         Un mundo en <span className="text-gold">transformación</span>
                     </h2>
-                    <p className="mt-3 text-[clamp(1.1rem,1.3vw,1.3rem)] text-cream-muted">
-                        Cambios profundos en el arte, el conocimiento, la ciencia y el pensamiento político.
+                    <p className="mt-5 max-w-4xl text-[clamp(1.1rem,1.3vw,1.3rem)] leading-relaxed text-cream/85">
+                        {CONSEQUENCES_INTRO}
                     </p>
                 </div>
 
@@ -67,9 +70,16 @@ export function Consequences()
                         className="mt-6 grid items-center gap-6 rounded-2xl border border-line bg-night-soft/80 p-6 lg:grid-cols-[auto_1fr] lg:gap-8 lg:p-8"
                     >
                         <ActiveIcon size={40} strokeWidth={1.25} className="text-gold" />
-                        <p className="text-[clamp(1.05rem,1.2vw,1.2rem)] leading-relaxed text-cream/90">
-                            {active.summary}
-                        </p>
+                        <div>
+                            <h3 className="mb-3 font-display text-[clamp(1.5rem,1.9vw,2rem)] text-cream">{active.title}</h3>
+                            <p className="text-[clamp(1.05rem,1.2vw,1.2rem)] leading-relaxed text-cream/90">
+                                {active.summary}
+                            </p>
+                            {active.quote && <Blockquote quote={active.quote} tone="dark" className="mt-5 text-[clamp(1.05rem,1.2vw,1.2rem)]" />}
+                            <p className="mt-4 border-l-2 border-gold/60 pl-4 text-[clamp(0.98rem,1.05vw,1.08rem)] leading-relaxed text-cream-muted">
+                                {active.nuance}
+                            </p>
+                        </div>
                     </motion.div>
                 </AnimatePresence>
             </div>

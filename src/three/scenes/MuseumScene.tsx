@@ -3,7 +3,7 @@ import { Canvas } from "@react-three/fiber";
 import type { ThreeEvent } from "@react-three/fiber";
 import { Html, useCursor, useGLTF, useTexture } from "@react-three/drei";
 import { ACESFilmicToneMapping, CanvasTexture, DoubleSide, Mesh, MeshStandardMaterial, SRGBColorSpace } from "three";
-import { FIGURES, FINAL_ARTWORK } from "../data/MuseumFigures";
+import { FIGURES, FINAL_ARTWORK, portraitMeshName } from "../data/MuseumFigures";
 import type { FigureId, MuseumFigure } from "../data/MuseumFigures";
 import { GuidedCamera } from "../cameras/GuidedCamera";
 
@@ -52,7 +52,7 @@ function MuseumModel({ onSelect }: Pick<MuseumSceneProps, "onSelect">)
 
     useEffect(() =>
     {
-        const meshNames = [...FIGURES.map((figure) => `portrait_${figure.id}`), FINAL_MESH];
+        const meshNames = [...FIGURES.map(portraitMeshName), FINAL_MESH];
         const restoreMaterials: (() => void)[] = [];
 
         meshNames.forEach((name, index) =>
@@ -101,13 +101,11 @@ function MuseumModel({ onSelect }: Pick<MuseumSceneProps, "onSelect">)
 
     function handleClick(event: ThreeEvent<MouseEvent>)
     {
-        if (!event.object.name.startsWith("portrait_"))
-            return;
-        const id = event.object.name.replace("portrait_", "") as FigureId;
-        if (FIGURES.some((figure) => figure.id === id))
+        const figure = FIGURES.find((item) => portraitMeshName(item) === event.object.name);
+        if (figure)
         {
             event.stopPropagation();
-            onSelect(id);
+            onSelect(figure.id);
         }
     }
 

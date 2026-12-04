@@ -102,28 +102,6 @@ export function ConsequenceBook({ items }: ConsequenceBookProps)
 
     return (
         <div>
-            <div className="flex flex-wrap justify-center gap-3 sm:gap-4" role="tablist" aria-label="Áreas de cambio">
-                {items.map((item, itemIndex) =>
-                {
-                    const Icon = item.icon
-                    const isActive = itemIndex === (turn ? turn.to : index)
-
-                    return (
-                        <button
-                            key={item.id}
-                            type="button"
-                            role="tab"
-                            aria-selected={isActive}
-                            onClick={() => goTo(itemIndex)}
-                            className={`wood-button min-w-[11rem] px-6 py-2.5 text-[clamp(1.05rem,1.3vw,1.3rem)] ${isActive ? 'is-active' : ''}`}
-                        >
-                            <Icon size={20} strokeWidth={1.6} aria-hidden="true" />
-                            {item.tab}
-                        </button>
-                    )
-                })}
-            </div>
-
             <AnimatePresence mode="wait">
                 <motion.h3
                     key={target.id}
@@ -131,7 +109,7 @@ export function ConsequenceBook({ items }: ConsequenceBookProps)
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.3 }}
-                    className="mt-10 mb-8 text-center font-display text-[clamp(1.7rem,2.4vw,2.5rem)] text-cream [text-shadow:0_2px_14px_rgba(10,6,4,0.9)]"
+                    className="mb-8 text-center font-display text-[clamp(1.7rem,2.4vw,2.5rem)] text-cream [text-shadow:0_2px_14px_rgba(10,6,4,0.9)]"
                 >
                     {target.title}
                 </motion.h3>

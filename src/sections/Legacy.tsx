@@ -12,8 +12,7 @@ export function Legacy()
                         La difusión del <span className="text-gold">Renacimiento</span>
                     </h2>
                     <p className="mt-3 max-w-3xl text-[clamp(1.1rem,1.3vw,1.3rem)] text-cream-muted">
-                        Desde Italia, los conocimientos renacentistas se difundieron hacia otras regiones de Europa y,
-                        más tarde, hacia América.
+                        Desde Italia, los conocimientos renacentistas llegaron a otras regiones de Europa.
                     </p>
                 </div>
 

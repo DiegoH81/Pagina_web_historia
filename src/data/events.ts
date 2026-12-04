@@ -5,7 +5,7 @@ export interface HistoricalEvent
     title: string
     shortTitle: string
     description: string
-    source: string
+    source?: string
     image: string
     imageAlt: string
     focus?: string
@@ -20,8 +20,8 @@ export const EVENTS: HistoricalEvent[] = [
         title: 'La imprenta',
         shortTitle: 'La imprenta',
         description:
-            'Una de las condiciones que favoreció esta transformación fue la difusión del conocimiento mediante la imprenta. La reproducción de textos e imágenes permitió que personas de distintos lugares consultaran los mismos conocimientos, compararan sus interpretaciones y continuaran investigaciones anteriores.',
-        source: 'Eisenstein, 2005, cap. 2, p. 42 del PDF',
+            'La imprenta aceleró la difusión de ideas, como señala King (2017, p. 293): “Printing speeded up the circulation of ideas”. La reproducción de textos e imágenes facilitó el acceso al conocimiento y permitió que distintos investigadores compartieran y desarrollaran ideas anteriores.',
+        source: 'Eisenstein, 2005, cap. 2, p. 42',
         image: `${BASE}/13-imprenta-prensa.webp`,
         imageAlt: 'Grabado de una prensa de imprenta manual de madera',
     },
@@ -31,8 +31,7 @@ export const EVENTS: HistoricalEvent[] = [
         title: 'La perspectiva lineal',
         shortTitle: 'La perspectiva lineal',
         description:
-            'En el arte, la búsqueda de una representación más precisa de la realidad llevó al estudio de la perspectiva lineal. Brunelleschi y Alberti contribuyeron a representar la profundidad mediante principios geométricos. Esto demuestra que la percepción del espacio podía comprenderse mediante relaciones matemáticas.',
-        source: 'King, 2017, pp. 119-122',
+            'El desarrollo de la perspectiva lineal permitió representar la profundidad mediante principios geométricos. Brunelleschi, quien analizó matemáticamente las formas (King, 2017, p. 119), junto con Alberti, contribuyó a establecer estos principios, mostrando la relación entre el arte y las matemáticas.',
         image: `${BASE}/02-cupula-brunelleschi.webp`,
         imageAlt: 'Vista de Florencia con la cúpula de Santa Maria del Fiore',
     },
@@ -42,8 +41,7 @@ export const EVENTS: HistoricalEvent[] = [
         title: 'El óleo y el fresco',
         shortTitle: 'El óleo y el fresco',
         description:
-            'En los Países Bajos se destacó el uso del óleo sobre madera, que permitió representar con mayor precisión los colores, las texturas y la iluminación. En Italia, la pintura al fresco permitió realizar obras sobre grandes superficies mediante la aplicación de pigmentos sobre yeso húmedo.',
-        source: 'King, 2017, pp. 344-346',
+            'En los Países Bajos destacó el óleo, que permitía obtener colores intensos y profundidad, como señala King (2017, p. 346): “Oil permitted exceptionally rich colors”. En Italia destacó el fresco, que consistía en aplicar pigmentos sobre yeso húmedo y permitía realizar pinturas de gran tamaño.',
         image: `${BASE}/10-oleo-van-eyck.webp`,
         imageAlt: 'El matrimonio Arnolfini, de Jan van Eyck',
         focus: 'center 35%',
@@ -54,8 +52,7 @@ export const EVENTS: HistoricalEvent[] = [
         title: 'La anatomía de Vesalio',
         shortTitle: 'La anatomía de Vesalio',
         description:
-            'La importancia de la observación también estuvo presente en el estudio de la anatomía. Las investigaciones de Vesalio, publicadas en 1543, permitieron identificar errores en los conocimientos de Galeno. El prestigio de una autoridad no garantizaba la exactitud de sus conocimientos, y la observación permitía corregirlos.',
-        source: 'King, 2017, p. 382',
+            'Vesalio publicó en 1543 sus investigaciones anatómicas, a partir de las cuales identificó errores en los conocimientos de Galeno. King (2017, p. 382) señala: “[…] showed Galen to be wrong and vindicated the method of direct observation in anatomical dissection”. Ello demuestra que, a pesar de la autoridad que poseía Galeno, sus conocimientos podían ser cuestionados y corregidos a través de la observación.',
         image: '/images/contributions/ciencia/vesalio_fabrica.webp',
         imageAlt: 'Láminas anatómicas de la Fabrica de Vesalio',
     },
@@ -65,30 +62,28 @@ export const EVENTS: HistoricalEvent[] = [
         title: 'La propuesta de Copérnico',
         shortTitle: 'La propuesta de Copérnico',
         description:
-            'La propuesta heliocéntrica de Copérnico modificó la posición que tradicionalmente se atribuía a la Tierra dentro del universo y proporcionó una explicación que podía examinarse mediante cálculos y observaciones posteriores. A comienzos del siglo XVII, después del periodo estudiado, el telescopio amplió las posibilidades de observación astronómica.',
-        source: 'King, 2017, pp. 375-377',
+            'La propuesta heliocéntrica de Copérnico, publicada en 1543, cuestionó la concepción tradicional del universo. Como señala King (2017, p. 376), “The Copernican theory profoundly challenged the assumptions of European thought”. Su propuesta abrió nuevas posibilidades para estudiar el universo mediante cálculos y observaciones. Posteriormente, Galileo aportó evidencias a favor del heliocentrismo mediante el uso del telescopio.',
+        source: 'King, 2017, p. 377',
         image: `${BASE}/14-sistema-copernicano.webp`,
         imageAlt: 'Representación del sistema de Copérnico, con el Sol en el centro y la Tierra girando a su alrededor (Andreas Cellarius, 1660)',
     },
     {
         id: 'navegacion',
-        date: 'Siglos XV–XVI',
-        title: 'La navegación y la cartografía',
+        date: 'Siglos XV-XVI',
+        title: 'Navegación y cartografía',
         shortTitle: 'Navegación y cartografía',
         description:
-            'La recuperación de la obra de Ptolomeo y el perfeccionamiento de las técnicas de navegación permitieron ampliar el conocimiento geográfico, mientras que los viajes permitieron reconocer las limitaciones de las representaciones anteriores.',
-        source: 'King, 2017, p. 369',
+            'La recuperación de la obra de Ptolomeo y las mejoras en la navegación ampliaron los conocimientos geográficos. King (2017, p. 369) señala que Ptolomeo planteó que “the east could be reached by going west”, idea que influyó en los viajes de Colón en 1492. A su vez, estos viajes permitieron identificar las limitaciones de las representaciones geográficas antiguas y ampliar el conocimiento del mundo.',
         image: `${BASE}/09-geografia-ptolomeo.webp`,
         imageAlt: 'Mapa del mundo según la Geografía de Ptolomeo, en un manuscrito del siglo XV',
     },
     {
         id: 'polvora',
-        date: 'Siglos XV–XVI',
+        date: 'Siglos XV-XVI',
         title: 'La pólvora',
         shortTitle: 'La pólvora',
         description:
-            'Los avances técnicos también tuvieron repercusiones en la organización política. Aunque la pólvora era conocida desde antes del Renacimiento, su creciente utilización redujo las ventajas defensivas de las fortificaciones y modificó las condiciones mediante las cuales los señores conservaban su poder territorial.',
-        source: 'Wells, 1922, p. 253',
+            'Si bien la pólvora ya era conocida antes del Renacimiento, su creciente utilización tuvo consecuencias políticas y militares. Wells (1922, p. 253) señala: “This destroyed the practical immunity of barons in their castles and of walled cities.” Al reducirse las ventajas defensivas que proporcionaban las fortificaciones, también se vio afectado el poder que poseían los señores sobre sus territorios.',
         image: `${BASE}/12-artilleria-napoles.webp`,
         imageAlt: 'Tropas y artillería francesas entrando en Nápoles en 1495',
         focus: '75% 85%',

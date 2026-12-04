@@ -172,8 +172,8 @@ function buildLeaves(): Leaf[]
 {
     const intro = PLACES.find((place) => place.id === 'arequipa')!.blocks
     const pages: ReactNode[] = [
-        <TextPage key="intro-l" side="left" number={1} title="Arequipa" blocks={intro.slice(0, 3)} />,
-        <TextPage key="intro-r" side="right" number={2} blocks={intro.slice(3)} />,
+        <TextPage key="intro-l" side="left" number={1} title="Arequipa" blocks={[]} />,
+        <TextPage key="intro-r" side="right" number={2} blocks={intro} />,
     ]
     ALBUM_CHAPTERS.forEach((chapter, index) =>
     {
@@ -195,7 +195,7 @@ function TextPage({ side, number, title, blocks }: { side: 'left' | 'right'; num
 {
     return (
         <Page side={side} number={number}>
-            <div className="legacy-scroll absolute inset-x-[9%] top-[7%] bottom-[8%] overflow-y-auto font-serif text-[max(11px,1.62cqw)] leading-[1.55] text-[#3a2a1c]">
+            <div className={`legacy-scroll absolute inset-x-[9%] top-[7%] bottom-[8%] overflow-y-auto font-serif ${blocks.length === 0 ? 'flex items-center justify-center' : ''} text-[max(11px,1.62cqw)] leading-[1.55] text-[#3a2a1c]`}>
                 {title && <h3 className="mb-[0.5em] font-display text-[2.3em] leading-tight font-semibold text-[#3a2416]">{title}</h3>}
                 {blocks.map((block, index) =>
                     block.kind === 'quote' ? (

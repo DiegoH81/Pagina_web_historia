@@ -62,7 +62,7 @@ export function Context()
                             ))}
                         </div>
 
-                        <aside className="self-start border-l-2 border-accent/70 pl-8 lg:pl-10">
+                        {quotes.length > 0 && <aside className="self-start border-l-2 border-accent/70 pl-8 lg:pl-10">
                             {quotes.map((quote, index) => (
                                 <figure key={quote.cite} className={index > 0 ? 'mt-7 border-t border-accent/20 pt-7' : undefined}>
                                     <blockquote className="font-display text-[clamp(1.1rem,1.3vw,1.3rem)] leading-snug text-ink/90 italic">
@@ -73,7 +73,7 @@ export function Context()
                                     </figcaption>
                                 </figure>
                             ))}
-                        </aside>
+                        </aside>}
                     </div>
                 </div>
 

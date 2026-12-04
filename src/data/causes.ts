@@ -31,16 +31,16 @@ export interface Cause extends CauseText
 export const CAUSES: Cause[] = [
     {
         id: 'antiguedad',
-        title: 'La cercanía con la cultura clásica',
+        title: 'La cercanía histórica y geográfica con la cultura clásica',
         type: 'interna',
         description:
-            'La presencia de construcciones, esculturas y escritos romanos facilitó el acercamiento a la Antigüedad. Sin embargo, su existencia no explica por sí sola el surgimiento del Renacimiento. King (2017, p. 73) señala:',
+            'Uno de los factores que favoreció el surgimiento del Renacimiento en Italia fue la conservación de obras arquitectónicas, esculturas y textos de la cultura romana. Como señala King (2017, p. 73):',
         quote: {
-            text: 'Renaissance thinkers were grounded in ancient civilization yet built a novel and unprecedented civilization.',
+            text: 'Renaissance thinkers were grounded in ancient civilization yet built a novel and unprecedented civilization',
             cite: 'King (2017, p. 73)',
         },
         conclusion:
-            'Su importancia estuvo en estudiar los principios de aquellas obras y aplicarlos a las necesidades del presente.',
+            'Por ello, no bastaba con conservar estas obras, también era necesario comprenderlas y aplicar sus conocimientos a las necesidades de la época.',
         icon: BookOpen,
         image: '/images/causes/hombre_vitruvio.webp',
         imageAlt: 'Hombre de Vitruvio, de Leonardo da Vinci',
@@ -52,13 +52,13 @@ export const CAUSES: Cause[] = [
         title: 'La participación de la Iglesia',
         type: 'interna',
         description:
-            'Durante el Cinquecento, el interés del papado por recuperar la importancia de Roma proporcionó nuevas posibilidades al desarrollo artístico. Najemy (2004, p. 15) señala:',
+            'Durante el Cinquecento, uno de los intereses del papado fue recuperar la grandeza que había tenido Roma. Najemy (2004, p. 15) señala:',
         quote: {
-            text: 'Roman humanism supported the Renaissance papacy’s appropriation of ancient imperial grandeur.',
+            text: "Roman humanism supported the Renaissance papacy's appropriation of ancient imperial grandeur.",
             cite: 'Najemy (2004, p. 15)',
         },
         conclusion:
-            'Los proyectos del papado, como la Capilla Sixtina y la nueva basílica de San Pedro, permitieron incorporar los conocimientos clásicos a obras cristianas y expresar la autoridad de la Iglesia.',
+            'Por ello, obras como la Capilla Sixtina y la nueva basílica de San Pedro fueron importantes tanto por la aplicación de conocimientos clásicos como por la autoridad que buscaba representar la Iglesia a través de ellas.',
         icon: Church,
         image: '/images/events/07-boveda-capilla-sixtina.webp',
         imageAlt: 'Lámina de la bóveda de la Capilla Sixtina',
@@ -70,13 +70,9 @@ export const CAUSES: Cause[] = [
         title: 'El desarrollo económico, la burguesía y el mecenazgo',
         type: 'interna',
         description:
-            'El crecimiento del comercio y la banca permitió que la burguesía adquiriera poder económico y una mayor participación política. Respecto a los Médici, King (2017, p. 237) señala:',
-        quote: {
-            text: 'Of modest origin, they became wealthy bankers and powerful politicians. In time, they came to dominate the political as well as the cultural life of their city.',
-            cite: 'King (2017, p. 237)',
-        },
+            'El desarrollo del comercio y la banca permitió que la burguesía adquiriera poder económico y político. Un ejemplo fueron los Médici, quienes, como señala King (2017, p. 237), pasaron de tener orígenes modestos a convertirse en banqueros y políticos poderosos, llegando a dominar la vida política y cultural de Florencia.',
         conclusion:
-            'La riqueza de los Médici les permitió adquirir influencia política en Florencia y financiar la actividad cultural mediante el mecenazgo.',
+            'Esto muestra cómo la riqueza de esta familia no sólo fortaleció su influencia política, sino que también impulsó el desarrollo cultural mediante el mecenazgo.',
         icon: Coins,
         image: '/images/causes/escudo_medici.webp',
         imageAlt: 'Escudo de armas de la familia Médici',
@@ -89,13 +85,13 @@ export const CAUSES: Cause[] = [
         title: 'La autonomía política y el interés por el conocimiento',
         type: 'interna',
         description:
-            'La organización de Italia en distintos Estados favoreció el desarrollo de instituciones e intereses propios. En Florencia, el estudio de la cultura romana adquirió especial importancia para comprender cuestiones relacionadas con la libertad y el gobierno. Quillen (2004, p. 43) señala:',
+            'Debido a la organización de Italia en distintos Estados, cada uno poseía instituciones e intereses propios. En Florencia, por ejemplo, existió un interés por el estudio de la cultura romana y su relación con la libertad y el gobierno. Quillen (2004, p. 43) señala:',
         quote: {
             text: 'Thus beginning with Salutati, humanistic activity and Florentine civic life were uniquely intertwined.',
             cite: 'Quillen (2004, p. 43)',
         },
         conclusion:
-            'El caso de Salutati demuestra que el estudio de la historia clásica también permitía analizar problemas políticos del presente.',
+            'El caso de Salutati permite comprender que el estudio de la historia romana también respondía a cuestiones políticas de la época.',
         icon: Castle,
         image: '/images/causes/mapa_florencia.webp',
         imageAlt: 'Plano antiguo de Florencia',
@@ -116,13 +112,13 @@ export const EXTERNAL_CAUSES: Cause[] = [
         title: 'Las Cruzadas y la transmisión de conocimientos árabes',
         icon: Swords,
         description:
-            'El contacto con Oriente favoreció el intercambio de productos y conocimientos. El mundo árabe contribuyó a conservar y transmitir los escritos griegos. King (2017, p. 78) señala:',
+            'El contacto con Oriente no solo permitió el intercambio de productos, sino también de conocimientos. King (2017, p. 78) señala:',
         quote: {
             text: 'In these other two medieval civilizations, those of Islam and Byzantium, Greek studies proceeded briskly throughout the medieval era.',
             cite: 'King (2017, p. 78)',
         },
         conclusion:
-            'La transmisión de estos conocimientos, favorecida por las Cruzadas y el intercambio comercial, proporcionó una base intelectual para los humanistas.',
+            'El mundo árabe tuvo importancia en la conservación de textos griegos, cuyos conocimientos llegaron a Europa a través de distintos contactos, entre ellos las Cruzadas y el comercio.',
     },
     {
         id: 'bizancio',
@@ -134,13 +130,13 @@ export const EXTERNAL_CAUSES: Cause[] = [
         title: 'El contacto con Bizancio y la caída de Constantinopla',
         icon: Landmark,
         description:
-            'El interés por estudiar el griego llevó a los humanistas italianos a establecer relaciones con Bizancio. Quillen (2004, p. 49) señala:',
+            'Antes de la caída de Constantinopla ya existía un interés por parte de los humanistas italianos en aprender griego y estudiar los textos de esta cultura. Quillen (2004, p. 49) señala:',
         quote: {
             text: 'The ties to Constantinople entailed regular intellectual contact long before the fall of the Byzantine capital to the Ottomans in 1453 drove many Greek scholars to Italy.',
             cite: 'Quillen (2004, p. 49)',
         },
         conclusion:
-            'Manuel Crisoloras favoreció la enseñanza del griego en Florencia desde 1397. La caída de Constantinopla en 1453 intensificó la llegada de estudiosos bizantinos y la difusión de textos clásicos.',
+            'Un ejemplo fue Manuel Crisoloras, quien enseñó griego en Florencia desde 1397. Por lo tanto, la caída de Constantinopla en 1453 no dio inicio a este intercambio, pero sí contribuyó a la llegada de más intelectuales bizantinos y textos clásicos.',
     },
     {
         id: 'papel',
@@ -152,13 +148,13 @@ export const EXTERNAL_CAUSES: Cause[] = [
         cardAlign: 'bottom',
         title: 'El papel y la imprenta',
         icon: ScrollText,
-        description: 'La recuperación del conocimiento necesitaba medios para su difusión. Wells (1922, p. 234) señala:',
+        description: 'Para que los conocimientos recuperados llegaran a más personas era necesario contar con medios para difundirlos. Wells (1922, p. 234) señala:',
         quote: {
             text: 'It is scarcely too much to say that paper made the intellectual revival of Europe possible.',
             cite: 'Wells (1922, p. 234)',
         },
         conclusion:
-            'El papel proporcionó el soporte necesario para que la imprenta facilitara la reproducción y circulación de libros.',
+            'De ahí la importancia del papel, pues junto con la imprenta permitió que los libros pudieran reproducirse y llegar a distintos lugares.',
     },
     {
         id: 'viajes',
@@ -171,6 +167,6 @@ export const EXTERNAL_CAUSES: Cause[] = [
         title: 'Los viajes y la ampliación del conocimiento geográfico',
         icon: Compass,
         description:
-            'Los contactos comerciales con Asia, los viajes marítimos y la llegada europea a América ampliaron el conocimiento geográfico de los europeos (Wells, 1922, pp. 238-240). Estos acontecimientos permitieron reconocer las limitaciones de los conocimientos anteriores y contribuyeron a transformar la manera de comprender el mundo durante el Renacimiento.',
+            'El comercio con Asia, los viajes marítimos y la llegada de los europeos a América permitieron conocer lugares que no habían sido considerados en sus representaciones geográficas anteriores (Wells, 1922, pp. 238-240). Ello contribuyó a reconocer las limitaciones de los conocimientos que se tenían sobre el mundo.',
     },
 ]

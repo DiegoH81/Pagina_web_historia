@@ -22,7 +22,7 @@ export function Blockquote({ quote, tone = 'light', className = '' }: Blockquote
     return (
         <figure className={`border-l-2 pl-5 ${colors.border} ${className}`}>
             <blockquote className={`font-display text-[1.12em] leading-snug italic ${colors.text}`}>
-                “{quote.text}”
+                "{quote.text}"
             </blockquote>
             <figcaption className={`mt-2 text-[0.8em] font-semibold tracking-[0.12em] uppercase ${colors.cite}`}>
                 {quote.cite}

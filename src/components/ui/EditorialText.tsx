@@ -27,7 +27,7 @@ export function EditorialText({ items, className = '' }: EditorialTextProps)
                                         <figure className="border-t-2 border-accent pt-4">
                                             <span className="font-sans text-xs font-bold text-accent">{number}</span>
                                             <blockquote className="mt-1 font-display text-[1.02rem] leading-snug text-ink italic">
-                                                “{item.quote.text}”
+                                                "{item.quote.text}"
                                             </blockquote>
                                             <figcaption className="mt-3 text-[0.72rem] font-semibold tracking-[0.14em] text-accent uppercase">
                                                 {item.quote.cite}

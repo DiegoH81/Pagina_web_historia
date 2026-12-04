@@ -1,5 +1,6 @@
 import { Footer } from "./components/layout/Footer"
 import { Navbar } from "./components/layout/NavBar"
+import { CoverModal } from "./components/layout/CoverModal"
 
 import { Hero } from "./sections/Hero"
 import { Introduction } from './sections/Introduction'
@@ -17,6 +18,7 @@ function App()
 {
     return (
         <>
+            <CoverModal />
             <Navbar />
             <main>
                 <Hero/>

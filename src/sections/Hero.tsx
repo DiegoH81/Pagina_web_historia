@@ -25,11 +25,8 @@ export function Hero()
                             ¿En qué medida el Renacimiento fue una transformación importante en Europa y cuál fue
                             su influencia en la historia de Occidente?
                         </p>
-                        <div className="mt-10 flex items-center gap-7">
+                        <div className="mt-10">
                             <Button href="#introduccion">Comenzar recorrido</Button>
-                            <Button href="#entorno" variant="link">
-                                Ver el mapa
-                            </Button>
                         </div>
                     </div>
 

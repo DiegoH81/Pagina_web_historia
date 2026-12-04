@@ -97,11 +97,6 @@ export function Discoveries()
                                 <p className="mt-5 max-w-xl text-[clamp(1.1rem,1.3vw,1.3rem)] leading-relaxed text-cream/90">
                                     {event.description}
                                 </p>
-                                {event.source && (
-                                    <p className="mt-3 text-sm font-semibold tracking-[0.12em] text-gold uppercase">
-                                        ({event.source})
-                                    </p>
-                                )}
 
                             </motion.div>
                         </AnimatePresence>

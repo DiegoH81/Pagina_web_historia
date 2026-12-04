@@ -8,7 +8,7 @@ import { DayNightCycle, getSkyState } from "../controls/DayNightCycle";
 import LandmarkCamera, { type CameraRequest } from "../cameras/LandmarkCamera";
 import LandmarkMarkers from "../ui/LandmarkMarkers";
 import CityModel from "../scenes/CityModel";
-import { ArrowLeft, CalendarDays } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarDays } from "lucide-react";
 
 import "./environment.css";
 
@@ -27,13 +27,14 @@ export default function EnvironmentViewer()
     const [city, setCity] = useState<CityId>("florence");
     const [hour, setHour] = useState(17.1);
     const [selectedId, setSelectedId] = useState<string | null>(null);
-    const [showPlaces, setShowPlaces] = useState(false);
     const [cameraRequest, setCameraRequest] = useState<CameraRequest>({ landmark: null, sequence: 0 });
     const controls = useRef<ComponentRef<typeof OrbitControls> | null>(null);
     const sky = useMemo(() => getSkyState(hour), [hour]);
     const selectedCity = cities[city];
     const cityLandmarks = landmarks[city];
-    const selected = cityLandmarks.find((place) => place.id === selectedId) ?? null;
+    const selectedIndex = cityLandmarks.findIndex((place) => place.id === selectedId);
+    const selected = selectedIndex >= 0 ? cityLandmarks[selectedIndex] : null;
+    const isLast = selectedIndex === cityLandmarks.length - 1;
 
     useEffect(() =>
     {
@@ -66,6 +67,12 @@ export default function EnvironmentViewer()
         return () => window.cancelAnimationFrame(frame);
     }, []);
 
+    const stepRef = useRef<(delta: number) => void>(() => {});
+    useEffect(() =>
+    {
+        stepRef.current = (delta: number) => goTo(selectedIndex + delta);
+    });
+
     useEffect(() =>
     {
         if (!selectedId)
@@ -75,6 +82,10 @@ export default function EnvironmentViewer()
         {
             if (event.key === "Escape")
                 setSelectedId(null);
+            else if (event.key === "ArrowRight")
+                stepRef.current(1);
+            else if (event.key === "ArrowLeft")
+                stepRef.current(-1);
         }
 
         window.addEventListener("keydown", onKeyDown);
@@ -87,7 +98,6 @@ export default function EnvironmentViewer()
             return;
 
         setSelectedId(null);
-        setShowPlaces(false);
         setCity(next);
         setCameraRequest((request) => ({ landmark: null, sequence: request.sequence + 1 }));
     }
@@ -100,8 +110,18 @@ export default function EnvironmentViewer()
             return;
 
         setSelectedId(id);
-        setShowPlaces(false);
         setCameraRequest((request) => ({ landmark: place, sequence: request.sequence + 1 }));
+    }
+
+    function goTo(index: number)
+    {
+        if (index < 0)
+            return;
+
+        if (index >= cityLandmarks.length)
+            showOverview();
+        else
+            selectLandmark(cityLandmarks[index].id);
     }
 
     function showOverview()
@@ -123,7 +143,6 @@ export default function EnvironmentViewer()
 
             <header className="env-header">
                 <div className="env-heading">
-                    <span className="env-kicker">EL ENTORNO DEL RENACIMIENTO</span>
                     <h2>{selectedCity.label} <em>{selectedCity.period}</em></h2>
                     <p>{selectedCity.subtitle}</p>
                 </div>
@@ -135,7 +154,7 @@ export default function EnvironmentViewer()
 
             <div className="env-canvas" aria-label={`Maqueta tridimensional de ${selectedCity.label}`}>
                 <Canvas
-                    camera={{ position: [290, 205, 290], fov: 39, near: 0.1, far: 4000 }}
+                    camera={{ position: [290, 205, 290], fov: 39, near: 1, far: 4000 }}
                     shadows="percentage"
                     dpr={[1, 1.7]}
                     gl={{ alpha: true, antialias: true, powerPreference: "high-performance", toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.22 }}
@@ -145,6 +164,7 @@ export default function EnvironmentViewer()
                         ref={controls}
                         makeDefault
                         enablePan={false}
+                        enableZoom={false}
                         enableDamping
                         dampingFactor={0.08}
                         minDistance={30}
@@ -184,10 +204,18 @@ export default function EnvironmentViewer()
                         <p className="env-sheet-body">{selected.body}</p>
 
                         <div className="env-sheet-footer">
-                            <button type="button" className="env-sheet-back" onClick={showOverview}>
-                                <ArrowLeft size={16} aria-hidden="true" />
-                                Volver a la exploración
-                            </button>
+                            <nav className="env-route" aria-label="Recorrido por los monumentos">
+                                <button type="button" className="env-route-step" onClick={() => goTo(selectedIndex - 1)} disabled={selectedIndex === 0} aria-label="Monumento anterior">
+                                    <ArrowLeft size={16} aria-hidden="true" />
+                                    Anterior
+                                </button>
+                                <span className="env-route-counter">{selected.number} <i /> {String(cityLandmarks.length).padStart(2, "0")}</span>
+                                <button type="button" className="env-sheet-back" onClick={() => goTo(selectedIndex + 1)}>
+                                    {isLast ? "Finalizar" : "Siguiente"}
+                                    <ArrowRight size={16} aria-hidden="true" />
+                                </button>
+                            </nav>
+                            <button type="button" className="env-route-overview" onClick={showOverview}>Vista general</button>
                             {city === "florence" && <img className="env-sheet-engraving" src="/images/environment/florencia_grabado.webp" alt="" aria-hidden="true" />}
                         </div>
                     </div>
@@ -195,23 +223,10 @@ export default function EnvironmentViewer()
             ) :
             (
                 <div className="env-explore-control">
-                    <button type="button" className="env-explore-toggle" onClick={() => setShowPlaces((value) => !value)} aria-expanded={showPlaces}>
-                        <span className="env-explore-icon">⌖</span>
-                        <span>Explorar monumentos</span>
-                        <span className="env-explore-count">{String(cityLandmarks.length).padStart(2, "0")}</span>
+                    <button type="button" className="env-explore-toggle" onClick={() => goTo(0)}>
+                        <span className="env-explore-spine" aria-hidden="true">⚜</span>
+                        Comenzar recorrido
                     </button>
-                    {showPlaces &&
-                    (
-                        <div className="env-place-menu">
-                            {cityLandmarks.map((place) =>
-                            (
-                                <button type="button" key={place.id} onClick={() => selectLandmark(place.id)}>
-                                    <small>{place.number}</small>
-                                    <span>{place.title}</span>
-                                </button>
-                            ))}
-                        </div>
-                    )}
                 </div>
             )}
         </div>

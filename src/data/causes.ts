@@ -147,7 +147,7 @@ export const EXTERNAL_CAUSES: Cause[] = [
         type: 'externa',
         image: '/images/causes/pergamino_imprenta.webp',
         imageAlt: 'Rollo de papel antiguo',
-        position: { left: 30, top: 47, width: 16, rotate: -5 },
+        position: { left: 28, top: 45, width: 21, rotate: -5 },
         cardSide: 'right',
         cardAlign: 'bottom',
         title: 'El papel y la imprenta',

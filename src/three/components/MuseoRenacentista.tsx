@@ -12,7 +12,6 @@ const FINAL_INDEX = FIGURES.length;
 export default function MuseoRenacentista()
 {
     const [stage, setStage] = useState(-1);
-    const [expanded, setExpanded] = useState(false);
     const [collectionOpen, setCollectionOpen] = useState(false);
 
     const selected = stage >= 0 && stage < FINAL_INDEX ? FIGURES[stage] : null;
@@ -23,7 +22,6 @@ export default function MuseoRenacentista()
     const choose = useCallback((next: number) =>
     {
         setStage(Math.max(-1, Math.min(FINAL_INDEX, next)));
-        setExpanded(false);
         setCollectionOpen(false);
     }, []);
 
@@ -111,14 +109,9 @@ export default function MuseoRenacentista()
                         <span className="rm-info__dates">1495–1498 · Santa Maria delle Grazie, Milán</span>
                         <p className="rm-info__summary">
                             Leonardo representa el momento en que Jesús anuncia que uno de sus discípulos
-                            lo traicionará. Las reacciones de los apóstoles se agrupan alrededor de Cristo.
+                            lo traicionará. La perspectiva, la luz y los gestos de los apóstoles reúnen
+                            lo que se vio a lo largo del recorrido.
                         </p>
-                        <button type="button" className="rm-info__expand" onClick={() => setExpanded((open) => !open)} aria-expanded={expanded} aria-controls="rm-details-final">
-                            {expanded ? "Leer menos" : "¿Por qué esta obra?"}<span aria-hidden="true">{expanded ? "−" : "+"}</span>
-                        </button>
-                        <div id="rm-details-final" className={`rm-info__extra ${expanded ? "is-open" : ""}`} aria-hidden={!expanded}>
-                            <div><p>Las líneas de la arquitectura convergen detrás de la cabeza de Cristo. Leonardo une la perspectiva, organizada como procedimiento por Brunelleschi y Alberti, con su estudio del cuerpo humano y de la luz.</p></div>
-                        </div>
                     </aside>
                 )}
 

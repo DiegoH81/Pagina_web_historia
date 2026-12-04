@@ -18,7 +18,7 @@ export default function LandmarkMarkers({ city, selectedId, onSelect }: Props)
                 <Html key={place.id} position={place.point} center zIndexRange={[10, 0]}>
                     <button
                         type="button"
-                        className={`env-landmark-pin ${selectedId === place.id ? "is-selected" : ""}`}
+                        className={`env-landmark-pin ${selectedId === place.id ? "is-selected" : selectedId ? "is-muted" : ""}`}
                         onClick={(event) =>
                         {
                             event.stopPropagation();

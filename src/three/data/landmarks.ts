@@ -18,7 +18,6 @@ export interface Landmark
     period: string;
     category: string;
     short: string;
-    /** Resumen que se muestra en la ficha */
     body: string;
     image?: LandmarkImage;
     point: [number, number, number];
@@ -52,7 +51,7 @@ export const landmarks: Record<CityId, Landmark[]> =
                 src: `${IMG}/environment/palazzo_medici.webp`,
                 alt: "Fachada del Palacio Médici Riccardi en Florencia",
                 caption: "Palacio Médici Riccardi, Florencia.",
-                credit: "Foto: Yair Haklai · CC BY-SA 3.0 · Wikimedia Commons"
+                credit: "Foto: Yair Haklai - CC BY-SA 3.0 - Wikimedia Commons"
             },
             point: [-68, 19, -49], distance: 72
         },
@@ -65,7 +64,7 @@ export const landmarks: Record<CityId, Landmark[]> =
                 src: `${IMG}/environment/palazzo_vecchio.webp`,
                 alt: "Palazzo Vecchio en la Piazza della Signoria, Florencia",
                 caption: "Palazzo Vecchio, Florencia.",
-                credit: "Foto: Jebulon · CC0 · Wikimedia Commons",
+                credit: "Foto: Jebulon - CC0 - Wikimedia Commons",
                 focus: "center 30%"
             },
             point: [63, 46, -11], distance: 77
@@ -79,7 +78,7 @@ export const landmarks: Record<CityId, Landmark[]> =
                 src: `${IMG}/environment/ponte_vecchio.webp`,
                 alt: "Ponte Vecchio sobre el río Arno, Florencia",
                 caption: "Ponte Vecchio sobre el Arno, Florencia.",
-                credit: "Foto: Jebulon · CC0 · Wikimedia Commons"
+                credit: "Foto: Jebulon - CC0 - Wikimedia Commons"
             },
             point: [43, 11, 41], distance: 77
         },
@@ -87,15 +86,22 @@ export const landmarks: Record<CityId, Landmark[]> =
             id: "arno", number: "05", title: "Río Arno", period: "Florencia, siglo XV",
             category: "Vida urbana", short: "El río que atraviesa la ciudad",
             body: "El río atravesaba una ciudad de comercio, banca y artesanía, actividades que redujeron la dependencia económica y social del campo (Wells, 1922, p. 231). Este crecimiento urbano favoreció la formación intelectual fuera de los espacios religiosos.",
+            image:
+            {
+                src: `${IMG}/environment/rio_arno.webp`,
+                alt: "Río Arno a su paso por Florencia, junto a la Galería Uffizi",
+                caption: "Río Arno, Florencia.",
+                credit: "Foto: Hoa binh - CC BY-SA 4.0 - Wikimedia Commons"
+            },
             point: [20, 3, 65], distance: 100
         }
     ],
     rome:
     [
         {
-            id: "vaticano", number: "01", title: "Vaticano y Capilla Sixtina", period: "Comienzos del siglo XVI",
+            id: "vaticano", number: "01", title: "San Pedro y Capilla Sixtina", period: "Comienzos del siglo XVI",
             category: "Mecenazgo pontificio", short: "El papado como gran mecenas",
-            body: "Bajo Julio II trabajaron aquí Miguel Ángel y Rafael, en proyectos que expresaban la autoridad de la Iglesia. La Capilla Sixtina y La escuela de Atenas incorporaron los conocimientos clásicos, la anatomía y la perspectiva a obras cristianas (King, 2017, pp. 145-146).",
+            body: "Bajo Julio II trabajaron aquí Miguel Ángel y Rafael, en proyectos que expresaban la autoridad de la Iglesia. Los proyectos del papado, como la Capilla Sixtina y la nueva basílica de San Pedro, permitieron incorporar los conocimientos clásicos a obras cristianas (King, 2017, pp. 145-146).",
             image:
             {
                 src: `${IMG}/events/07-boveda-capilla-sixtina.webp`,
@@ -105,7 +111,21 @@ export const landmarks: Record<CityId, Landmark[]> =
             point: [-105, 35, 19], distance: 91
         },
         {
-            id: "castel", number: "02", title: "Castel Sant’Angelo", period: "Antigüedad y Renacimiento",
+            id: "tempietto", number: "02", title: "Tempietto de Bramante", period: "Cinquecento",
+            category: "Arquitectura", short: "Equilibrio y formas clásicas",
+            body: "Obra de Bramante que reinterpreta las formas de la arquitectura clásica.",
+            image:
+            {
+                src: `${IMG}/environment/tempietto.webp`,
+                alt: "Tempietto de San Pietro in Montorio, Roma",
+                caption: "Tempietto de San Pietro in Montorio, Roma.",
+                credit: "Foto: Labicanense - CC BY 4.0 - Wikimedia Commons",
+                focus: "center 40%"
+            },
+            point: [-92, 27, 82], distance: 79
+        },
+        {
+            id: "castel", number: "03", title: "Castel Sant’Angelo", period: "Antigüedad y Renacimiento",
             category: "Ciudad y defensa", short: "Fortaleza junto al Tíber",
             body: "Fortaleza junto al Tíber, en una época en que la pólvora cambiaba el valor de las fortificaciones. Su creciente uso redujo las ventajas defensivas de las fortalezas y modificó la forma en que los señores conservaban su poder territorial (Wells, 1922, p. 253).",
             image:
@@ -113,58 +133,12 @@ export const landmarks: Record<CityId, Landmark[]> =
                 src: `${IMG}/environment/castel_santangelo.webp`,
                 alt: "Castel Sant'Angelo al atardecer, Roma",
                 caption: "Castel Sant’Angelo, Roma.",
-                credit: "Foto: Jebulon · CC0 · Wikimedia Commons"
+                credit: "Foto: Jebulon - CC0 - Wikimedia Commons"
             },
-            point: [-40, 34, -51], distance: 79
+            point: [-44, 34, -66], distance: 79
         },
         {
-            id: "panteon", number: "03", title: "Panteón", period: "Monumento romano antiguo",
-            category: "Legado clásico", short: "El modelo de la arquitectura antigua",
-            body: "Templo de la Roma antigua conservado en el centro de la ciudad. Su presencia facilitó el acercamiento a la Antigüedad, pero lo importante fue estudiar los principios de estas obras y aplicarlos a las necesidades del presente (King, 2017, p. 73).",
-            image:
-            {
-                src: `${IMG}/environment/panteon.webp`,
-                alt: "Fachada del Panteón de Roma",
-                caption: "Panteón, Roma.",
-                credit: "Foto: Julian Lupyan · CC0 · Wikimedia Commons"
-            },
-            point: [51, 25, -31], distance: 86
-        },
-        {
-            id: "coliseo", number: "04", title: "Coliseo", period: "Monumento romano antiguo",
-            category: "Antigüedad clásica", short: "El pasado presente en Roma",
-            body: "Las ruinas romanas mantenían presente la Antigüedad, cuyos conocimientos sirvieron de base para nuevos aportes (King, 2017, p. 73).",
-            image:
-            {
-                src: `${IMG}/environment/coliseo.webp`,
-                alt: "Coliseo y Foro romano, Roma",
-                caption: "Coliseo y Foro romano, Roma.",
-                credit: "Foto: Wilfredor · CC0 · Wikimedia Commons"
-            },
-            point: [105, 22, -43], distance: 100
-        },
-        {
-            id: "tempietto", number: "05", title: "Tempietto de Bramante", period: "Cinquecento",
-            category: "Arquitectura", short: "Equilibrio y formas clásicas",
-            body: "Obra de Bramante que reinterpreta las formas de la arquitectura clásica. Bramante fue también el arquitecto de la nueva basílica de San Pedro, impulsada por Julio II para expresar la autoridad de la Iglesia (King, 2017, p. 146).",
-            image:
-            {
-                src: `${IMG}/environment/tempietto.webp`,
-                alt: "Tempietto de San Pietro in Montorio, Roma",
-                caption: "Tempietto de San Pietro in Montorio, Roma.",
-                credit: "Foto: Labicanense · CC BY 4.0 · Wikimedia Commons",
-                focus: "center 40%"
-            },
-            point: [-92, 27, 82], distance: 79
-        },
-        {
-            id: "tiber", number: "06", title: "Río Tíber", period: "Roma, siglo XVI",
-            category: "Geografía urbana", short: "El río que estructura la ciudad",
-            body: "El Tíber atraviesa Roma con numerosos meandros y conecta barrios, puentes y zonas del Vaticano con el centro urbano.",
-            point: [15, 6, 35], distance: 104
-        },
-        {
-            id: "puente", number: "07", title: "Ponte Sant’Angelo", period: "Puente de origen romano",
+            id: "puente", number: "04", title: "Ponte Sant’Angelo", period: "Puente de origen romano",
             category: "Conexiones urbanas", short: "El camino hacia el Vaticano",
             body: "Este puente cruzaba el Tíber junto al castillo y era una de las vías de acceso al Vaticano.",
             image:
@@ -172,9 +146,48 @@ export const landmarks: Record<CityId, Landmark[]> =
                 src: `${IMG}/environment/ponte_santangelo.webp`,
                 alt: "Ponte Sant'Angelo y Castel Sant'Angelo, Roma",
                 caption: "Ponte Sant’Angelo y Castel Sant’Angelo, Roma.",
-                credit: "Foto: AngMoKio · CC BY-SA 2.5 · Wikimedia Commons"
+                credit: "Foto: AngMoKio - CC BY-SA 2.5 - Wikimedia Commons"
             },
             point: [-9, 8, -43], distance: 80
+        },
+        {
+            id: "tiber", number: "05", title: "Río Tíber", period: "Roma, siglo XVI",
+            category: "Geografía urbana", short: "El río que estructura la ciudad",
+            body: "El Tíber atraviesa Roma con numerosos meandros y conecta barrios, puentes y zonas del Vaticano con el centro urbano.",
+            image:
+            {
+                src: `${IMG}/environment/rio_tiber.webp`,
+                alt: "Río Tíber con el Ponte Sant'Angelo y la basílica de San Pedro al fondo, Roma",
+                caption: "Río Tíber y basílica de San Pedro, Roma.",
+                credit: "Foto: Nicholas Hartmann - CC BY-SA 4.0 - Wikimedia Commons"
+            },
+            point: [15, 6, 35], distance: 104
+        },
+        {
+            id: "panteon", number: "06", title: "Panteón", period: "Monumento romano antiguo",
+            category: "Legado clásico", short: "El modelo de la arquitectura antigua",
+            body: "Templo de la Roma antigua conservado en el centro de la ciudad. Su presencia facilitó el acercamiento a la Antigüedad, pero lo importante fue estudiar los principios de estas obras y aplicarlos a las necesidades del presente (King, 2017, p. 73).",
+            image:
+            {
+                src: `${IMG}/environment/panteon.webp`,
+                alt: "Fachada del Panteón de Roma",
+                caption: "Panteón, Roma.",
+                credit: "Foto: Julian Lupyan - CC0 - Wikimedia Commons"
+            },
+            point: [51, 25, -31], distance: 86
+        },
+        {
+            id: "coliseo", number: "07", title: "Coliseo", period: "Monumento romano antiguo",
+            category: "Antigüedad clásica", short: "El pasado presente en Roma",
+            body: "Las ruinas romanas mantenían presente la Antigüedad, cuyos conocimientos sirvieron de base para nuevos aportes (King, 2017, p. 73).",
+            image:
+            {
+                src: `${IMG}/environment/coliseo.webp`,
+                alt: "Coliseo y Foro romano, Roma",
+                caption: "Coliseo y Foro romano, Roma.",
+                credit: "Foto: Wilfredor - CC0 - Wikimedia Commons"
+            },
+            point: [105, 22, -43], distance: 100
         }
     ]
 };

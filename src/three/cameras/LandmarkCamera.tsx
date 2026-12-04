@@ -32,6 +32,17 @@ const home: Record<CityId, { position: THREE.Vector3; target: THREE.Vector3 }> =
     }
 };
 
+const FLY_TO_LANDMARK = 1.8;
+const FLY_TO_OVERVIEW = 3.2;
+
+const FOCUS_HEIGHT = 0.45;
+const DISTANCE_FACTOR = 1.45;
+
+function easeInOutCubic(t: number)
+{
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
 export default function LandmarkCamera({ city, request, controls }: Props)
 {
     const { camera } = useThree();
@@ -39,6 +50,9 @@ export default function LandmarkCamera({ city, request, controls }: Props)
     const flyTime = useRef(0);
     const desiredPosition = useRef(home[city].position.clone());
     const desiredTarget = useRef(home[city].target.clone());
+    const startPosition = useRef(new THREE.Vector3());
+    const startTarget = useRef(new THREE.Vector3());
+    const duration = useRef(FLY_TO_LANDMARK);
 
     useEffect(() =>
     {
@@ -60,7 +74,7 @@ export default function LandmarkCamera({ city, request, controls }: Props)
     useEffect(() =>
     {
         const target = request.landmark
-            ? new THREE.Vector3(...request.landmark.point)
+            ? new THREE.Vector3(request.landmark.point[0], request.landmark.point[1] * FOCUS_HEIGHT, request.landmark.point[2])
             : home[city].target.clone();
         desiredTarget.current.copy(target);
 
@@ -75,13 +89,16 @@ export default function LandmarkCamera({ city, request, controls }: Props)
             direction.normalize();
             direction.y = Math.max(0.32, direction.y);
             direction.normalize();
-            desiredPosition.current.copy(target).addScaledVector(direction, request.landmark.distance);
+            desiredPosition.current.copy(target).addScaledVector(direction, request.landmark.distance * DISTANCE_FACTOR);
         }
         else
         {
             desiredPosition.current.copy(home[city].position);
         }
 
+        startPosition.current.copy(camera.position);
+        startTarget.current.copy(controls.current?.target ?? home[city].target);
+        duration.current = request.landmark ? FLY_TO_LANDMARK : FLY_TO_OVERVIEW;
         flyTime.current = 0;
         flying.current = true;
     }, [camera, city, request, controls]);
@@ -91,21 +108,15 @@ export default function LandmarkCamera({ city, request, controls }: Props)
         if (!controls.current || !flying.current)
             return;
 
-        flyTime.current += delta;
-        const alpha = 1 - Math.exp(-4.5 * Math.min(delta, 0.08));
-        camera.position.lerp(desiredPosition.current, alpha);
-        controls.current.target.lerp(desiredTarget.current, alpha);
+        flyTime.current += Math.min(delta, 0.08);
+        const progress = Math.min(1, flyTime.current / duration.current);
+        const eased = easeInOutCubic(progress);
+        camera.position.lerpVectors(startPosition.current, desiredPosition.current, eased);
+        controls.current.target.lerpVectors(startTarget.current, desiredTarget.current, eased);
         controls.current.update();
 
-        if (flyTime.current > 1.6 ||
-            (camera.position.distanceTo(desiredPosition.current) < 0.5 &&
-             controls.current.target.distanceTo(desiredTarget.current) < 0.5))
-        {
-            camera.position.copy(desiredPosition.current);
-            controls.current.target.copy(desiredTarget.current);
-            controls.current.update();
+        if (progress >= 1)
             flying.current = false;
-        }
     });
 
     return null;

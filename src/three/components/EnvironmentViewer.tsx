@@ -113,7 +113,6 @@ export default function EnvironmentViewer()
         setCameraRequest((request) => ({ landmark: place, sequence: request.sequence + 1 }));
     }
 
-    // Recorrido guiado: avanza o retrocede por los monumentos en el orden de la ruta.
     function goTo(index: number)
     {
         if (index < 0)
@@ -165,8 +164,6 @@ export default function EnvironmentViewer()
                         ref={controls}
                         makeDefault
                         enablePan={false}
-                        // Sin zoom con la rueda: así la rueda sigue bajando por la página
-                        // en vez de quedarse atrapada en la maqueta.
                         enableZoom={false}
                         enableDamping
                         dampingFactor={0.08}

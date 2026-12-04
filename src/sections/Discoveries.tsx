@@ -46,7 +46,6 @@ export function Discoveries()
             </AnimatePresence>
 
             <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(26,18,24,0.97)_0%,rgba(26,18,24,0.9)_35%,rgba(26,18,24,0.55)_52%,rgba(26,18,24,0.1)_72%,transparent_100%)]" />
-            {/* Sombra extra arriba a la izquierda, donde va la introducción */}
             <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_55%_45%_at_22%_22%,rgba(18,12,16,0.92)_0%,rgba(18,12,16,0.7)_45%,transparent_100%)]" />
             <div className="pointer-events-none absolute inset-0 -z-10 bg-night/60 lg:hidden" />
             <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(26,18,24,1)_0%,rgba(26,18,24,0.85)_30%,transparent_60%)]" />

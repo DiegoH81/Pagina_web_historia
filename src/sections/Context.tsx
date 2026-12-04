@@ -86,7 +86,6 @@ export function Context()
                 />
             </div>
 
-            {/* B. Exploración de Florencia y Roma */}
             <div ref={viewer} className="min-h-[calc(100svh-4rem)] bg-night-soft">
                 {readyToLoad && (
                     <Suspense fallback={<p className="p-6 text-cream-muted" role="status">Preparando la maqueta…</p>}>

@@ -34,10 +34,10 @@ export const CAUSES: Cause[] = [
         title: 'La cercanía histórica y geográfica con la cultura clásica',
         type: 'interna',
         description:
-            'Uno de los factores que favoreció el surgimiento del Renacimiento en Italia fue la conservación de obras arquitectónicas, esculturas y textos de la cultura romana. Como señala King (2017, p. 73):',
+            'Uno de los factores que favoreció el surgimiento del Renacimiento en Italia fue la conservación de obras arquitectónicas, esculturas y textos de la cultura romana. Como señala King (2017, p. 74):',
         quote: {
             text: 'Renaissance thinkers were grounded in ancient civilization yet built a novel and unprecedented civilization',
-            cite: 'King (2017, p. 73)',
+            cite: 'King (2017, p. 74)',
         },
         conclusion:
             'Por ello, no bastaba con conservar estas obras, también era necesario comprenderlas y aplicar sus conocimientos a las necesidades de la época.',
@@ -70,9 +70,13 @@ export const CAUSES: Cause[] = [
         title: 'El desarrollo económico, la burguesía y el mecenazgo',
         type: 'interna',
         description:
-            'El desarrollo del comercio y la banca permitió que la burguesía adquiriera poder económico y político. Un ejemplo fueron los Médici, quienes, como señala King (2017, p. 237), pasaron de tener orígenes modestos a convertirse en banqueros y políticos poderosos, llegando a dominar la vida política y cultural de Florencia.',
+            'El desarrollo del comercio y la banca permitió que la burguesía adquiriera poder económico y político. Respecto a los Médici, King (2017, p. 238) señala:',
+        quote: {
+            text: 'In time, they came to dominate the political as well as the cultural life of their city',
+            cite: 'King (2017, p. 238)',
+        },
         conclusion:
-            'Esto muestra cómo la riqueza de esta familia no sólo fortaleció su influencia política, sino que también impulsó el desarrollo cultural mediante el mecenazgo.',
+            'Pasaron de tener orígenes modestos a convertirse en banqueros y políticos poderosos, llegando a dominar la vida política y cultural de Florencia. Su caso permite comprender cómo la riqueza económica no solo fue un medio para adquirir poder político, sino también para impulsar el desarrollo artístico e intelectual mediante el mecenazgo.',
         icon: Coins,
         image: '/images/causes/escudo_medici.webp',
         imageAlt: 'Escudo de armas de la familia Médici',
@@ -112,13 +116,13 @@ export const EXTERNAL_CAUSES: Cause[] = [
         title: 'Las Cruzadas y la transmisión de conocimientos árabes',
         icon: Swords,
         description:
-            'El contacto con Oriente no solo permitió el intercambio de productos, sino también de conocimientos. King (2017, p. 78) señala:',
+            'El contacto con Oriente no solo permitió el intercambio de productos, sino también de conocimientos. King (2017, p. 79) señala:',
         quote: {
             text: 'In these other two medieval civilizations, those of Islam and Byzantium, Greek studies proceeded briskly throughout the medieval era.',
-            cite: 'King (2017, p. 78)',
+            cite: 'King (2017, p. 79)',
         },
         conclusion:
-            'El mundo árabe tuvo importancia en la conservación de textos griegos, cuyos conocimientos llegaron a Europa a través de distintos contactos, entre ellos las Cruzadas y el comercio.',
+            'Esto permite comprender que la recuperación de los conocimientos clásicos en Europa fue posible a través de distintos contactos, entre ellos las Cruzadas y el comercio, en parte, gracias a otras culturas que los conservaron y estudiaron durante la Edad Media.',
     },
     {
         id: 'bizancio',
@@ -154,7 +158,7 @@ export const EXTERNAL_CAUSES: Cause[] = [
             cite: 'Wells (1922, p. 234)',
         },
         conclusion:
-            'De ahí la importancia del papel, pues junto con la imprenta permitió que los libros pudieran reproducirse y llegar a distintos lugares.',
+            'De ahí la importancia del papel, pues junto con la imprenta permitió que los libros pudieran reproducirse y llegar más allá de los círculos intelectuales.',
     },
     {
         id: 'viajes',
@@ -167,6 +171,6 @@ export const EXTERNAL_CAUSES: Cause[] = [
         title: 'Los viajes y la ampliación del conocimiento geográfico',
         icon: Compass,
         description:
-            'El comercio con Asia, los viajes marítimos y la llegada de los europeos a América permitieron conocer lugares que no habían sido considerados en sus representaciones geográficas anteriores (Wells, 1922, pp. 238-240). Ello contribuyó a reconocer las limitaciones de los conocimientos que se tenían sobre el mundo.',
+            'El comercio con Asia, los viajes marítimos y la llegada de los europeos a América permitieron conocer lugares que no habían sido considerados en sus representaciones geográficas anteriores (Wells, 1922, pp. 238-240). Estos viajes permitieron cuestionar las representaciones geográficas anteriores y comprender que los conocimientos heredados de la Antigüedad podían ampliarse mediante la experiencia.',
     },
 ]

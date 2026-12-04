@@ -200,7 +200,7 @@ function TextPage({ side, number, title, blocks }: { side: 'left' | 'right'; num
                 {blocks.map((block, index) =>
                     block.kind === 'quote' ? (
                         <blockquote key={index} className="my-[1em] border-l-2 border-[#8e1b2a] pl-[1em] italic">
-                            <p className="text-[1.1em]">“{block.text}”</p>
+                            <p className="text-[1.1em]">"{block.text}"</p>
                             <cite className="mt-[0.3em] block text-[0.8em] tracking-wider text-[#8e1b2a] not-italic uppercase">{block.cite}</cite>
                         </blockquote>
                     ) : (

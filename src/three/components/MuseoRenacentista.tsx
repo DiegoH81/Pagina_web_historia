@@ -80,14 +80,6 @@ export default function MuseoRenacentista()
                     </div>
                 )}
 
-                {inOverview && (
-                    <div className="rm-overview" aria-label="Introducción al museo">
-                        <button type="button" className="rm-primary" onClick={() => choose(0)}>
-                            Comenzar recorrido
-                        </button>
-                    </div>
-                )}
-
                 {selected && (
                     <aside
                         key={selected.id}
@@ -117,15 +109,21 @@ export default function MuseoRenacentista()
 
                 <footer className="rm-bottom">
                     <div className="rm-bottom__hint">{progressLabel}</div>
-                    <nav className="rm-navigation" aria-label="Recorrido del museo">
-                        <button type="button" onClick={() => choose(stage - 1)} disabled={inOverview} aria-label="Anterior">
-                            Anterior
+                    {inOverview ? (
+                        <button type="button" className="rm-primary" onClick={() => choose(0)}>
+                            Comenzar recorrido
                         </button>
-                        <span className="rm-navigation__counter">{inOverview ? "00" : String(stage + 1).padStart(2, "0")} <i /> 09</span>
-                        <button type="button" onClick={() => choose(stage + 1)} disabled={isFinal} aria-label="Siguiente">
-                            Siguiente
-                        </button>
-                    </nav>
+                    ) : (
+                        <nav className="rm-navigation" aria-label="Recorrido del museo">
+                            <button type="button" onClick={() => choose(stage - 1)} aria-label="Anterior">
+                                Anterior
+                            </button>
+                            <span className="rm-navigation__counter">{String(stage + 1).padStart(2, "0")} <i /> 09</span>
+                            <button type="button" onClick={() => choose(stage + 1)} disabled={isFinal} aria-label="Siguiente">
+                                Siguiente
+                            </button>
+                        </nav>
+                    )}
                 </footer>
             </div>
         </section>

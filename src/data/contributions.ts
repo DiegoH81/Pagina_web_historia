@@ -86,7 +86,7 @@ export const CONTRIBUTIONS: ContributionArea[] = [
             },
             {
                 kind: 'p',
-                text: 'El arte también fue un instrumento de poder. Los Médici y el papado lo utilizaron para proyectar su prestigio y autoridad (Kent, 2004, pp. 169-170, 178-182). Los mecenas financiaban las obras y fijaban sus condiciones mediante contratos (Baxandall, 1988, p. 1), por lo que los artistas dependían de ellos.',
+                text: 'El arte también fue un instrumento de poder. Los Médici y el papado lo utilizaron para proyectar su prestigio y autoridad (Kent, 2004, pp. 169-170, 178-182). Si bien el mecenazgo favoreció el desarrollo artístico, también generó una dependencia económica, pues los mecenas financiaban las obras y establecían sus condiciones mediante contratos (Baxandall, 1988, p. 1).',
             },
         ],
         works: [
@@ -120,11 +120,11 @@ export const CONTRIBUTIONS: ContributionArea[] = [
         body: [
             {
                 kind: 'p',
-                text: 'Uno de los ejemplos del reconocimiento de las capacidades intelectuales del artista fue la construcción de la cúpula de la catedral de Florencia. Brunelleschi combinó principios clásicos con la arquitectura gótica y desarrolló nuevos métodos constructivos para realizarla (King, 2017, pp. 128-129).',
+                text: 'Uno de los ejemplos del reconocimiento de las capacidades intelectuales del artista fue la construcción de la cúpula de la catedral de Florencia. Brunelleschi incorporó principios clásicos a la construcción de una cúpula sobre una catedral gótica y desarrolló nuevos métodos constructivos para realizarla (King, 2017, p. 130). Su trabajo demuestra que el artista no solo debía dominar habilidades manuales, sino también aplicar conocimientos matemáticos, razonamiento y creatividad.',
             },
             {
                 kind: 'p',
-                text: 'Su trabajo demuestra que el artista no solo debía dominar habilidades manuales, sino también aplicar conocimientos matemáticos, razonamiento y creatividad. Este reconocimiento impulsó una mayor libertad artística y la valoración de la autoría, expresada mediante la firma de las obras. Así, el artista comenzó a ser considerado también por sus capacidades intelectuales, aunque todavía no existía la propiedad intelectual en su sentido actual.',
+                text: 'Este reconocimiento impulsó una mayor libertad artística y la valoración de la autoría, expresada mediante la firma de las obras. Así, el artista comenzó a ser considerado también por sus capacidades intelectuales, aunque todavía no existía la propiedad intelectual en su sentido actual.',
             },
         ],
         works: [

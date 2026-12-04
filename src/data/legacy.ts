@@ -31,8 +31,7 @@ export const PLACES: LegacyPlace[] = [
         image: `${BASE}/florence.webp`,
         imageAlt: 'Florencia con la cúpula de Santa Maria del Fiore',
         blocks: [
-            { kind: 'p', text: 'Durante el siglo XV, el desarrollo del comercio y la banca permitió que familias como los Médici adquirieran poder económico y político.' },
-            { kind: 'p', text: 'Su influencia perduró en la educación occidental mediante el estudio del pensamiento clásico y la formación de un juicio propio. La importancia de comprobar los conocimientos mediante la experiencia también fue un antecedente de la ciencia moderna.' },
+            { kind: 'p', text: 'Su influencia también estuvo presente en los siglos posteriores, tanto en la educación, al dar mayor importancia a la formación de un juicio propio, como en la ciencia, al valorar la observación y la experiencia como medios para comprobar los conocimientos.' },
         ],
     },
     {
@@ -58,7 +57,9 @@ export const PLACES: LegacyPlace[] = [
         image: `${BASE}/nuremberg.webp`,
         imageAlt: 'Vista de Núremberg',
         blocks: [
-            { kind: 'p', text: 'Desde Italia, los conocimientos renacentistas llegaron a otras regiones de Europa. El comercio favoreció el intercambio con los territorios alemanes y el norte europeo, mientras que los vínculos políticos con Italia facilitaron su llegada a España. Cada región adaptó esas ideas a sus propias necesidades (King, 2017, p. 337).' },
+            { kind: 'p', text: 'Desde Italia, los conocimientos renacentistas llegaron a otras regiones de Europa. El comercio favoreció su difusión hacia los territorios alemanes y el norte europeo, mientras que los vínculos políticos con Italia facilitaron su llegada a España. Por ello, King (2017, p. 337) señala:' },
+            { kind: 'quote', text: 'There was no single ‘European Renaissance’ outside of Italy but several different local and national expressions of the Renaissance phenomenon.', cite: 'King (2017, p. 337)' },
+            { kind: 'p', text: 'Esto permite comprender que el Renacimiento no se desarrolló de la misma manera en toda Europa, pues cada sociedad aprovechó sus aportes de acuerdo con sus propias necesidades.' },
         ],
     },
     {
@@ -71,10 +72,11 @@ export const PLACES: LegacyPlace[] = [
         image: `${BASE}/arequipa.webp`,
         imageAlt: 'Vista de Arequipa',
         blocks: [
-            { kind: 'p', text: 'La expansión española contribuyó a llevar estas influencias a América. En el virreinato peruano, se manifestaron sobre todo en el arte religioso. En el contexto del Concilio de Trento, las imágenes ayudaron a transmitir las enseñanzas cristianas y a evangelizar a la población.' },
-            { kind: 'p', text: 'Durante el virreinato, Arequipa “acogió importantes obras de artistas italianos”, entre ellos Bernardo Bitti y Mateo Pérez de Alesio, vinculados al manierismo (De Nicolo, 2021, p. 41).' },
-            { kind: 'p', text: 'Sin embargo, muchas de las construcciones virreinales de Arequipa no son renacentistas, sino barrocas, aunque heredaron conocimientos desarrollados durante el Renacimiento. Las iglesias de la Compañía de Jesús y de San Francisco muestran cómo el barroco arequipeño aplicó decoración con materiales, símbolos y tradiciones locales sobre formas europeas, dando lugar a un mestizaje artístico.' },
-            { kind: 'p', text: 'Posteriormente el neoclasicismo recuperó el interés por la arquitectura clásica. Durante la reconstrucción de la Catedral de Arequipa, Lucas Poblete “diseñó un edificio con fuertes llamamientos a la arquitectura italiana” (De Nicolo, 2021, p. 36).' },
+            { kind: 'p', text: 'Durante el virreinato, la influencia artística italiana en el Perú se manifestó en obras religiosas como el retrato póstumo de Santa Rosa de Lima, realizado por Angelino Medoro, y las obras de Bernardo Bitti y Mateo Pérez de Alesio que llegaron a Arequipa (De Nicolo, 2021, p. 41).' },
+            { kind: 'p', text: 'Sin embargo, el arte europeo adquirió características propias al adaptarse a la cultura local. Esto se aprecia en la iglesia de la Compañía de Jesús, que, si bien pertenece al barroco, combinó elementos arquitectónicos clásicos con materiales, símbolos y tradiciones locales, dando lugar a un mestizaje artístico.' },
+            { kind: 'p', text: 'El uso de elementos clásicos no se limitó al virreinato, sino que adquirió nuevamente importancia con el neoclasicismo. Un ejemplo fue la reconstrucción de la Catedral de Arequipa tras el incendio de 1844, en la que Lucas Poblete combinó distintos órdenes arquitectónicos y redujo la ornamentación característica del barroco arequipeño (De Nicolo, 2021, p. 36). Respecto a la adaptación del arte italiano a la cultura local durante los siglos XIX y XX, De Nicolo (2021, p. 41) señala:' },
+            { kind: 'quote', text: 'La aportación italiana nunca tuvo una simple acogida pasiva, por el contrario, contribuyó en un constante diálogo con la cultura del lugar, a la formación de una nueva identidad nacional y local en línea con el academicismo', cite: 'De Nicolo (2021, p. 41)' },
+            { kind: 'p', text: 'Esto permite comprender que la influencia del Renacimiento en Arequipa no consistió en reproducir el arte italiano, sino en incorporar y adaptar parte de sus conocimientos a la realidad local, incluso en épocas posteriores.' },
         ],
     },
 ]
@@ -171,7 +173,7 @@ export const ALBUM_CHAPTERS: AlbumChapter[] = [
     {
         id: 'catedral',
         title: 'La Catedral',
-        subtitle: '“Fuertes llamamientos a la arquitectura italiana”.',
+        subtitle: '"Fuertes llamamientos a la arquitectura italiana".',
         cite: 'De Nicolo (2021, p. 36)',
         left: [
             { src: `${ALBUM}/catedral-plaza.webp`, alt: 'Catedral de Arequipa desde la plaza', ratio: L, x: 5, y: 30, w: 78, rotate: -2 },

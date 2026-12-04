@@ -135,7 +135,7 @@ export default function EnvironmentViewer()
 
             <div className="env-canvas" aria-label={`Maqueta tridimensional de ${selectedCity.label}`}>
                 <Canvas
-                    camera={{ position: [290, 205, 290], fov: 39, near: 0.1, far: 4000 }}
+                    camera={{ position: [290, 205, 290], fov: 39, near: 1, far: 4000 }}
                     shadows="percentage"
                     dpr={[1, 1.7]}
                     gl={{ alpha: true, antialias: true, powerPreference: "high-performance", toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.22 }}

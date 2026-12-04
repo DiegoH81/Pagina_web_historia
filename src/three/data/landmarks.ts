@@ -18,7 +18,6 @@ export interface Landmark
     period: string;
     category: string;
     short: string;
-    /** Resumen que se muestra en la ficha */
     body: string;
     image?: LandmarkImage;
     point: [number, number, number];
@@ -100,9 +99,9 @@ export const landmarks: Record<CityId, Landmark[]> =
     rome:
     [
         {
-            id: "vaticano", number: "01", title: "Vaticano y Capilla Sixtina", period: "Comienzos del siglo XVI",
+            id: "vaticano", number: "01", title: "San Pedro y Capilla Sixtina", period: "Comienzos del siglo XVI",
             category: "Mecenazgo pontificio", short: "El papado como gran mecenas",
-            body: "Bajo Julio II trabajaron aquí Miguel Ángel y Rafael, en proyectos que expresaban la autoridad de la Iglesia. La Capilla Sixtina y La escuela de Atenas incorporaron los conocimientos clásicos, la anatomía y la perspectiva a obras cristianas (King, 2017, pp. 145-146).",
+            body: "Bajo Julio II trabajaron aquí Miguel Ángel y Rafael, en proyectos que expresaban la autoridad de la Iglesia. Los proyectos del papado, como la Capilla Sixtina y la nueva basílica de San Pedro, permitieron incorporar los conocimientos clásicos a obras cristianas (King, 2017, pp. 145-146).",
             image:
             {
                 src: `${IMG}/events/07-boveda-capilla-sixtina.webp`,
@@ -122,7 +121,7 @@ export const landmarks: Record<CityId, Landmark[]> =
                 caption: "Castel Sant’Angelo, Roma.",
                 credit: "Foto: Jebulon - CC0 - Wikimedia Commons"
             },
-            point: [-40, 34, -51], distance: 79
+            point: [-44, 34, -66], distance: 79
         },
         {
             id: "panteon", number: "03", title: "Panteón", period: "Monumento romano antiguo",
@@ -153,7 +152,7 @@ export const landmarks: Record<CityId, Landmark[]> =
         {
             id: "tempietto", number: "05", title: "Tempietto de Bramante", period: "Cinquecento",
             category: "Arquitectura", short: "Equilibrio y formas clásicas",
-            body: "Obra de Bramante que reinterpreta las formas de la arquitectura clásica. Bramante fue también el arquitecto de la nueva basílica de San Pedro, impulsada por Julio II para expresar la autoridad de la Iglesia (King, 2017, p. 146).",
+            body: "Obra de Bramante que reinterpreta las formas de la arquitectura clásica.",
             image:
             {
                 src: `${IMG}/environment/tempietto.webp`,

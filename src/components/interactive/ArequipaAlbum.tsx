@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { ALBUM_BACK, ALBUM_CHAPTERS, ALBUM_CLOSING, ALBUM_COVER, PLACES, type AlbumChapter, type AlbumPhoto } from '../../data/legacy'
 import type { ReportBlock } from '../../types'
@@ -20,7 +20,6 @@ interface ArequipaAlbumProps
 
 export function ArequipaAlbum({ onClose }: ArequipaAlbumProps)
 {
-    const reduceMotion = useReducedMotion()
     const [flipped, setFlipped] = useState(0)
     const [moving, setMoving] = useState<number | null>(null)
 
@@ -70,7 +69,7 @@ export function ArequipaAlbum({ onClose }: ArequipaAlbumProps)
         }
     }, [])
 
-    const seconds = reduceMotion ? 0 : FLIP_SECONDS
+    const seconds = FLIP_SECONDS
     const bookShift = isClosedFront ? '-25%' : isClosedBack ? '25%' : '0%'
 
     return (

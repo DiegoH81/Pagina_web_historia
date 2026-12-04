@@ -37,7 +37,6 @@ export function ConsequenceBook({ items }: ConsequenceBookProps)
     const busy = turn !== null || phase === 'burning'
 
     const canTurn = () => window.matchMedia('(min-width: 768px)').matches
-        && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     const goTo = (to: number) =>
     {

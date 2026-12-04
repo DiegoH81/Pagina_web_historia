@@ -243,3 +243,150 @@
     cursor: default;
     filter: saturate(0.7) brightness(0.8);
 }
+
+/* ── Pergamino del recorrido (Legado) ─────────────────────────────────────── */
+.parchment-scroll
+{
+    position: relative;
+    padding: 1.6rem 1.5rem;
+    color: #2a1c12;
+    background:
+        radial-gradient(ellipse at 20% 15%, rgba(160, 110, 50, 0.16), transparent 55%),
+        radial-gradient(ellipse at 85% 90%, rgba(130, 80, 30, 0.18), transparent 50%),
+        linear-gradient(90deg, rgba(120, 80, 35, 0.22), transparent 8%, transparent 92%, rgba(120, 80, 35, 0.22)),
+        #efe0bd;
+    box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.75), inset 0 0 30px rgba(120, 80, 35, 0.25);
+}
+
+/* Los dos rollos de madera y papel, arriba y abajo */
+.parchment-scroll::before,
+.parchment-scroll::after
+{
+    content: '';
+    position: absolute;
+    left: -0.7rem;
+    right: -0.7rem;
+    height: 1.15rem;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #6b4a26, #d9bf8c 30%, #f3e4bf 45%, #b8955f 70%, #5a3c1d);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(60, 35, 15, 0.5);
+}
+
+.parchment-scroll::before
+{
+    top: -0.55rem;
+}
+
+.parchment-scroll::after
+{
+    bottom: -0.55rem;
+}
+
+/* ── Librito de Arequipa ───────────────────────────────────────────────────── */
+.album-leather
+{
+    background:
+        radial-gradient(ellipse at 30% 20%, rgba(255, 200, 160, 0.12), transparent 60%),
+        radial-gradient(ellipse at 70% 85%, rgba(0, 0, 0, 0.35), transparent 60%),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='l'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.02  0 0 0 0 0.02  0 0 0 0.45 0'/></filter><rect width='100%' height='100%' filter='url(%23l)'/></svg>"),
+        #6e1a1f;
+}
+
+.album-page
+{
+    background:
+        radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(130, 90, 40, 0.22)),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='0.035' numOctaves='4' seed='9'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0 0.12  0 0 0 0.16 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>"),
+        #f0e2c3;
+}
+
+/* Foto pegada en el álbum, con borde blanco y sombra */
+.album-photo
+{
+    position: absolute;
+    padding: 1.2%;
+    background: #fbf5e8;
+    box-shadow: 0 0.5cqw 1.4cqw rgba(40, 25, 10, 0.45), 0 0 0 1px rgba(120, 90, 50, 0.25);
+}
+
+/* Botones sobre el mapa del recorrido */
+.journey-button
+{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(226, 184, 119, 0.45);
+    border-radius: 999px;
+    color: #f3e4c8;
+    font-family: var(--font-display);
+    background: rgba(26, 16, 14, 0.82);
+    box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(4px);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    cursor: pointer;
+}
+
+.journey-button:hover,
+.journey-button:focus-visible
+{
+    background: rgba(60, 34, 24, 0.9);
+    border-color: rgba(226, 184, 119, 0.8);
+}
+
+.journey-primary
+{
+    border-color: rgba(226, 184, 119, 0.75);
+    box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.8), inset 0 0 0 3px rgba(26, 16, 14, 0.9), inset 0 0 0 4px rgba(226, 184, 119, 0.35);
+}
+
+/* ── Hoja de papel gastada del mapa (Legado) ─────────────────────────────── */
+.worn-paper
+{
+    --paper-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='0.06' numOctaves='4' seed='4'/><feColorMatrix values='0 0 0 0 0.4  0 0 0 0 0.28  0 0 0 0 0.12  0 0 0 0.28 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>");
+    /* Muescas y una esquina rota */
+    clip-path: polygon(0 1.5%, 3% 0, 22% 0.6%, 23.5% 0, 61% 0, 62.5% 1.4%, 64% 0, 97% 0.4%, 100% 3%, 99.4% 38%, 100% 40%, 100% 78%, 99% 79.5%, 100% 81%, 99.6% 100%, 71% 100%, 69.5% 98.6%, 68% 100%, 30% 99.4%, 6% 100%, 0 96%, 0.6% 62%, 0 60.5%, 0.3% 24%);
+    background:
+        radial-gradient(ellipse 18% 14% at 12% 84%, rgba(120, 78, 30, 0.22), transparent 70%),
+        radial-gradient(ellipse 10% 16% at 88% 18%, rgba(120, 78, 30, 0.18), transparent 70%),
+        radial-gradient(circle at 78% 92%, rgba(110, 70, 25, 0.16) 0 3%, transparent 3.6%),
+        radial-gradient(ellipse at 50% 50%, transparent 52%, rgba(105, 66, 24, 0.45)),
+        var(--paper-grain),
+        #e2cf9f;
+    box-shadow:
+        inset 0 0 2px 1px rgba(70, 42, 14, 0.75),
+        inset 0 0 1.6rem rgba(110, 68, 22, 0.55);
+    filter: url(#worn-paper-edge) drop-shadow(0 1.2rem 1.6rem rgba(0, 0, 0, 0.6));
+}
+
+/* Filete impreso alrededor del mapa */
+.worn-paper-print
+{
+    box-shadow:
+        0 0 0 1px rgba(58, 40, 23, 0.85),
+        0 0 0 4px rgba(226, 207, 159, 0.6),
+        0 0 0 5px rgba(58, 40, 23, 0.55);
+}
+
+/* Desgaste sobre el mapa: pliegues en cruz, roces y bordes oscurecidos */
+.map-wear
+{
+    background:
+        linear-gradient(90deg, transparent calc(50% - 6px), rgba(70, 45, 15, 0.22) calc(50% - 1px), rgba(40, 25, 8, 0.4) 50%, transparent calc(50% + 3px)),
+        linear-gradient(180deg, transparent calc(50% - 6px), rgba(70, 45, 15, 0.2) calc(50% - 1px), rgba(40, 25, 8, 0.35) 50%, transparent calc(50% + 3px)),
+        linear-gradient(90deg, transparent calc(25% - 3px), rgba(70, 45, 15, 0.14) 25%, transparent calc(25% + 2px)),
+        linear-gradient(90deg, transparent calc(75% - 3px), rgba(70, 45, 15, 0.14) 75%, transparent calc(75% + 2px)),
+        radial-gradient(ellipse 22% 16% at 30% 70%, rgba(120, 80, 30, 0.14), transparent 70%),
+        radial-gradient(ellipse 14% 20% at 82% 30%, rgba(120, 80, 30, 0.12), transparent 70%),
+        radial-gradient(ellipse at 50% 50%, transparent 60%, rgba(80, 50, 18, 0.4));
+    mix-blend-mode: multiply;
+}
+
+.map-wear-light
+{
+    background:
+        linear-gradient(90deg, transparent calc(50% + 1px), rgba(255, 245, 220, 0.28) calc(50% + 2px), transparent calc(50% + 6px)),
+        linear-gradient(180deg, transparent calc(50% + 1px), rgba(255, 245, 220, 0.24) calc(50% + 2px), transparent calc(50% + 6px)),
+        linear-gradient(90deg, transparent calc(25% + 1px), rgba(255, 245, 220, 0.16) calc(25% + 2px), transparent calc(25% + 4px)),
+        linear-gradient(90deg, transparent calc(75% + 1px), rgba(255, 245, 220, 0.16) calc(75% + 2px), transparent calc(75% + 4px));
+    mix-blend-mode: screen;
+}

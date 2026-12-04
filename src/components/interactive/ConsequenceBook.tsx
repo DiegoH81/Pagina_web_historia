@@ -312,7 +312,7 @@ function ChangeText({ consequence }: { consequence: Consequence })
         <div className="flex h-full flex-col justify-center p-[clamp(1.75rem,3.2vw,3rem)] font-serif text-[clamp(1.08rem,1.2vw,1.25rem)] leading-relaxed text-[#2b1d14]">
             <p>{consequence.summary}</p>
             {consequence.quote && <Blockquote quote={consequence.quote} tone="parchment" className="mt-5" />}
-            <p className="mt-5 border-l-2 border-[#8e1b2a]/50 pl-4 text-[#4a3826] italic">{consequence.nuance}</p>
+            {consequence.nuance && <p className="mt-5">{consequence.nuance}</p>}
         </div>
     )
 }

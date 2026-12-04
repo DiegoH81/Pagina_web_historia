@@ -85,4 +85,11 @@ export const REFERENCES: Reference[] = [
         title: 'A short history of the world',
         after: '. Macmillan.',
     },
+    {
+        id: 'dey',
+        author: 'Dey, H.',
+        rest: '(2021).',
+        title: 'The making of medieval Rome: A new profile of the city, 400–1420',
+        after: '. Cambridge University Press.',
+    },
 ]

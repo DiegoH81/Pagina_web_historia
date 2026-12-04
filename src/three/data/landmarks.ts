@@ -33,7 +33,7 @@ export const landmarks: Record<CityId, Landmark[]> =
         {
             id: "duomo", number: "01", title: "Santa María del Fiore", period: "Quattrocento",
             category: "Arquitectura", short: "La cúpula de Brunelleschi",
-            body: "La cúpula diseñada por Filippo Brunelleschi integró principios arquitectónicos clásicos sobre una construcción gótica y desarrolló nuevos métodos constructivos (King, 2017, pp. 128-129). Demuestra que el Renacimiento no consistió en copiar edificios romanos, sino en usar sus conocimientos como base para nuevas soluciones.",
+            body: "La catedral de Santa María del Fiore destaca por su cúpula, construida por Brunelleschi mediante la combinación de principios clásicos y arquitectura gótica. Esto refleja cómo los conocimientos antiguos fueron adaptados para desarrollar nuevas soluciones constructivas (King, 2017, pp. 128-129).",
             image:
             {
                 src: `${IMG}/contributions/arquitectura/cupula_florencia.webp`,
@@ -45,7 +45,7 @@ export const landmarks: Record<CityId, Landmark[]> =
         {
             id: "medici", number: "02", title: "Palacio Médici", period: "Siglo XV",
             category: "Mecenazgo", short: "La familia que impulsó las artes",
-            body: "Residencia de los Médici, banqueros de origen modesto que llegaron a dominar la vida política y cultural de Florencia (King, 2017, p. 237). Su riqueza les permitió financiar la actividad cultural mediante el mecenazgo: Cosme de Médici apoyó la recuperación de manuscritos y a los humanistas.",
+            body: "El crecimiento del comercio y la banca permitió que los Médici acumularan poder económico y político, que manifestaron tanto mediante el mecenazgo como en construcciones que reflejaban su prestigio, como el Palacio Médici (King, 2017, pp. 133, 238).",
             image:
             {
                 src: `${IMG}/environment/palazzo_medici.webp`,
@@ -58,7 +58,7 @@ export const landmarks: Record<CityId, Landmark[]> =
         {
             id: "vecchio", number: "03", title: "Palazzo Vecchio", period: "República de Florencia",
             category: "Política", short: "El poder cívico de Florencia",
-            body: "Sede del gobierno de la república de Florencia. Aquí el estudio de la cultura romana sirvió para comprender cuestiones de libertad y gobierno: desde Salutati, la actividad humanista y la vida cívica florentina estuvieron unidas (Quillen, 2004, p. 43).",
+            body: "La catedral y el Palazzo Vecchio representaban, respectivamente, la importancia de la religión y el gobierno republicano en Florencia. Su proximidad reflejaba la estrecha relación entre la vida política, religiosa y económica de la ciudad (King, 2017, p. 52).",
             image:
             {
                 src: `${IMG}/environment/palazzo_vecchio.webp`,
@@ -72,7 +72,7 @@ export const landmarks: Record<CityId, Landmark[]> =
         {
             id: "ponte", number: "04", title: "Ponte Vecchio", period: "Florencia comercial",
             category: "Comercio", short: "Tiendas sobre el Arno",
-            body: "Un puente con tiendas a los lados, reflejo de la vida comercial de la ciudad. El comercio requería personas capaces de leer, escribir y calcular, aunque el crecimiento económico no garantizó mejores condiciones de vida para toda la población (Franceschi, 2004, p. 142).",
+            body: "Construido en 1345, el Ponte Vecchio formaba parte del desarrollo urbano de Florencia y conectaba ambas orillas del Arno, facilitando la circulación en una ciudad de intensa actividad comercial (King, 2017, p. 47).",
             image:
             {
                 src: `${IMG}/environment/ponte_vecchio.webp`,
@@ -85,7 +85,7 @@ export const landmarks: Record<CityId, Landmark[]> =
         {
             id: "arno", number: "05", title: "Río Arno", period: "Florencia, siglo XV",
             category: "Vida urbana", short: "El río que atraviesa la ciudad",
-            body: "El río atravesaba una ciudad de comercio, banca y artesanía, actividades que redujeron la dependencia económica y social del campo (Wells, 1922, p. 231). Este crecimiento urbano favoreció la formación intelectual fuera de los espacios religiosos.",
+            body: "El crecimiento de Florencia se reflejó en su expansión hacia ambas orillas del Arno y en la ampliación de sus murallas para incorporar nuevos espacios urbanos (King, 2017, p. 51), evidenciando el impacto del crecimiento poblacional en la organización de la ciudad.",
             image:
             {
                 src: `${IMG}/environment/rio_arno.webp`,
@@ -99,9 +99,9 @@ export const landmarks: Record<CityId, Landmark[]> =
     rome:
     [
         {
-            id: "vaticano", number: "01", title: "San Pedro y Capilla Sixtina", period: "Comienzos del siglo XVI",
+            id: "vaticano", number: "01", title: "Basílica de San Pedro y Capilla Sixtina", period: "Comienzos del siglo XVI",
             category: "Mecenazgo pontificio", short: "El papado como gran mecenas",
-            body: "Bajo Julio II trabajaron aquí Miguel Ángel y Rafael, en proyectos que expresaban la autoridad de la Iglesia. Los proyectos del papado, como la Capilla Sixtina y la nueva basílica de San Pedro, permitieron incorporar los conocimientos clásicos a obras cristianas (King, 2017, pp. 145-146).",
+            body: "Julio II impulsó la construcción de la nueva basílica y encargó a Miguel Ángel la decoración de la bóveda de la Capilla Sixtina. Ambas obras muestran cómo el papado recurrió al arte y la arquitectura para expresar su autoridad (King, 2017, pp. 146-147).",
             image:
             {
                 src: `${IMG}/events/07-boveda-capilla-sixtina.webp`,
@@ -113,7 +113,7 @@ export const landmarks: Record<CityId, Landmark[]> =
         {
             id: "tempietto", number: "02", title: "Tempietto de Bramante", period: "Cinquecento",
             category: "Arquitectura", short: "Equilibrio y formas clásicas",
-            body: "Obra de Bramante que reinterpreta las formas de la arquitectura clásica.",
+            body: "Bramante diseñó un templete de planta circular en el lugar donde, según la tradición, fue crucificado san Pedro. La obra muestra cómo se adaptaron formas clásicas a una construcción cristiana (King, 2017, p. 146).",
             image:
             {
                 src: `${IMG}/environment/tempietto.webp`,
@@ -127,7 +127,7 @@ export const landmarks: Record<CityId, Landmark[]> =
         {
             id: "castel", number: "03", title: "Castel Sant’Angelo", period: "Antigüedad y Renacimiento",
             category: "Ciudad y defensa", short: "Fortaleza junto al Tíber",
-            body: "Fortaleza junto al Tíber, en una época en que la pólvora cambiaba el valor de las fortificaciones. Su creciente uso redujo las ventajas defensivas de las fortalezas y modificó la forma en que los señores conservaban su poder territorial (Wells, 1922, p. 253).",
+            body: "Durante el saqueo de Roma de 1527, el papa Clemente VII se refugió en esta fortaleza. El episodio muestra la función defensiva del castillo en los conflictos que afectaron al papado (King, 2017, p. 248).",
             image:
             {
                 src: `${IMG}/environment/castel_santangelo.webp`,
@@ -140,7 +140,7 @@ export const landmarks: Record<CityId, Landmark[]> =
         {
             id: "puente", number: "04", title: "Ponte Sant’Angelo", period: "Puente de origen romano",
             category: "Conexiones urbanas", short: "El camino hacia el Vaticano",
-            body: "Este puente cruzaba el Tíber junto al castillo y era una de las vías de acceso al Vaticano.",
+            body: "El puente era una vía de paso para los peregrinos del Jubileo de 1450. Tras un accidente causado por la aglomeración, Nicolás V despejó los accesos, una muestra de cómo la peregrinación influyó en el trazado urbano (Dey, 2021, epílogo, párr. 1).",
             image:
             {
                 src: `${IMG}/environment/ponte_santangelo.webp`,
@@ -153,7 +153,7 @@ export const landmarks: Record<CityId, Landmark[]> =
         {
             id: "tiber", number: "05", title: "Río Tíber", period: "Roma, siglo XVI",
             category: "Geografía urbana", short: "El río que estructura la ciudad",
-            body: "El Tíber atraviesa Roma con numerosos meandros y conecta barrios, puentes y zonas del Vaticano con el centro urbano.",
+            body: "Desde la Edad Media, buena parte de la población de Roma se concentró cerca del Tíber y del Vaticano (King, 2017, p. 21). La restauración de calles y puentes formó parte de los esfuerzos del papado por recuperar la importancia de la ciudad (King, 2017, p. 146).",
             image:
             {
                 src: `${IMG}/environment/rio_tiber.webp`,
@@ -166,7 +166,7 @@ export const landmarks: Record<CityId, Landmark[]> =
         {
             id: "panteon", number: "06", title: "Panteón", period: "Monumento romano antiguo",
             category: "Legado clásico", short: "El modelo de la arquitectura antigua",
-            body: "Templo de la Roma antigua conservado en el centro de la ciudad. Su presencia facilitó el acercamiento a la Antigüedad, pero lo importante fue estudiar los principios de estas obras y aplicarlos a las necesidades del presente (King, 2017, p. 73).",
+            body: "La estructura del Panteón habría servido de referencia a Brunelleschi para proyectar la cúpula de Santa María del Fiore. Este caso ilustra cómo el estudio de un edificio antiguo podía orientar soluciones constructivas nuevas (King, 2017, p. 128).",
             image:
             {
                 src: `${IMG}/environment/panteon.webp`,
@@ -179,7 +179,7 @@ export const landmarks: Record<CityId, Landmark[]> =
         {
             id: "coliseo", number: "07", title: "Coliseo", period: "Monumento romano antiguo",
             category: "Antigüedad clásica", short: "El pasado presente en Roma",
-            body: "Las ruinas romanas mantenían presente la Antigüedad, cuyos conocimientos sirvieron de base para nuevos aportes (King, 2017, p. 73).",
+            body: "Las formas del Coliseo sirvieron de referencia para el pórtico del patio del Palazzo Venezia. Su diseño muestra cómo se adaptaron modelos de la Roma antigua a los palacios renacentistas (King, 2017, p. 133).",
             image:
             {
                 src: `${IMG}/environment/coliseo.webp`,

@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, BookOpen, RotateCcw } from 'lucide-react'
-import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion, useTransform, type MotionValue } from 'motion/react'
+import { AnimatePresence, animate, motion, useMotionValue, useTransform, type MotionValue } from 'motion/react'
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { JOURNEY, MAP_IMAGE, PLACES, type Camera, type LegacyPlace } from '../../data/legacy'
 import { MapFrame } from '../ui/MapFrame'
@@ -44,7 +44,6 @@ function cameraOffset(camera: Camera, width: number, height: number)
 export function LegacyJourney()
 {
     const frameRef = useRef<HTMLDivElement>(null)
-    const reduceMotion = useReducedMotion()
     const [size, setSize] = useState({ width: 0, height: 0 })
     const [stepIndex, setStepIndex] = useState(0)
     const [arrived, setArrived] = useState(true)
@@ -78,13 +77,13 @@ export function LegacyJourney()
 
         const camera = step.camera
         const offset = cameraOffset(camera, size.width, size.height)
-        const options = { duration: reduceMotion ? 0 : CAMERA_SECONDS, ease: CAMERA_EASE }
+        const options = { duration: CAMERA_SECONDS, ease: CAMERA_EASE }
         const controls = [
             animate(zoom, camera.zoom, options),
             animate(panX, offset.x, options),
             animate(panY, offset.y, options),
         ]
-        const arrival = reduceMotion ? 0 : step.route ? LINE_END + 0.3 : CAMERA_SECONDS
+        const arrival = step.route ? LINE_END + 0.3 : CAMERA_SECONDS
         const timers = [window.setTimeout(() => setArrived(true), arrival * 1000)]
         if (step.opensAlbum && !albumShown)
             timers.push(window.setTimeout(() =>
@@ -98,7 +97,7 @@ export function LegacyJourney()
             controls.forEach((control) => control.stop())
             timers.forEach((timer) => window.clearTimeout(timer))
         }
-    }, [step, size, reduceMotion, zoom, panX, panY, albumShown])
+    }, [step, size, zoom, panX, panY, albumShown])
 
     const goTo = (index: number) =>
     {
@@ -173,7 +172,7 @@ export function LegacyJourney()
                                     current={isCurrent}
                                     zoom={zoom}
                                     width={size.width}
-                                    instant={!!reduceMotion || !isCurrent}
+                                    instant={!isCurrent}
                                 />
                             )
                         })}
@@ -188,7 +187,7 @@ export function LegacyJourney()
                         key={id}
                         place={byId(id)}
                         active={id === step.placeId}
-                        delay={reduceMotion ? 0 : id !== step.placeId ? 0 : step.route ? LINE_END : CAMERA_SECONDS * 0.7}
+                        delay={id !== step.placeId ? 0 : step.route ? LINE_END : CAMERA_SECONDS * 0.7}
                         showLabel={id === step.placeId || (id === step.route?.[0] && !pairIsClose) || stepIndex === 1}
                         labelSide={
                             id === step.placeId && pairIsClose

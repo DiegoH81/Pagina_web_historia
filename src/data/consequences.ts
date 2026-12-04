@@ -1,4 +1,4 @@
-import { Church, FlaskConical, Landmark, Users, type LucideIcon } from 'lucide-react'
+import { Church, Landmark, Users, type LucideIcon } from 'lucide-react'
 import type { Quote } from '../types'
 
 export interface ComparedWork
@@ -19,7 +19,7 @@ export interface Consequence
     icon: LucideIcon
     summary: string
     quote?: Quote
-    nuance: string
+    nuance?: string
     before: ComparedWork
     after: ComparedWork
 }
@@ -28,38 +28,12 @@ const BASE = '/images/consequences'
 
 export const CONSEQUENCES: Consequence[] = [
     {
-        id: 'conocimiento',
-        tab: 'Conocimiento',
-        title: 'Las autoridades intelectuales',
-        icon: FlaskConical,
-        summary:
-            'La revisión de los conocimientos permitió reconocer que el prestigio de una autoridad no garantizaba la exactitud de sus afirmaciones. Las investigaciones de Vesalio, publicadas en 1543, permitieron identificar errores en los conocimientos de Galeno, y la observación permitió corregirlos (King, 2017, p. 382).',
-        nuance:
-            'Las autoridades antiguas no desaparecieron: comprenderlas era necesario para poder compararlas con la observación y la experiencia.',
-        before: {
-            title: 'Ilustración anatómica medieval',
-            author: 'Manuscrito médico',
-            date: 'siglos XIII–XV',
-            image: `${BASE}/science_before.webp`,
-            imageAlt: 'Ilustración anatómica de un manuscrito médico medieval',
-        },
-        after: {
-            title: 'De humani corporis fabrica',
-            author: 'Andreas Vesalio',
-            date: '1543',
-            image: `${BASE}/science_after.webp`,
-            imageAlt: 'Láminas de esqueletos de la Fabrica de Vesalio',
-        },
-    },
-    {
         id: 'religion',
         tab: 'Religión',
         title: 'La revisión de los textos cristianos',
         icon: Church,
         summary:
-            'El trabajo de Erasmo demuestra cómo el estudio de las lenguas y la revisión de los textos cristianos permitieron examinar las prácticas religiosas (King, 2017, pp. 301-304).',
-        nuance:
-            'La revisión humanista de los textos no supuso abandonar la fe: el humanismo valoró las capacidades del hombre sin desvincularlo de Dios.',
+            'En el ámbito religioso, un ejemplo fue Erasmo, quien a partir del estudio de las lenguas clásicas y los textos cristianos pudo examinar distintas prácticas religiosas (King, 2017, pp. 301-304).',
         before: {
             title: 'Manuscrito medieval iluminado',
             author: 'Copia manuscrita',
@@ -83,12 +57,7 @@ export const CONSEQUENCES: Consequence[] = [
         title: 'La vida civil y la autoridad eclesiástica',
         icon: Landmark,
         summary:
-            'La vida civil comenzó a adquirir un espacio de reflexión propio frente a la autoridad eclesiástica. Maquiavelo estudió la política a partir de las circunstancias y decisiones humanas:',
-        quote: {
-            text: 'Machiavelli, however, viewed the state as a self-sufficient entity, detached from the divine realm.',
-            cite: 'King (2017, p. 259)',
-        },
-        nuance: 'Esta diferenciación no implicó necesariamente un enfrentamiento entre la fe y la vida civil.',
+            'Por otro lado, las cuestiones de la vida civil comenzaron a estudiarse de forma más independiente de la autoridad eclesiástica, sin que ello implicara necesariamente un conflicto con la fe.',
         before: {
             title: 'Bóveda de la Capilla Sixtina',
             author: 'Miguel Ángel, por encargo de Julio II',
@@ -112,13 +81,13 @@ export const CONSEQUENCES: Consequence[] = [
         title: 'Economía y desigualdad',
         icon: Users,
         summary:
-            'El crecimiento de la población, la producción y la mano de obra favoreció nuevas relaciones económicas. Los acuerdos laborales y comerciales adquirieron mayor importancia frente a las relaciones tradicionales de vasallaje y dependencia, aunque estas no desaparecieron de manera inmediata. Este crecimiento tampoco garantizó mejores condiciones de vida. Franceschi (2004, p. 142) señala:',
+            'En el ámbito social, el crecimiento de la población, la producción y la mano de obra dio mayor importancia a los acuerdos laborales y comerciales frente a las relaciones de vasallaje y dependencia. Sin embargo, estas no desaparecieron inmediatamente y el crecimiento económico tampoco garantizó mejores condiciones de vida. Franceschi (2004, p. 142) señala:',
         quote: {
             text: 'Prices (especially of wheat) went up, while real wages stagnated or declined.',
             cite: 'Franceschi (2004, p. 142)',
         },
         nuance:
-            'El desarrollo cultural y económico coexistió con dificultades laborales y desigualdades sociales. La transformación de Occidente no benefició de igual manera a toda la población.',
+            'Por lo tanto, a pesar del desarrollo económico y cultural de la época, aún existían dificultades laborales y desigualdades sociales, por lo que no toda la población se vio beneficiada de la misma manera.',
         before: {
             title: 'Rey y corte medieval',
             author: 'Miniatura de un manuscrito',

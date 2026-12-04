@@ -50,7 +50,7 @@ function ChapterText({ chapter, tone, as: Heading = 'h3', children }: {
 
 export function Introduction()
 {
-    const { city, humanism, art } = INTRODUCTION
+    const { city, humanism } = INTRODUCTION
     const cityRef = useRef<HTMLDivElement>(null)
 
     const { scrollYProgress } = useScroll({ target: cityRef, offset: ['start end', 'end start'] })
@@ -100,30 +100,12 @@ export function Introduction()
                 </div>
             </div>
 
-            {/* img 3 */}
-            <div className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_60%_55%_at_72%_65%,#f1e6cf_0%,#e9dcc4_100%)] text-ink">
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none h-64 lg:h-80"
-                    style={{ background: DARK_BG, maskImage: FADE_DOWN, WebkitMaskImage: FADE_DOWN }}
-                />
-                <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-[linear-gradient(to_bottom,transparent,var(--color-cream))]" />
-                <div className="mx-auto grid max-w-[1600px] items-center gap-10 px-6 pt-10 pb-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:px-14 lg:pt-12 lg:pb-28">
-                    <ChapterText chapter={art} tone="light" />
-
-                    <figure className="relative mx-auto w-full max-w-[28rem] lg:mr-8">
-                        <motion.img
-                            src={art.figure.src}
-                            alt={art.figure.alt}
-                            loading="lazy"
-                            initial={{ opacity: 0, scale: 0.96 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            viewport={{ once: true, amount: 0.3 }}
-                            transition={{ duration: 1.2, ease: EASE }}
-                            className="w-full mix-blend-multiply"
-                        />
-                    </figure>
-                </div>
+            {/* Transición hacia la sección siguiente */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none h-48 bg-[radial-gradient(ellipse_60%_55%_at_72%_65%,#f1e6cf_0%,#e9dcc4_100%)] lg:h-64"
+            >
+                <div className="size-full" style={{ background: DARK_BG, maskImage: FADE_DOWN, WebkitMaskImage: FADE_DOWN }} />
             </div>
         </section>
     )

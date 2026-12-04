@@ -31,10 +31,9 @@ export const PLACES: LegacyPlace[] = [
         image: `${BASE}/florence.webp`,
         imageAlt: 'Florencia con la cúpula de Santa Maria del Fiore',
         blocks: [
-            { kind: 'p', text: 'Centro del Quattrocento. En Florencia, el comercio y la banca favorecieron la actividad cultural de familias como los Médici.' },
-            { kind: 'p', text: 'La educación humanista y la revisión de los conocimientos mediante la experiencia constituyeron antecedentes de la ciencia moderna. La valoración del pensamiento clásico y del juicio individual continúa presente en la educación y la cultura occidental.' },
+            { kind: 'p', text: 'Durante el siglo XV, el desarrollo del comercio y la banca permitió que familias como los Médici adquirieran poder económico y político.' },
+            { kind: 'p', text: 'Su influencia perduró en la educación occidental mediante el estudio del pensamiento clásico y la formación de un juicio propio. La importancia de comprobar los conocimientos mediante la experiencia también fue un antecedente de la ciencia moderna.' },
         ],
-        highlights: 'Humanismo, mecenazgo de los Médici, perspectiva y arquitectura.',
     },
     {
         id: 'roma',
@@ -46,13 +45,12 @@ export const PLACES: LegacyPlace[] = [
         image: `${BASE}/rome.webp`,
         imageAlt: 'Vista de Roma',
         blocks: [
-            { kind: 'p', text: 'Centro del Cinquecento. El papado impulsó grandes proyectos artísticos y arquitectónicos, como la Capilla Sixtina y la nueva basílica de San Pedro, que incorporaron los conocimientos clásicos a obras cristianas.' },
+            { kind: 'p', text: 'A diferencia de Florencia, en Roma fue principalmente el papado el que impulsó la actividad artística y arquitectónica influyendo en la transformación de los espacios urbanos de Roma.' },
         ],
-        highlights: 'Mecenazgo papal: Julio II, Miguel Ángel y Rafael.',
     },
     {
         id: 'alemania',
-        name: 'Territorios alemanes',
+        name: 'Territorios alemanes y españa',
         type: 'europa',
         x: 57.3,
         y: 30.3,
@@ -60,22 +58,7 @@ export const PLACES: LegacyPlace[] = [
         image: `${BASE}/nuremberg.webp`,
         imageAlt: 'Vista de Núremberg',
         blocks: [
-            { kind: 'p', text: 'Desde Italia, los conocimientos renacentistas se difundieron hacia otras regiones europeas. El comercio favoreció los intercambios con Alemania y otros territorios del Renacimiento nórdico, mientras que las relaciones políticas con Italia y la expansión española contribuyeron a su transmisión hacia España y América. King (2017, p. 337) señala:' },
-            { kind: 'quote', text: 'There was no single ‘European Renaissance’ outside of Italy but several different local and national expressions of the Renaissance phenomenon.', cite: 'King (2017, p. 337)' },
-            { kind: 'p', text: 'Cada sociedad adaptó los conocimientos renacentistas a sus propias necesidades, en lugar de reproducir la cultura italiana.' },
-        ],
-    },
-    {
-        id: 'mexico',
-        name: 'América',
-        type: 'america',
-        x: 25.3,
-        y: 42.2,
-        labelSide: 'left',
-        image: `${BASE}/mexico_city.webp`,
-        imageAlt: 'Vista de la Ciudad de México',
-        blocks: [
-            { kind: 'p', text: 'La influencia renacentista llegó al Perú mediante la transmisión de conocimientos artísticos europeos durante el virreinato. En el contexto de la respuesta católica a la Reforma y del Concilio de Trento, las imágenes religiosas sirvieron como medio para transmitir las enseñanzas cristianas y favorecer la evangelización.' },
+            { kind: 'p', text: 'Desde Italia, los conocimientos renacentistas llegaron a otras regiones de Europa. El comercio favoreció el intercambio con los territorios alemanes y el norte europeo, mientras que los vínculos políticos con Italia facilitaron su llegada a España. Cada región adaptó esas ideas a sus propias necesidades (King, 2017, p. 337).' },
         ],
     },
     {
@@ -88,12 +71,10 @@ export const PLACES: LegacyPlace[] = [
         image: `${BASE}/arequipa.webp`,
         imageAlt: 'Vista de Arequipa',
         blocks: [
-            { kind: 'p', text: 'Respecto a Arequipa, De Nicolo (2021, p. 41) señala que la ciudad:' },
-            { kind: 'quote', text: 'Ya en el período virreinal acogió importantes obras de artistas italianos como Bernardo Bitti (1548-1610) y Mateo Pérez de Alesio (c. 1547-c. 1606).', cite: 'De Nicolo (2021, p. 41)' },
-            { kind: 'p', text: 'La presencia de estos artistas, vinculados al manierismo, permite reconocer la influencia de la tradición italiana. A ellos se suma Angelino Medoro, cuyo retrato póstumo de Santa Rosa de Lima es otro ejemplo de esta influencia en el Perú. Sin embargo, los artistas locales incorporaron materiales, símbolos y tradiciones propios a los estilos europeos. Este mestizaje artístico puede apreciarse en la iglesia de la Compañía de Jesús y en la decoración de la Casa Ricketts. Estas construcciones no son ejemplos directos del Renacimiento, sino expresiones posteriores del Barroco arequipeño que reinterpretaron conocimientos anteriores.' },
-            { kind: 'p', text: 'Posteriormente, el interés por la arquitectura clásica volvió a manifestarse en el neoclasicismo. De Nicolo (2021, p. 36), respecto a Lucas Poblete y la reconstrucción de la Catedral de Arequipa, señala que este:' },
-            { kind: 'quote', text: 'Diseñó un edificio con fuertes llamamientos a la arquitectura italiana.', cite: 'De Nicolo (2021, p. 36)' },
-            { kind: 'p', text: 'Estos ejemplos permiten comprender que Arequipa no reprodujo el Renacimiento italiano, sino que incorporó indirectamente parte de su legado a la formación de su identidad cultural.' },
+            { kind: 'p', text: 'La expansión española contribuyó a llevar estas influencias a América. En el virreinato peruano, se manifestaron sobre todo en el arte religioso. En el contexto del Concilio de Trento, las imágenes ayudaron a transmitir las enseñanzas cristianas y a evangelizar a la población.' },
+            { kind: 'p', text: 'Durante el virreinato, Arequipa “acogió importantes obras de artistas italianos”, entre ellos Bernardo Bitti y Mateo Pérez de Alesio, vinculados al manierismo (De Nicolo, 2021, p. 41).' },
+            { kind: 'p', text: 'Sin embargo, muchas de las construcciones virreinales de Arequipa no son renacentistas, sino barrocas, aunque heredaron conocimientos desarrollados durante el Renacimiento. Las iglesias de la Compañía de Jesús y de San Francisco muestran cómo el barroco arequipeño aplicó decoración con materiales, símbolos y tradiciones locales sobre formas europeas, dando lugar a un mestizaje artístico.' },
+            { kind: 'p', text: 'Posteriormente el neoclasicismo recuperó el interés por la arquitectura clásica. Durante la reconstrucción de la Catedral de Arequipa, Lucas Poblete “diseñó un edificio con fuertes llamamientos a la arquitectura italiana” (De Nicolo, 2021, p. 36).' },
         ],
     },
 ]
@@ -123,8 +104,7 @@ export const JOURNEY: JourneyStep[] = [
     { id: 'florencia', label: 'Florencia', placeId: 'florencia', camera: { x: 58.35, y: 32.6, zoom: 4.2 }, popupSide: 'right' },
     { id: 'roma', label: 'De Florencia a Roma', placeId: 'roma', route: ['florencia', 'roma'], camera: { x: 58.75, y: 32.8, zoom: 4.6 }, popupSide: 'right' },
     { id: 'europa', label: 'Hacia Europa', placeId: 'alemania', route: ['florencia', 'alemania'], camera: { x: 57.4, y: 31.6, zoom: 3.4 }, popupSide: 'right' },
-    { id: 'america', label: 'Hacia América', placeId: 'mexico', route: ['florencia', 'mexico'], camera: { x: 42, y: 42, zoom: 1.6 }, popupSide: 'right', popupAt: { x: 52, y: 30 } },
-    { id: 'arequipa', label: 'Hasta Arequipa', placeId: 'arequipa', route: ['mexico', 'arequipa'], camera: { x: 33, y: 54, zoom: 2.6 }, popupSide: 'right', opensAlbum: true },
+    { id: 'arequipa', label: 'Hasta Arequipa', placeId: 'arequipa', route: ['florencia', 'arequipa'], camera: { x: 45, y: 45, zoom: 1.7 }, popupSide: 'right', opensAlbum: true },
 ]
 
 
@@ -191,7 +171,7 @@ export const ALBUM_CHAPTERS: AlbumChapter[] = [
     {
         id: 'catedral',
         title: 'La Catedral',
-        subtitle: '«Fuertes llamamientos a la arquitectura italiana».',
+        subtitle: '“Fuertes llamamientos a la arquitectura italiana”.',
         cite: 'De Nicolo (2021, p. 36)',
         left: [
             { src: `${ALBUM}/catedral-plaza.webp`, alt: 'Catedral de Arequipa desde la plaza', ratio: L, x: 5, y: 30, w: 78, rotate: -2 },

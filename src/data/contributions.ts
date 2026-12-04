@@ -32,11 +32,11 @@ export const CONTRIBUTIONS: ContributionArea[] = [
         title: 'La valoración del hombre y la educación',
         kicker: 'Humanismo',
         summary:
-            'La educación humanista buscó formar personas capaces de comprender ideas, evaluar argumentos y participar en la sociedad.',
+            'Con el humanismo, uno de los intereses de la educación fue formar personas capaces de comprender ideas, formar sus propios argumentos y participar en la sociedad.',
         body: [
             {
                 kind: 'p',
-                text: 'La educación humanista buscó formar personas capaces de comprender ideas, evaluar argumentos y participar en la sociedad. Black (2004, p. 18) señala:',
+                text: 'Con el humanismo, uno de los intereses de la educación fue formar personas capaces de comprender ideas, formar sus propios argumentos y participar en la sociedad. Black (2004, p. 18) señala:',
             },
             {
                 kind: 'quote',
@@ -47,7 +47,7 @@ export const CONTRIBUTIONS: ContributionArea[] = [
             },
             {
                 kind: 'p',
-                text: 'La alfabetización favoreció el estudio de la gramática, la retórica, la historia y la filosofía moral, disciplinas que contribuían a formar un juicio propio.',
+                text: 'La alfabetización permitió que más personas tuvieran acceso al estudio de disciplinas como la gramática, la retórica, la historia y la filosofía moral, las cuales contribuían a la formación de un juicio propio.',
             },
         ],
         works: [
@@ -68,33 +68,25 @@ export const CONTRIBUTIONS: ContributionArea[] = [
     {
         id: 'arte',
         number: '4.2',
-        title: 'El arte y el poder',
+        title: 'Arte y poder',
         kicker: 'Mecenazgo',
         summary:
-            'El arte renacentista permitió establecer una estrecha relación entre la creatividad y el estudio de la realidad.',
+            'Los artistas estudiaron el cuerpo humano, sus proporciones y la naturaleza para representar la realidad.',
         body: [
             {
                 kind: 'p',
-                text: 'El arte renacentista permitió establecer una estrecha relación entre la creatividad y el estudio de la realidad. Representar el cuerpo humano, sus movimientos y el espacio requería comprender los principios que determinaban su apariencia. Hughes (2004, p. 103) señala:',
+                text: 'Los artistas estudiaron el cuerpo humano, sus proporciones y la naturaleza para representar la realidad. Esta visión también reflejaba el pensamiento cristiano, al considerar al hombre parte de un cosmos creado por Dios (Hughes, 2004, p. 103):',
             },
             {
                 kind: 'quote',
                 quote: {
-                    text: 'Renaissance man could indeed be a measure of a Christian cosmos perfectly designed by God.',
+                    text: 'Renaissance man could indeed be a measure of a Christian cosmos perfectly designed by God',
                     cite: 'Hughes (2004, p. 103)',
                 },
             },
             {
                 kind: 'p',
-                text: 'El estudio de las proporciones humanas permite apreciar la relación entre el arte, la naturaleza y el pensamiento cristiano. Sin embargo, el arte también adquirió importancia como medio para expresar el poder económico, político y religioso.',
-            },
-            {
-                kind: 'p',
-                text: 'Los Médici financiaron obras para expresar su prestigio y fortalecer su influencia política. De manera similar, el papado utilizó el arte para representar la grandeza y autoridad de la Iglesia (Kent, 2004, pp. 169-170, 178-182).',
-            },
-            {
-                kind: 'p',
-                text: 'Los artistas dependían de los encargos de sus mecenas para obtener los recursos necesarios. Quienes financiaban las obras podían establecer mediante contratos los temas, materiales y condiciones de su realización. Sin embargo, el reconocimiento de los conocimientos y habilidades del artista favoreció la búsqueda de una mayor independencia, sin eliminar por completo esta dependencia económica.',
+                text: 'El arte también fue un instrumento de poder. Los Médici y el papado lo utilizaron para proyectar su prestigio y autoridad (Kent, 2004, pp. 169-170, 178-182). Los mecenas financiaban las obras y fijaban sus condiciones mediante contratos (Baxandall, 1988, p. 1), por lo que los artistas dependían de ellos.',
             },
         ],
         works: [
@@ -121,33 +113,18 @@ export const CONTRIBUTIONS: ContributionArea[] = [
     {
         id: 'arquitectura',
         number: '4.3',
-        title: 'La arquitectura y la valoración del artista',
+        title: 'La revalorización del artista',
         kicker: 'Arquitectura',
         summary:
-            'La arquitectura renacentista demuestra que comprender los conocimientos antiguos permitía desarrollar soluciones nuevas.',
+            'Uno de los ejemplos del reconocimiento de las capacidades intelectuales del artista fue la construcción de la cúpula de la catedral de Florencia.',
         body: [
             {
                 kind: 'p',
-                text: 'La arquitectura renacentista demuestra que comprender los conocimientos antiguos permitía desarrollar soluciones nuevas. King (2017, pp. 128-129) presenta el caso de Brunelleschi, quien debió construir la cúpula de la catedral de Florencia, integrando principios arquitectónicos clásicos sobre una construcción gótica y desarrollando nuevos métodos constructivos.',
+                text: 'Uno de los ejemplos del reconocimiento de las capacidades intelectuales del artista fue la construcción de la cúpula de la catedral de Florencia. Brunelleschi combinó principios clásicos con la arquitectura gótica y desarrolló nuevos métodos constructivos para realizarla (King, 2017, pp. 128-129).',
             },
             {
                 kind: 'p',
-                text: 'La importancia de la cúpula no estuvo únicamente en la magnitud de la construcción, sino en la capacidad de Brunelleschi para comprender los principios constructivos antiguos y adaptarlos a las dificultades de una obra de su época. Esto demuestra que el Renacimiento no consistió en copiar edificios romanos, sino en utilizar sus conocimientos como base para nuevas soluciones. Su trabajo permite reconocer también la importancia del razonamiento, el diseño y los conocimientos matemáticos dentro de la arquitectura.',
-            },
-            {
-                kind: 'p',
-                text: 'El reconocimiento intelectual del artista no eliminó su dependencia económica. Baxandall (1988, p. 1) afirma:',
-            },
-            {
-                kind: 'quote',
-                quote: {
-                    text: 'Money is very important in the history of art.',
-                    cite: 'Baxandall (1988, p. 1)',
-                },
-            },
-            {
-                kind: 'p',
-                text: 'Los contratos reflejaban la dependencia económica del artista, pero también permitían establecer las condiciones y el valor de su trabajo. A su vez, la firma de las obras y el reconocimiento de la autoría permitían distinguir el trabajo individual y expresar el orgullo del artista por sus capacidades. Su actividad comenzó a valorarse no únicamente por la habilidad manual, sino también por la creatividad y los conocimientos necesarios para realizarla. Esto no equivalía todavía a la propiedad intelectual en su sentido jurídico actual.',
+                text: 'Su trabajo demuestra que el artista no solo debía dominar habilidades manuales, sino también aplicar conocimientos matemáticos, razonamiento y creatividad. Este reconocimiento impulsó una mayor libertad artística y la valoración de la autoría, expresada mediante la firma de las obras. Así, el artista comenzó a ser considerado también por sus capacidades intelectuales, aunque todavía no existía la propiedad intelectual en su sentido actual.',
             },
         ],
         works: [
@@ -177,11 +154,11 @@ export const CONTRIBUTIONS: ContributionArea[] = [
         title: 'El pensamiento político',
         kicker: 'Política',
         summary:
-            'La recuperación de la historia clásica permitió reflexionar sobre el ejercicio del poder.',
+            'El estudio de la historia clásica también permitió reflexionar sobre cuestiones políticas.',
         body: [
             {
                 kind: 'p',
-                text: 'La recuperación de la historia clásica permitió reflexionar sobre el ejercicio del poder. En El príncipe, Maquiavelo analizó las decisiones de los gobernantes a partir de su experiencia y del estudio de la historia. King (2017, p. 259) señala:',
+                text: 'El estudio de la historia clásica también permitió reflexionar sobre cuestiones políticas. Un ejemplo fue Maquiavelo, quien en El príncipe analizó las decisiones de los gobernantes a partir de la historia y su propia experiencia política. King (2017, p. 259) señala:',
             },
             {
                 kind: 'quote',
@@ -192,7 +169,7 @@ export const CONTRIBUTIONS: ContributionArea[] = [
             },
             {
                 kind: 'p',
-                text: 'Su importancia estuvo en estudiar la política a partir de las circunstancias y decisiones humanas, diferenciándola de las cuestiones religiosas.',
+                text: 'La importancia de su aporte estuvo en estudiar el ejercicio del poder a partir de las circunstancias y decisiones del hombre, diferenciando las cuestiones políticas de las religiosas.',
             },
         ],
         works: [

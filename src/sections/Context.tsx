@@ -66,7 +66,7 @@ export function Context()
                             {quotes.map((quote, index) => (
                                 <figure key={quote.cite} className={index > 0 ? 'mt-7 border-t border-accent/20 pt-7' : undefined}>
                                     <blockquote className="font-display text-[clamp(1.1rem,1.3vw,1.3rem)] leading-snug text-ink/90 italic">
-                                        “{quote.text}”
+                                        "{quote.text}"
                                     </blockquote>
                                     <figcaption className="mt-4 text-[0.78rem] font-semibold tracking-[0.14em] text-accent uppercase">
                                         {quote.cite}

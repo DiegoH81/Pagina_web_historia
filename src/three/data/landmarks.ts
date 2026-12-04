@@ -33,7 +33,7 @@ export const landmarks: Record<CityId, Landmark[]> =
         {
             id: "duomo", number: "01", title: "Santa María del Fiore", period: "Quattrocento",
             category: "Arquitectura", short: "La cúpula de Brunelleschi",
-            body: "La catedral de Santa María del Fiore destaca por su cúpula, construida por Brunelleschi mediante la combinación de principios clásicos y arquitectura gótica. Esto refleja cómo los conocimientos antiguos fueron adaptados para desarrollar nuevas soluciones constructivas (King, 2017, pp. 128-129).",
+            body: "La cúpula de la catedral, construida por Brunelleschi, fue descrita por King (2017, p. 130) como \"a Renaissance monument atop a Gothic building\". Su construcción demuestra cómo los conocimientos clásicos podían aplicarse a obras anteriores y contribuir al desarrollo de nuevas soluciones arquitectónicas.",
             image:
             {
                 src: `${IMG}/contributions/arquitectura/cupula_florencia.webp`,
@@ -45,7 +45,7 @@ export const landmarks: Record<CityId, Landmark[]> =
         {
             id: "medici", number: "02", title: "Palacio Médici", period: "Siglo XV",
             category: "Mecenazgo", short: "La familia que impulsó las artes",
-            body: "El crecimiento del comercio y la banca permitió que los Médici acumularan poder económico y político, que manifestaron tanto mediante el mecenazgo como en construcciones que reflejaban su prestigio, como el Palacio Médici (King, 2017, pp. 133, 238).",
+            body: "Diseñado por Michelozzo, el palacio incorporó elementos clásicos y contó con espacios destinados al arte y a las reuniones intelectuales (King, 2017, pp. 133, 239). Su construcción refleja cómo los Médici aprovecharon su riqueza para expresar su prestigio e influencia cultural.",
             image:
             {
                 src: `${IMG}/environment/palazzo_medici.webp`,
@@ -58,7 +58,7 @@ export const landmarks: Record<CityId, Landmark[]> =
         {
             id: "vecchio", number: "03", title: "Palazzo Vecchio", period: "República de Florencia",
             category: "Política", short: "El poder cívico de Florencia",
-            body: "La catedral y el Palazzo Vecchio representaban, respectivamente, la importancia de la religión y el gobierno republicano en Florencia. Su proximidad reflejaba la estrecha relación entre la vida política, religiosa y económica de la ciudad (King, 2017, p. 52).",
+            body: "El Palazzo Vecchio representaba el gobierno de Florencia, mientras que la catedral representaba la devoción religiosa de sus habitantes. Entre ambas construcciones se encontraba el mercado principal (King, 2017, p. 52). Esta distribución permite apreciar la importancia de la política, la religión y el comercio en la vida urbana.",
             image:
             {
                 src: `${IMG}/environment/palazzo_vecchio.webp`,
@@ -85,7 +85,7 @@ export const landmarks: Record<CityId, Landmark[]> =
         {
             id: "arno", number: "05", title: "Río Arno", period: "Florencia, siglo XV",
             category: "Vida urbana", short: "El río que atraviesa la ciudad",
-            body: "El crecimiento de Florencia se reflejó en su expansión hacia ambas orillas del Arno y en la ampliación de sus murallas para incorporar nuevos espacios urbanos (King, 2017, p. 51), evidenciando el impacto del crecimiento poblacional en la organización de la ciudad.",
+            body: "La expansión de Florencia hacia ambas orillas del Arno requirió ampliar sus murallas. King (2017, p. 51) señala que el último recinto abarcaba una superficie más de seis veces mayor que el anterior. Esto permite apreciar la magnitud del crecimiento urbano que precedió al Renacimiento.",
             image:
             {
                 src: `${IMG}/environment/rio_arno.webp`,
@@ -101,7 +101,7 @@ export const landmarks: Record<CityId, Landmark[]> =
         {
             id: "vaticano", number: "01", title: "Basílica de San Pedro y Capilla Sixtina", period: "Comienzos del siglo XVI",
             category: "Mecenazgo pontificio", short: "El papado como gran mecenas",
-            body: "Julio II impulsó la construcción de la nueva basílica y encargó a Miguel Ángel la decoración de la bóveda de la Capilla Sixtina. Ambas obras muestran cómo el papado recurrió al arte y la arquitectura para expresar su autoridad (King, 2017, pp. 146-147).",
+            body: "Julio II impulsó la reconstrucción de la basílica de San Pedro y la decoración de la bóveda de la Capilla Sixtina, obras que reflejan el poder económico y religioso del papado. Ambas obras muestran cómo el papado recurrió al arte y la arquitectura para expresar su autoridad (King, 2017, pp. 146-147).",
             image:
             {
                 src: `${IMG}/events/07-boveda-capilla-sixtina.webp`,
@@ -113,7 +113,7 @@ export const landmarks: Record<CityId, Landmark[]> =
         {
             id: "tempietto", number: "02", title: "Tempietto de Bramante", period: "Cinquecento",
             category: "Arquitectura", short: "Equilibrio y formas clásicas",
-            body: "Bramante diseñó un templete de planta circular en el lugar donde, según la tradición, fue crucificado san Pedro. La obra muestra cómo se adaptaron formas clásicas a una construcción cristiana (King, 2017, p. 146).",
+            body: "Bramante diseñó un templete de planta circular en el lugar donde, según la tradición, fue crucificado San Pedro. La obra muestra cómo se adaptaron formas clásicas a una construcción cristiana (King, 2017, p. 146).",
             image:
             {
                 src: `${IMG}/environment/tempietto.webp`,
@@ -140,7 +140,7 @@ export const landmarks: Record<CityId, Landmark[]> =
         {
             id: "puente", number: "04", title: "Ponte Sant’Angelo", period: "Puente de origen romano",
             category: "Conexiones urbanas", short: "El camino hacia el Vaticano",
-            body: "El puente era una vía de paso para los peregrinos del Jubileo de 1450. Tras un accidente causado por la aglomeración, Nicolás V despejó los accesos, una muestra de cómo la peregrinación influyó en el trazado urbano (Dey, 2021, epílogo, párr. 1).",
+            body: "El puente era una vía de paso para los peregrinos del Jubileo de 1450. Tras un accidente causado por la aglomeración, Nicolás V despejó los accesos, una muestra de cómo la peregrinación influyó en la organización urbana de Roma (Dey, 2021, epílogo, párr. 1).",
             image:
             {
                 src: `${IMG}/environment/ponte_santangelo.webp`,
@@ -179,7 +179,7 @@ export const landmarks: Record<CityId, Landmark[]> =
         {
             id: "coliseo", number: "07", title: "Coliseo", period: "Monumento romano antiguo",
             category: "Antigüedad clásica", short: "El pasado presente en Roma",
-            body: "Las formas del Coliseo sirvieron de referencia para el pórtico del patio del Palazzo Venezia. Su diseño muestra cómo se adaptaron modelos de la Roma antigua a los palacios renacentistas (King, 2017, p. 133).",
+            body: "Las formas del Coliseo sirvieron de referencia para el pórtico del patio del Palazzo Venezia. Este caso demuestra cómo los modelos de la Antigüedad podían adaptarse a construcciones con nuevas funciones y necesidades (King, 2017, p. 133).",
             image:
             {
                 src: `${IMG}/environment/coliseo.webp`,

@@ -33,7 +33,13 @@ export const CONSEQUENCES: Consequence[] = [
         title: 'La revisión de los textos cristianos',
         icon: Church,
         summary:
-            'En el ámbito religioso, un ejemplo fue Erasmo, quien a partir del estudio de las lenguas clásicas y los textos cristianos pudo examinar distintas prácticas religiosas (King, 2017, pp. 301-304).',
+            'Durante siglos, las lecturas de la Vulgata latina se aceptaron como autoridad. Erasmo, mediante el estudio de las lenguas clásicas, revisó la traducción del Nuevo Testamento. King (2017, p. 301) señala:',
+        quote: {
+            text: 'It was a controversial text, inspired by Valla’s scriptural criticism, that revised many of the readings that had been accepted as authoritative in the Latin Vulgate.',
+            cite: 'King (2017, p. 301)',
+        },
+        nuance:
+            'Así, el prestigio de un texto ya no garantizaba que fuera correcto, el estudio de las fuentes antiguas permitió revisar interpretaciones aceptadas durante siglos.',
         before: {
             title: 'Manuscrito medieval iluminado',
             author: 'Copia manuscrita',
@@ -57,7 +63,7 @@ export const CONSEQUENCES: Consequence[] = [
         title: 'La vida civil y la autoridad eclesiástica',
         icon: Landmark,
         summary:
-            'Por otro lado, las cuestiones de la vida civil comenzaron a estudiarse de forma más independiente de la autoridad eclesiástica, sin que ello implicara necesariamente un conflicto con la fe.',
+            'Antes, el ejercicio del poder y la organización de la sociedad se pensaban desde lo establecido por la autoridad eclesiástica. Con esta nueva forma de relacionarse con el conocimiento, el hombre pudo reflexionar sobre ellos más allá de esa autoridad, sin que ello implicara abandonar la fe.',
         before: {
             title: 'Bóveda de la Capilla Sixtina',
             author: 'Miguel Ángel, por encargo de Julio II',
@@ -81,13 +87,13 @@ export const CONSEQUENCES: Consequence[] = [
         title: 'Economía y desigualdad',
         icon: Users,
         summary:
-            'En el ámbito social, el crecimiento de la población, la producción y la mano de obra dio mayor importancia a los acuerdos laborales y comerciales frente a las relaciones de vasallaje y dependencia. Sin embargo, estas no desaparecieron inmediatamente y el crecimiento económico tampoco garantizó mejores condiciones de vida. Franceschi (2004, p. 142) señala:',
+            'El crecimiento de la población y del comercio transformó las relaciones laborales. Sin embargo, el desarrollo económico no garantizó mejores condiciones de vida. Franceschi (2004, p. 143) señala:',
         quote: {
-            text: 'Prices (especially of wheat) went up, while real wages stagnated or declined.',
-            cite: 'Franceschi (2004, p. 142)',
+            text: 'In the cities, too, the other face of economic expansion seems to have been the fall in real wages, the greater concentration of wealth, and the deepening of the gulf between social classes.',
+            cite: 'Franceschi (2004, p. 143)',
         },
         nuance:
-            'Por lo tanto, a pesar del desarrollo económico y cultural de la época, aún existían dificultades laborales y desigualdades sociales, por lo que no toda la población se vio beneficiada de la misma manera.',
+            'Así, mientras algunos sectores aumentaron su riqueza, los salarios no alcanzaban para cubrir las necesidades de los trabajadores: el desarrollo económico también trajo mayores desigualdades sociales.',
         before: {
             title: 'Rey y corte medieval',
             author: 'Miniatura de un manuscrito',

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { SectionTransition } from '../components/ui/SectionTransition'
+import { CarvedTitle } from '../components/ui/CarvedTitle'
 import { CauseBody, CauseItem } from '../components/interactive/CauseItem'
 import { CAUSES, EXTERNAL_CAUSES, type Cause } from '../data/causes'
 
@@ -62,18 +63,12 @@ export function Causes()
 
                 <div className="relative mx-auto max-w-[1600px] px-6 lg:px-14">
                     <SectionTransition numeral="III" title="Causas del Renacimiento" className="mb-14 [text-shadow:0_2px_12px_rgba(10,6,8,0.8)]" />
-                    <div className="max-w-4xl [text-shadow:0_2px_14px_rgba(10,6,8,0.7)]">
-                        <h2 className="font-display text-[clamp(2.5rem,4.5vw,4.5rem)] leading-[1.05] text-[#f6ead6]">
-                            ¿Por qué surgió el Renacimiento?
-                        </h2>
-                        <p className="mt-6 font-display text-[clamp(1.3rem,1.7vw,1.7rem)] leading-snug text-[#ecd2a6]">
-                            El Renacimiento surgió de la combinación de condiciones propias de Italia y de circunstancias
-                            externas que ampliaron el acceso al conocimiento.
-                        </p>
-
-                        <h3 className="mt-14 font-display text-[clamp(2.6rem,4.4vw,4.4rem)] leading-[1.05] text-[#f6ead6]">
+                    {/* El título visible se quitó; se mantiene para lectores de pantalla y el orden de encabezados */}
+                    <h2 className="sr-only">Causas del Renacimiento</h2>
+                    <div className="max-w-4xl">
+                        <CarvedTitle tone="lacquer">
                             Causas internas
-                        </h3>
+                        </CarvedTitle>
                     </div>
 
                     <CauseTable causes={CAUSES} />
@@ -85,14 +80,10 @@ export function Causes()
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-[linear-gradient(to_bottom,rgba(10,6,8,0.7),transparent)]" />
 
                 <div className="relative mx-auto max-w-[1600px] px-6 lg:px-14">
-                    <div className="max-w-4xl [text-shadow:0_2px_14px_rgba(10,6,8,0.8)]">
-                        <h3 className="font-display text-[clamp(2.6rem,4.4vw,4.4rem)] leading-[1.05] text-[#f6ead6]">
+                    <div className="max-w-4xl">
+                        <CarvedTitle tone="bleached">
                             Circunstancias externas
-                        </h3>
-                        <p className="mt-6 font-display text-[clamp(1.3rem,1.7vw,1.7rem)] leading-snug text-[#f3dcb4]">
-                            Factores ajenos a las ciudades italianas que facilitaron la conservación, la llegada y la
-                            difusión de los conocimientos.
-                        </p>
+                        </CarvedTitle>
                     </div>
 
                     <CauseTable causes={EXTERNAL_CAUSES} />

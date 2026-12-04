@@ -29,9 +29,102 @@
     }
 }
 
-/* Barra de desplazamiento discreta para las fichas del mapa de influencia */
 .legacy-scroll
 {
     scrollbar-width: thin;
     scrollbar-color: #b49a78 transparent;
+}
+
+/* Rótulos tallados de la sección Causas */
+.carved-plaque
+{
+    --crackle: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='c' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.05 0.085' numOctaves='2' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.12  0 0 0 0 0.06  0 0 0 0 0.02  1 0 0 0 0'/><feComponentTransfer><feFuncA type='discrete' tableValues='0 0 0 0 0 0 0 0 0 0.38 0 0 0 0 0 0 0 0 0 0'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23c)'/></svg>");
+    --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='120'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.006 0.22' numOctaves='3' seed='3'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.1  0 0 0 0 0.03  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+}
+
+.carved-plaque
+{
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    padding: 0.32em 0.9em 0.38em;
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4vw, 4rem);
+    line-height: 1.05;
+    border-radius: 0.55em / 50%;
+    isolation: isolate;
+}
+
+/* Fondo del hueco: color, veta y craquelado */
+.carved-plaque::before
+{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+}
+
+.carved-plaque__text
+{
+    position: relative;
+}
+
+/* Madera oscura: hueco barnizado en rojo, letras crema */
+.carved-plaque--lacquer::before
+{
+    background:
+        var(--crackle),
+        var(--grain),
+        radial-gradient(ellipse at 50% 40%, #8a2a17 0%, #6b1d10 55%, #4a140b 100%);
+    background-size: 260px 260px, 300px 120px, 100% 100%;
+    background-blend-mode: normal, multiply, normal;
+    box-shadow:
+        inset 0 0.18em 0.3em rgba(0, 0, 0, 0.65),
+        inset 0 -0.06em 0.12em rgba(255, 200, 150, 0.18),
+        0 0.04em 0 rgba(255, 210, 160, 0.22),
+        0 -0.03em 0.06em rgba(0, 0, 0, 0.5);
+}
+
+.carved-plaque--lacquer .carved-plaque__text
+{
+    color: #f0e2c4;
+    /* Pintura crema craquelada dentro de la talla */
+    background:
+        var(--crackle),
+        linear-gradient(#f6eacf, #e6d3ad);
+    background-size: 180px 180px, 100% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 -0.02em 0 rgba(0, 0, 0, 0.7)) drop-shadow(0 0.03em 0.02em rgba(0, 0, 0, 0.45));
+}
+
+/* Madera clara: el mismo hueco tallado que el rótulo rojo, pero teñido de nogal oscuro,
+   para que se lea como un estampado hundido en la mesa clara. Letras crema craqueladas. */
+.carved-plaque--bleached::before
+{
+    background:
+        var(--crackle),
+        var(--grain),
+        radial-gradient(ellipse at 50% 40%, #6a3d1c 0%, #4f2b12 55%, #34190a 100%);
+    background-size: 260px 260px, 300px 120px, 100% 100%;
+    background-blend-mode: normal, multiply, normal;
+    box-shadow:
+        inset 0 0.18em 0.3em rgba(0, 0, 0, 0.7),
+        inset 0 -0.06em 0.12em rgba(255, 210, 160, 0.18),
+        0 0.04em 0 rgba(255, 225, 180, 0.35),
+        0 -0.03em 0.06em rgba(40, 18, 5, 0.55);
+}
+
+.carved-plaque--bleached .carved-plaque__text
+{
+    background:
+        var(--crackle),
+        linear-gradient(#f6eacf, #e6d3ad);
+    background-size: 180px 180px, 100% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 -0.02em 0 rgba(0, 0, 0, 0.7)) drop-shadow(0 0.03em 0.02em rgba(0, 0, 0, 0.45));
 }

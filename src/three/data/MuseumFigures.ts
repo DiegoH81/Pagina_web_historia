@@ -1,7 +1,7 @@
 export type FigureId =
     | "brunelleschi"
     | "leonardo"
-    | "michelangelo"
+    | "rafael"
     | "pico"
     | "erasmo"
     | "maquiavelo"
@@ -51,14 +51,15 @@ export const FIGURES: MuseumFigure[] =
         mesh: "portrait_copernico"
     },
     {
-        id: "michelangelo",
-        name: "Miguel Ángel Buonarroti",
+        id: "rafael",
+        name: "Rafael Sanzio",
         discipline: "Artista",
-        dates: "1475–1564",
-        city: "Florencia · Roma",
-        description: "Escultor, pintor y arquitecto italiano. Sus trabajos en la Capilla Sixtina permiten apreciar tanto el dominio de la anatomía humana como la relación entre las capacidades individuales del artista y el mecenazgo papal, mediante el cual la Iglesia expresaba su grandeza (King, 2017, pp. 145-146).",
+        dates: "1483–1520",
+        city: "Urbino · Roma",
+        description: "Pintor y arquitecto italiano. Su obra La escuela de Atenas integra la filosofía clásica y la perspectiva dentro de un espacio vinculado al papado. Su importancia estuvo en representar el valor del pensamiento humano mediante el arte, dentro de un proyecto que también expresaba el prestigio cultural de la Iglesia (King, 2017, pp. 145-146).",
         side: -1, z: -5.6, room: 1,
-        image: `${import.meta.env.BASE_URL}images/characters/miguel_angel.webp`
+        image: `${import.meta.env.BASE_URL}images/characters/rafael.webp`,
+        mesh: "portrait_michelangelo"
     },
     {
         id: "pico",

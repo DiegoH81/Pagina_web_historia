@@ -62,7 +62,7 @@ export function CauseItem({ cause, isActive, isDimmed, onActivate }: CauseItemPr
                             cause.cardSide === 'right' ? 'left-[calc(100%+1.5rem)]' : 'right-[calc(100%+1.5rem)]'
                         }`}
                     >
-                        <ParchmentCard title={cause.title} label={`Causa ${cause.type}`} icon={cause.icon}>
+                        <ParchmentCard title={cause.title} icon={cause.icon}>
                             <CauseBody cause={cause} tone="parchment" />
                         </ParchmentCard>
                     </motion.div>

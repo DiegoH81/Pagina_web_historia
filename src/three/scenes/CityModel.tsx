@@ -26,6 +26,13 @@ const landmarkPrefixes: Record<CityId, string[]> =
     ]
 };
 
+// Piezas sueltas del modelo que quedaron fuera de la maqueta (three.js quita el punto del nombre: "Medici_chimenea_1.002").
+const strayMeshes: Record<CityId, string[]> =
+{
+    florence: ["Medici_chimenea_1002"],
+    rome: []
+};
+
 function isWindow(name: string, city: CityId): boolean
 {
     const lower = name.toLowerCase();
@@ -75,6 +82,9 @@ export default function CityModel({ city, url, glow }: Props)
     {
         const model = gltf.scene.clone(true);
         const illuminatedMaterials: THREE.MeshStandardMaterial[] = [];
+
+        for (const name of strayMeshes[city])
+            model.getObjectByName(name)?.removeFromParent();
 
         model.traverse((node) =>
         {

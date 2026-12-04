@@ -52,7 +52,7 @@ export const landmarks: Record<CityId, Landmark[]> =
                 src: `${IMG}/environment/palazzo_medici.webp`,
                 alt: "Fachada del Palacio Médici Riccardi en Florencia",
                 caption: "Palacio Médici Riccardi, Florencia.",
-                credit: "Foto: Yair Haklai · CC BY-SA 3.0 · Wikimedia Commons"
+                credit: "Foto: Yair Haklai - CC BY-SA 3.0 - Wikimedia Commons"
             },
             point: [-68, 19, -49], distance: 72
         },
@@ -65,7 +65,7 @@ export const landmarks: Record<CityId, Landmark[]> =
                 src: `${IMG}/environment/palazzo_vecchio.webp`,
                 alt: "Palazzo Vecchio en la Piazza della Signoria, Florencia",
                 caption: "Palazzo Vecchio, Florencia.",
-                credit: "Foto: Jebulon · CC0 · Wikimedia Commons",
+                credit: "Foto: Jebulon - CC0 - Wikimedia Commons",
                 focus: "center 30%"
             },
             point: [63, 46, -11], distance: 77
@@ -79,7 +79,7 @@ export const landmarks: Record<CityId, Landmark[]> =
                 src: `${IMG}/environment/ponte_vecchio.webp`,
                 alt: "Ponte Vecchio sobre el río Arno, Florencia",
                 caption: "Ponte Vecchio sobre el Arno, Florencia.",
-                credit: "Foto: Jebulon · CC0 · Wikimedia Commons"
+                credit: "Foto: Jebulon - CC0 - Wikimedia Commons"
             },
             point: [43, 11, 41], distance: 77
         },
@@ -87,6 +87,13 @@ export const landmarks: Record<CityId, Landmark[]> =
             id: "arno", number: "05", title: "Río Arno", period: "Florencia, siglo XV",
             category: "Vida urbana", short: "El río que atraviesa la ciudad",
             body: "El río atravesaba una ciudad de comercio, banca y artesanía, actividades que redujeron la dependencia económica y social del campo (Wells, 1922, p. 231). Este crecimiento urbano favoreció la formación intelectual fuera de los espacios religiosos.",
+            image:
+            {
+                src: `${IMG}/environment/rio_arno.webp`,
+                alt: "Río Arno a su paso por Florencia, junto a la Galería Uffizi",
+                caption: "Río Arno, Florencia.",
+                credit: "Foto: Hoa binh - CC BY-SA 4.0 - Wikimedia Commons"
+            },
             point: [20, 3, 65], distance: 100
         }
     ],
@@ -113,7 +120,7 @@ export const landmarks: Record<CityId, Landmark[]> =
                 src: `${IMG}/environment/castel_santangelo.webp`,
                 alt: "Castel Sant'Angelo al atardecer, Roma",
                 caption: "Castel Sant’Angelo, Roma.",
-                credit: "Foto: Jebulon · CC0 · Wikimedia Commons"
+                credit: "Foto: Jebulon - CC0 - Wikimedia Commons"
             },
             point: [-40, 34, -51], distance: 79
         },
@@ -126,7 +133,7 @@ export const landmarks: Record<CityId, Landmark[]> =
                 src: `${IMG}/environment/panteon.webp`,
                 alt: "Fachada del Panteón de Roma",
                 caption: "Panteón, Roma.",
-                credit: "Foto: Julian Lupyan · CC0 · Wikimedia Commons"
+                credit: "Foto: Julian Lupyan - CC0 - Wikimedia Commons"
             },
             point: [51, 25, -31], distance: 86
         },
@@ -139,7 +146,7 @@ export const landmarks: Record<CityId, Landmark[]> =
                 src: `${IMG}/environment/coliseo.webp`,
                 alt: "Coliseo y Foro romano, Roma",
                 caption: "Coliseo y Foro romano, Roma.",
-                credit: "Foto: Wilfredor · CC0 · Wikimedia Commons"
+                credit: "Foto: Wilfredor - CC0 - Wikimedia Commons"
             },
             point: [105, 22, -43], distance: 100
         },
@@ -152,7 +159,7 @@ export const landmarks: Record<CityId, Landmark[]> =
                 src: `${IMG}/environment/tempietto.webp`,
                 alt: "Tempietto de San Pietro in Montorio, Roma",
                 caption: "Tempietto de San Pietro in Montorio, Roma.",
-                credit: "Foto: Labicanense · CC BY 4.0 · Wikimedia Commons",
+                credit: "Foto: Labicanense - CC BY 4.0 - Wikimedia Commons",
                 focus: "center 40%"
             },
             point: [-92, 27, 82], distance: 79
@@ -161,6 +168,13 @@ export const landmarks: Record<CityId, Landmark[]> =
             id: "tiber", number: "06", title: "Río Tíber", period: "Roma, siglo XVI",
             category: "Geografía urbana", short: "El río que estructura la ciudad",
             body: "El Tíber atraviesa Roma con numerosos meandros y conecta barrios, puentes y zonas del Vaticano con el centro urbano.",
+            image:
+            {
+                src: `${IMG}/environment/rio_tiber.webp`,
+                alt: "Río Tíber con el Ponte Sant'Angelo y la basílica de San Pedro al fondo, Roma",
+                caption: "Río Tíber y basílica de San Pedro, Roma.",
+                credit: "Foto: Nicholas Hartmann - CC BY-SA 4.0 - Wikimedia Commons"
+            },
             point: [15, 6, 35], distance: 104
         },
         {
@@ -172,7 +186,7 @@ export const landmarks: Record<CityId, Landmark[]> =
                 src: `${IMG}/environment/ponte_santangelo.webp`,
                 alt: "Ponte Sant'Angelo y Castel Sant'Angelo, Roma",
                 caption: "Ponte Sant’Angelo y Castel Sant’Angelo, Roma.",
-                credit: "Foto: AngMoKio · CC BY-SA 2.5 · Wikimedia Commons"
+                credit: "Foto: AngMoKio - CC BY-SA 2.5 - Wikimedia Commons"
             },
             point: [-9, 8, -43], distance: 80
         }

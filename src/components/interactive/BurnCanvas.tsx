@@ -325,12 +325,9 @@ export function BurnCanvas({ phase, paper, onDone }: BurnCanvasProps)
         canvas.height = field.height
         const image = context.createImageData(field.width, field.height)
 
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        if (phase === 'burnt' || reduceMotion)
+        if (phase === 'burnt')
         {
             drawBurn(context, field, image, field.end, 0, 0, paper)
-            if (phase === 'burning')
-                onDoneRef.current()
             return
         }
 

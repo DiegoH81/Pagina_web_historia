@@ -45,7 +45,9 @@ export function Discoveries()
                 />
             </AnimatePresence>
 
-            <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(26,18,24,0.95)_0%,rgba(26,18,24,0.75)_30%,rgba(26,18,24,0.15)_65%,transparent_100%)]" />
+            <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(26,18,24,0.97)_0%,rgba(26,18,24,0.9)_35%,rgba(26,18,24,0.55)_52%,rgba(26,18,24,0.1)_72%,transparent_100%)]" />
+            {/* Sombra extra arriba a la izquierda, donde va la introducción */}
+            <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_55%_45%_at_22%_22%,rgba(18,12,16,0.92)_0%,rgba(18,12,16,0.7)_45%,transparent_100%)]" />
             <div className="pointer-events-none absolute inset-0 -z-10 bg-night/60 lg:hidden" />
             <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(26,18,24,1)_0%,rgba(26,18,24,0.85)_30%,transparent_60%)]" />
 
@@ -68,9 +70,10 @@ export function Discoveries()
 
             <div className="relative mx-auto flex w-full max-w-[1600px] flex-1 flex-col px-6 lg:px-24">
                 <div className="relative flex flex-1 items-center py-12">
-                    <div className="max-w-2xl">
+                    {/* Sombra suave detrás del texto para que se lea sobre las letras del fondo */}
+                    <div className="max-w-2xl [text-shadow:0_1px_3px_rgba(10,6,8,0.95),0_2px_16px_rgba(10,6,8,0.85)]">
                         <SectionTransition numeral="V" title="Novedades y descubrimientos" className="mb-8" />
-                        <p className="max-w-xl text-[clamp(0.98rem,1.05vw,1.08rem)] leading-relaxed text-cream-muted">
+                        <p className="max-w-xl text-[clamp(1.05rem,1.15vw,1.2rem)] leading-relaxed text-cream/95">
                             {activeIndex === total - 1 ? DISCOVERIES_CLOSING : DISCOVERIES_INTRO}
                         </p>
 
@@ -99,9 +102,6 @@ export function Discoveries()
                                     ({event.source})
                                 </p>
 
-                                <span className="mt-6 inline-block rounded-sm border border-gold px-4 py-1.5 text-sm font-medium tracking-[0.25em] text-gold uppercase">
-                                    {event.place}
-                                </span>
                             </motion.div>
                         </AnimatePresence>
                     </div>
